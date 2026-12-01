@@ -14,7 +14,7 @@ tags:
 authorRole: Co-first author
 impactFactor: 13.1
 quartile: JCR Q1
-highlight: Cited 1,300+
+highlight: Cited 1,700+
 selected: true
 ---
 

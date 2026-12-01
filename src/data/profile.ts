@@ -53,6 +53,8 @@ const PROFILE: Record<Lang, ProfileData> = {
             { title: "LLM-augmented scientific workflows", focus: "Language-model agents for drug-discovery pipelines." },
         ],
         platforms: [
+            { name: "ADMETatlas", description: "Open-access database of peptide ADMET, safety, and developability evidence.", url: "https://admetatlas.scbdd.com/" },
+            { name: "DiffSMD", description: "Interactive companion platform for diffusion models in small-molecule design.", url: "https://diffsmd.scbdd.com/" },
             { name: "DeepCYP", description: "End-to-end CYP450 pathway–site–product metabolism prediction.", url: "https://deepcyp.scbdd.com/" },
             { name: "ADMETlab 3.0", description: "ADMET prediction platform with API access and decision support.", url: "https://admetlab3.scbdd.com/" },
             { name: "DDInter 2.0", description: "Drug–drug, drug–food, and drug–disease interaction resource.", url: "https://ddinter2.scbdd.com/" },
@@ -84,6 +86,8 @@ const PROFILE: Record<Lang, ProfileData> = {
             { title: "LLM 增强的科研工作流", focus: "面向药物发现流程的大语言模型智能体。" },
         ],
         platforms: [
+            { name: "ADMETatlas", description: "开放获取的多肽 ADMET、安全性与可开发性证据数据库。", url: "https://admetatlas.scbdd.com/" },
+            { name: "DiffSMD", description: "面向小分子扩散生成模型的交互式配套平台。", url: "https://diffsmd.scbdd.com/" },
             { name: "DeepCYP", description: "CYP450 代谢通路–位点–产物的端到端预测。", url: "https://deepcyp.scbdd.com/" },
             { name: "ADMETlab 3.0", description: "带 API 与决策支持的 ADMET 预测平台。", url: "https://admetlab3.scbdd.com/" },
             { name: "DDInter 2.0", description: "药物–药物、药物–食物与药物–疾病相互作用资源。", url: "https://ddinter2.scbdd.com/" },

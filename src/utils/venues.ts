@@ -1,6 +1,8 @@
 const VENUE_SHORT: Record<string, string> = {
+    "Chemical Reviews": "Chem. Rev.",
     "Nucleic Acids Research": "Nucleic Acids Res.",
     "Chemical Science": "Chem. Sci.",
+    "Digital Discovery": "Digit. Discov.",
     "Nature Protocols": "Nat. Protoc.",
     "Briefings in Bioinformatics": "Brief. Bioinform.",
     "Communications Chemistry": "Commun. Chem.",

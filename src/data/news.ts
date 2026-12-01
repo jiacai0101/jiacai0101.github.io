@@ -10,6 +10,33 @@ export interface NewsItem {
 // Migrated from TermHub content/news.json. Sorted newest-first at render time.
 export const NEWS: NewsItem[] = [
     {
+        date: "Nov 2026",
+        sortDate: "2026-11-25",
+        badge: "Paper",
+        title: "Diffusion Models for Small-Molecule Design",
+        description:
+            "First-authored review published in Chemical Reviews charting methodological foundations, controllable generation, and validation for diffusion-based small-molecule design, alongside the DiffSMD companion platform.",
+        link: { text: "Paper", url: "/publications/chemrev2026-diffusion-small-molecule" },
+    },
+    {
+        date: "Nov 2026",
+        sortDate: "2026-11-18",
+        badge: "Paper",
+        title: "Pocket-Based 3D Molecular Generation: Binding-Environment Representations and Pocket Adaptability",
+        description:
+            "Review published in Digital Discovery examining binding-environment representations and pocket conformational adaptability in 3D structure-based molecular generation.",
+        link: { text: "Paper", url: "/publications/digdiscov2026-pocket-3d-generation" },
+    },
+    {
+        date: "Nov 2026",
+        sortDate: "2026-11-13",
+        badge: "Paper",
+        title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development",
+        description:
+            "First-authored paper published in Nucleic Acids Research introducing ADMETatlas (admetatlas.scbdd.com), an open-access curated peptide ADMET, safety, and developability database.",
+        link: { text: "Paper", url: "/publications/nar2026-admetatlas" },
+    },
+    {
         date: "May 2026",
         sortDate: "2026-05-19",
         badge: "Paper",
