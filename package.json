@@ -10,6 +10,7 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
+    "cv:build": "node scripts/build-cv.mjs",
     "sync:scholar": "node scripts/sync-scholar.mjs"
   },
   "dependencies": {

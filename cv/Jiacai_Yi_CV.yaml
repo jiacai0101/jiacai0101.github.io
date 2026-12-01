@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Single-source academic CV for Jiacai Yi (rendered via RenderCV + Typst).
+# Run `npm run cv:build` to regenerate public/cv/Jiacai_Yi_CV.pdf and sync src/content/cv.md.
+# For private applications needing mobile phone or personal email, override via CLI:
+#   rendercv render cv/Jiacai_Yi_CV.yaml --cv.phone "+86 187-0731-2701"
+
+cv:
+  name: Jiacai Yi
+  headline: Postdoctoral Researcher · School of Chinese Medicine, Hong Kong Baptist University
+  location: Hong Kong SAR
+  email: yjc0101@hkbu.edu.hk
+  website: https://jiacai0101.github.io/
+  social_networks:
+    - network: Google Scholar
+      username: jkrVys8AAAAJ
+    - network: ORCID
+      username: 0000-0001-6823-1882
+    - network: GitHub
+      username: jiacai0101
+  sections:
+    Summary:
+      - Postdoctoral researcher at the School of Chinese Medicine, Hong Kong Baptist University, working on AI-enabled drug design and deployable biomedical AI platforms. Ph.D. and M.S. in Computer Science & Software Engineering from the National University of Defense Technology (NUDT).
+      - Published 24 peer-reviewed papers (**12 first / co-first author**, including **8 with IF > 10** and **1 with IF > 40** in *Chemical Reviews*), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
+      - Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical organizations including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.
+
+    Appointments:
+      - company: School of Chinese Medicine, Hong Kong Baptist University
+        position: Postdoctoral Researcher
+        start_date: 2026-03
+        end_date: present
+        location: Hong Kong SAR
+        highlights:
+          - AI-enabled small-molecule and peptide drug design, diffusion-based molecular generation, and open biomedical AI platforms.
+
+    Education:
+      - institution: National University of Defense Technology (NUDT)
+        area: Computer Science and Technology
+        degree: Ph.D.
+        start_date: 2022-03
+        end_date: 2025-12
+        location: Changsha, China
+        highlights:
+          - "Dissertation: *Research on Key Technologies for Deep Learning-based Small Molecule Drug Design* (Advisors: Prof. Chengkun Wu & Prof. Dong-Sheng Cao)"
+          - Focus on molecular property prediction, multi-objective lead optimization, and diffusion-based 3D molecular generation.
+      - institution: National University of Defense Technology (NUDT)
+        area: Software Engineering
+        degree: M.S.
+        start_date: 2019-09
+        end_date: 2021-12
+        location: Changsha, China
+        highlights:
+          - "Thesis: *Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design* (**Hunan Provincial Outstanding Master's Thesis**, 2024; National Scholarship, 2021)"
+      - institution: Dongguan University of Technology (DGUT)
+        area: Software Engineering (School of Cyberspace Security)
+        degree: B.S.
+        start_date: 2015-09
+        end_date: 2019-06
+        location: Dongguan, China
+        highlights:
+          - Ranked **1st / 194** in major; National Scholarship (2018) and National Encouragement Scholarships (2016, 2017).
+
+    Selected Publications:
+      - title: Diffusion Models for Small-Molecule Design
+        authors:
+          - "**Jiacai Yi**"
+          - Yue Li
+          - Dejun Jiang
+          - et al.
+        date: 2026-11
+        journal: Chemical Reviews · First Author · JCR Q1, IF 64.2 (Rank 1/402)
+        doi: 10.1021/acs.chemrev.6c00161
+        summary: Accompanied by the interactive companion platform [DiffSMD](https://diffsmd.scbdd.com/).
+      - title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds"
+        authors:
+          - "**Jiacai Yi**"
+          - Shaohua Shi
+          - Li Fu
+          - Ziyi Yang
+          - et al.
+        date: 2024-04
+        journal: Nature Protocols, 19, 1105–1121 · First Author · JCR Q1, IF 18.4 (Rank 6/223)
+        doi: 10.1038/s41596-023-00942-4
+      - title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development"
+        authors:
+          - "**Jiacai Yi**"
+          - Yao Tian
+          - Youchao Deng
+          - et al.
+        date: 2026-11
+        journal: Nucleic Acids Research, gkag1147 · First Author · JCR Q1, IF 15.0 (Rank 5/357)
+        doi: 10.1093/nar/gkag1147
+        summary: Open-access peptide ADMET database ([admetatlas.scbdd.com](https://admetatlas.scbdd.com/)) with 39,641 measurements across 37,467 peptides.
+      - title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support"
+        authors:
+          - Li Fu†
+          - Shaohua Shi†
+          - "**Jiacai Yi†**"
+          - et al.
+        date: 2024-07
+        journal: Nucleic Acids Research, 52(W1), W422–W431 · Co-First Author (†Equal contribution) · IF 15.0 · ESI Highly Cited & Hot Paper (1,700+ cites)
+        doi: 10.1093/nar/gkae236
+      - title: "MICER: a pre-trained encoder–decoder architecture for molecular image captioning"
+        authors:
+          - "**Jiacai Yi**"
+          - Chengkun Wu
+          - Xiaochen Zhang
+          - et al.
+        date: 2022-10
+        journal: Bioinformatics, 38(19), 4562–4572 · First Author · JCR Q1, IF 5.5, CCF-A
+        doi: 10.1093/bioinformatics/btac545
+
+    Other First & Co-First Publications:
+      - number: "Li, Y.†, **Yi, J.†**, et al. Decoding the limits of deep learning in molecular docking for drug discovery. *Chemical Science*, 2025, 16(37), 17374–17390. (Co-First Author)"
+      - number: "**Yi, J.**, Jiang, D., et al. Pushing the boundaries of few-shot learning for low-data drug discovery with a Bayesian meta-learning hypernetwork framework. *Briefings in Bioinformatics*, 2025, 26(4), bbaf408. (First Author)"
+      - number: "Tian, Y.†, **Yi, J.†**, et al. DDInter 2.0: an enhanced drug interaction resource with expanded data coverage, new interaction types, and improved user interface. *Nucleic Acids Research*, 2025, 53(D1), D1356–D1362. (Co-First Author)"
+      - number: "Shi, S.†, Fu, L.†, **Yi, J.†**, et al. ChemFH: an integrated tool for screening frequent false positives in chemical biology and drug discovery. *Nucleic Acids Research*, 2024, 52(W1), W439–W449. (Co-First Author)"
+      - number: "**Yi, J.**, Yang, Z., et al. ChemMORT: an automatic ADMET optimization platform using deep learning and multi-objective particle swarm optimization. *Briefings in Bioinformatics*, 2024, 25(2), bbae008. (First Author)"
+      - number: "Xiong, G.†, Yang, Z.†, **Yi, J.†**, et al. DDInter: an online drug–drug interaction database towards improving clinical decision-making and patient safety. *Nucleic Acids Research*, 2022, 50(D1), D1200–D1207. (Co-First Author; 180+ cites)"
+      - number: "Xiong, G.†, Wu, Z.†, **Yi, J.†**, et al. ADMETlab 2.0: an integrated online platform for accurate and comprehensive predictions of ADMET properties. *Nucleic Acids Research*, 2021, 49(W1), W5–W14. (Co-First Author; ESI Highly Cited; 3,300+ cites)"
+
+    Open Scientific Platforms:
+      - label: ADMETatlas
+        details: "Curated peptide ADMET, safety, and developability database (39,641 measurements across 37,467 canonical peptides; [admetatlas.scbdd.com](https://admetatlas.scbdd.com/))."
+      - label: DiffSMD
+        details: "Interactive companion repository of architectures and visualizations for diffusion-based small-molecule design ([diffsmd.scbdd.com](https://diffsmd.scbdd.com/))."
+      - label: ADMETlab 2.0 & 3.0
+        details: "Flagship ADMET prediction platforms covering 119 endpoints, uncertainty estimation, and API access ([admetlab3.scbdd.com](https://admetlab3.scbdd.com/))."
+      - label: OptADMET & DeepCYP
+        details: "Substructure-based lead optimization ([OptADMET](https://cadd.nscc-tj.cn/deploy/optadmet/)) and end-to-end CYP450 metabolism prediction ([DeepCYP](https://deepcyp.scbdd.com/))."
+      - label: DDInter 2.0 & ChemFH
+        details: "Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)) and frequent-hitter screening tool ([ChemFH](https://chemfh.scbdd.com/))."
+      - label: MindDance Ecosystem
+        details: "Research intelligence and strategy tools including [AIDD Brief](https://brief.minddanceai.com/) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals)."
+
+    Honors & Awards:
+      - name: CAST Youth Talent Support Program for Doctoral Students (Inaugural Cohort)
+        date: 2025-01
+        summary: "China Association for Science and Technology · STID: 156-O-520-0001022-6"
+      - name: National Scholarship for Doctoral Students
+        date: 2024-12
+        summary: Ministry of Education of China (awarded consecutively across B.S., M.S., and Ph.D. levels)
+      - name: First-Class Outstanding Scholarship
+        date: 2024-10
+        summary: National University of Defense Technology
+      - name: Hunan Provincial Outstanding Master's Thesis
+        date: 2024-08
+        summary: "*Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design*"
+      - name: Second-Class Outstanding Scholarship
+        date: 2022-10
+        summary: National University of Defense Technology
+      - name: National Scholarship for Master's Students
+        date: 2021-12
+        summary: Ministry of Education of China
+      - name: National Third Prize, 3rd China Graduate AI Innovation Competition
+        date: 2021-12
+        summary: "*AI-Based Intelligent Prediction and Optimization of Drug ADMET Properties*"
+      - name: National First Prize, 2nd China Graduate AI Innovation Competition
+        date: 2020-12
+        summary: "*Adaptive Hybrid Black-Box Adversarial Attacks*"
+      - name: National Second Prize & Provincial First Prize, 9th Blue Bridge Cup Programming Contest
+        date: 2018
+      - name: National Scholarship for Undergraduates
+        date: 2018
+        summary: Ministry of Education of China (also National Encouragement Scholarships, 2016 & 2017)
+
+    Grants, Mentorship & Software IP:
+      - label: National Research Grants
+        details: Participated in **5 national-level scientific research projects** (including **1 National Key Project**).
+      - label: Software Copyrights
+        details: Co-authored **5 registered software copyrights** covering intelligent drug design and ADMET platform engineering.
+      - label: Mentorship & Collaboration
+        details: Co-mentored students and collaborated across NUDT, Academy of Military Medical Sciences, Central South University, Hunan University, Hong Kong Baptist University, Harbin Institute of Technology (Shenzhen), and Hetao Institute.
+
+    Invited Talks & Presentations:
+      - name: CAST Party School "Pilot Program" (*Linghang Jihua*) Young Scientific Talent Workshop
+        date: 2025-09
+        summary: Oral presentation (Hunan Cohort)
+      - name: 2024 International Conference on Biomedical Artificial Intelligence (ICBAI 2024)
+        date: 2024-10
+        summary: Academic talk
+      - name: Yiwu Synthetic Biology Symposium
+        date: 2024-09
+        summary: Academic talk
+      - name: Chinese Chemical Society (CCS) Congress
+        date: 2024-06
+        summary: Poster presentation
+
+    Academic Service:
+      - label: Journal Peer Reviewer
+        details: "10+ peer-reviewed journals including *Nature Communications*, *npj Artificial Intelligence*, *Communications Biology*, *Briefings in Bioinformatics*, *Journal of Cheminformatics*, *Journal of Chemical Information and Modeling*, *Journal of Computer-Aided Molecular Design*, and *Archives of Computational Methods in Engineering*."
+      - label: Complete Publication Record
+        details: "24 peer-reviewed articles (including co-authored works in *AAAI-26*, *Nucleic Acids Research*, *Chemical Science*, *Communications Chemistry*, and *Digital Discovery*) indexed on [Google Scholar](https://scholar.google.com/citations?user=jkrVys8AAAAJ). †Denotes equal contribution."
+
+    Skills:
+      - label: AI & Modeling
+        details: PyTorch, Diffusion Models, Graph Neural Networks (GNNs), Large Language Models, Multi-Agent Systems, Bayesian Meta-Learning, Multi-Objective Optimization
+      - label: Drug Discovery
+        details: ADMET Prediction & Lead Optimization, Peptide Developability, CYP450 Metabolism, 3D Structure-Based Molecular Generation, Molecular Docking, Virtual Screening
+      - label: Engineering & HPC
+        details: Scientific Web Platforms & Curated Databases, REST APIs, High-Performance Computing (HPC) Workflows, Cross-Disciplinary Project Leadership
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 0.68in
+    bottom_margin: 0.68in
+    left_margin: 0.68in
+    right_margin: 0.68in
+    show_footer: true
+    show_top_note: false
+  colors:
+    body: rgb(26, 26, 26)
+    name: rgb(26, 26, 26)
+    headline: rgb(92, 92, 92)
+    connections: rgb(92, 92, 92)
+    section_titles: rgb(29, 78, 137)
+    links: rgb(29, 78, 137)
+    footer: rgb(128, 128, 128)
+    top_note: rgb(128, 128, 128)
+  typography:
+    line_spacing: 0.68em
+    alignment: left
+    date_and_location_column_alignment: right
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
+    font_size:
+      body: 10pt
+      name: 28pt
+      headline: 10pt
+      connections: 8.6pt
+      section_titles: 1.28em
+    bold:
+      name: true
+      headline: false
+      connections: false
+      section_titles: true
+  links:
+    underline: false
+    show_external_link_icon: false
+  header:
+    alignment: left
+    space_below_name: 0.34cm
+    space_below_headline: 0.38cm
+    space_below_connections: 0.60cm
+    connections:
+      hyperlink: true
+      show_icons: true
+      display_urls_instead_of_usernames: false
+      separator: "·"
+      space_between_connections: 0.25cm
+  section_titles:
+    type: with_full_line
+    line_thickness: 0.5pt
+    space_above: 0.60cm
+    space_below: 0.28cm
+  sections:
+    allow_page_break: true
+    space_between_regular_entries: 0.92em
+    space_between_text_based_entries: 0.48em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 3.6cm
+    side_space: 0.15cm
+    space_between_columns: 0.28cm
+    allow_page_break: false
+    short_second_row: true
+    degree_width: 1.15cm
+    highlights:
+      bullet: "•"
+      space_left: 0.18cm
+      space_above: 0.18cm
+      space_between_items: 0.18cm
+      space_between_bullet_and_text: 0.5em
+  templates:
+    footer: "NAME · Curriculum Vitae · PAGE_NUMBER / TOTAL_PAGES"
+    date_range: START_DATE – END_DATE
+
+locale:
+  language: english
+
+settings:
+  current_date: today
+  render_command:
+    output_folder: rendercv_output
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_typst: false
+    dont_generate_pdf: false
+    dont_generate_png: true
+  pdf_title: Jiacai Yi - Curriculum Vitae

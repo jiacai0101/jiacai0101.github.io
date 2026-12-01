@@ -27,8 +27,14 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Setup uv (for RenderCV / Typst)
+        uses: astral-sh/setup-uv@v5
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Build CV (RenderCV YAML -> PDF & cv.md)
+        run: npm run cv:build
 
       - name: Build (Astro + Pagefind index)
         run: npm run build
