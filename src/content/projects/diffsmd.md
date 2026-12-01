@@ -7,6 +7,8 @@ tags:
   - Molecular Generation
   - Drug Discovery
   - Web Resource
+category: Molecular Design
+order: 2
 ---
 
 An interactive companion platform accompanying the *Chemical Reviews* article *"Diffusion Models for Small-Molecule Design"*.

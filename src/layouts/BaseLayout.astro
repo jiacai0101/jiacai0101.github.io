@@ -200,8 +200,10 @@ const jsonLd = {
             document.addEventListener("astro:after-swap", setTheme);
 
             function initToggle() {
-                const toggle = document.getElementById("theme-toggle");
-                if (toggle) {
+                const toggles = document.querySelectorAll("#theme-toggle, [data-theme-toggle]");
+                toggles.forEach((toggle) => {
+                    if (toggle.getAttribute("data-theme-bound") === "true") return;
+                    toggle.setAttribute("data-theme-bound", "true");
                     toggle.addEventListener("click", () => {
                         const current =
                             document.documentElement.getAttribute("data-theme");
@@ -212,9 +214,14 @@ const jsonLd = {
                         );
                         localStorage.setItem("theme", next);
                     });
-                }
+                });
             }
 
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initToggle);
+            } else {
+                initToggle();
+            }
             document.addEventListener("astro:page-load", initToggle);
         </script>
     </head>

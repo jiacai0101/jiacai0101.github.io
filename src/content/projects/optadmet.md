@@ -1,11 +1,13 @@
 ---
 title: OptADMET
-description: A web-based tool for substructure modification to improve ADMET properties of lead compounds. - Integrates 41,779 experimentally verified and 146,450 predicted chemical transformation rules. - Covers 32 ADMET properties…
+description: A protocol-driven web tool for substructure modification to improve 32 ADMET properties of lead compounds, integrating 41,779 experimental and 146,450 predicted transformation rules.
 external_url: https://cadd.nscc-tj.cn/deploy/optadmet/
 tags:
   - Lead Optimization
   - ADMET
   - Molecular Transformation
+category: Molecular Design
+order: 5
 ---
 
 A web-based tool for substructure modification to improve ADMET properties of lead compounds.

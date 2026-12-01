@@ -4,6 +4,8 @@ author: Jiacai Yi, Yao Tian, Youchao Deng, Xinyu Gu, Xiangzheng Fu, Dejun Jiang,
 date: "2026-11-13"
 journal: Nucleic Acids Research
 external_url: https://doi.org/10.1093/nar/gkag1147
+platform_url: https://admetatlas.scbdd.com/
+doi: "10.1093/nar/gkag1147"
 description: ADMETatlas is an open-access, curated peptide ADMET, safety, and developability database integrating 39,641 experimental measurements across 17 endpoints, 37,467 canonical peptide identities, and 110 drug products with preserved assay context and provenance.
 tags:
   - ADMET
@@ -12,8 +14,9 @@ tags:
   - Drug Discovery
   - Web Resource
 authorRole: First author
-impactFactor: 16.6
+impactFactor: 15.0
 quartile: JCR Q1
+highlight: Rank 5/357
 selected: true
 ---
 

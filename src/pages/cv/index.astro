@@ -23,16 +23,19 @@ const talks = (await getCollection("talks"))
     .filter((t: any) => !t.id.startsWith("zh/"))
     .sort((a: any, b: any) => new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime());
 const fmtTalkDate = (d?: string) =>
-    d ? new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
+    d ? new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : "";
 ---
 
 <BaseLayout title={PAGES.cv.title}>
     <header class="page-header">
-        <h1 class="page-title">{PAGES.cv.title}</h1>
+        <div class="page-header-row">
+            <h1 class="page-title">{PAGES.cv.title}</h1>
+            <a class="section-more" href="/cv/Jiacai_Yi_CV.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+        </div>
         <p class="page-subtitle">{PAGES.cv.subtitle}</p>
     </header>
 
-    <div class="container-narrow">
+    <div class="cv-container">
         {
             experience.length > 0 && (
                 <section class="section">

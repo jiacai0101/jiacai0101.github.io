@@ -7,6 +7,8 @@ tags:
   - Drug Metabolism
   - Deep Learning
   - Web Server
+category: ADMET & Metabolism
+order: 4
 ---
 
 A freely accessible deep-learning web server for end-to-end CYP450 metabolic profiling.

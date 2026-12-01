@@ -17,6 +17,9 @@ export interface ListingItem {
     extraInput?: string;
     tags: string[];
     externalUrl?: string;
+    platformUrl?: string;
+    doi?: string;
+    category?: string;
     image?: string;
     authorRole?: string;
     impactFactor?: number;

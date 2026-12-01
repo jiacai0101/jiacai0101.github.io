@@ -4,7 +4,7 @@ function formatDate(dateValue: string | Date | undefined): string | undefined {
     if (!dateValue) return undefined;
     const date = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
     if (isNaN(date.getTime())) return undefined;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 
 export function getListingItem(entry: any, collection?: string): ListingItem {
@@ -18,6 +18,9 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
         extraInput: d.journal || d.event || d.institution,
         tags: d.tags || [],
         externalUrl: d.external_url,
+        platformUrl: d.platform_url,
+        doi: d.doi,
+        category: d.category,
         image: d.image,
         authorRole: d.authorRole,
         impactFactor: d.impactFactor,

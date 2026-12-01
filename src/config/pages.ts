@@ -8,7 +8,7 @@ export const PAGES: PagesConfig = {
     },
     blog: {
         title: "Blog",
-        subtitle: "Notes on AI-enabled drug design, molecular modeling, and scientific platforms.",
+        subtitle: "2025 research snapshots archive. Daily AI drug discovery briefings now live at brief.minddanceai.com.",
         isActive: true,
     },
     publications: {

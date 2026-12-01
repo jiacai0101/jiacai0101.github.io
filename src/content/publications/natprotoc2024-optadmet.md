@@ -4,6 +4,8 @@ author: Jiacai Yi, Shaohua Shi, Li Fu, Ziyi Yang, Pengfei Nie, Aiping Lu, Chengk
 date: "2024-04-01"
 journal: Nature Protocols
 external_url: https://www.nature.com/articles/s41596-023-00942-4
+platform_url: https://cadd.nscc-tj.cn/deploy/optadmet/
+doi: "10.1038/s41596-023-00942-4"
 image: /images/publications/natprotoc2024-optadmet.svg
 description: Lead optimization is a crucial step in drug discovery, aiming to design potential drug candidates from biologically active hits. During lead optimization, active hits undergo modifications to achieve a balance between…
 tags:
@@ -12,8 +14,9 @@ tags:
   - Lead Optimization
   - Web Tool
 authorRole: First author
-impactFactor: 16
+impactFactor: 18.4
 quartile: JCR Q1
+highlight: Rank 6/223
 selected: true
 ---
 

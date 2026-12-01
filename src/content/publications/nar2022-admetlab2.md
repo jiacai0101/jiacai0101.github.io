@@ -11,9 +11,9 @@ tags:
   - Property Prediction
   - Drug Discovery
 authorRole: Co-first author
-impactFactor: 13.1
+impactFactor: 15.0
 quartile: JCR Q1
-highlight: Cited 3,300+
+highlight: ESI Highly Cited · 3,300+ cites
 selected: true
 ---
 

@@ -1,12 +1,14 @@
 ---
 title: ChemFH
-description: An integrated platform for screening frequent false positives in chemical biology and drug discovery. - Built with multitask DMPNN models and more than 820,000 compounds. - Integrates seven categories of false-positive…
+description: An integrated web platform for screening frequent false positives in chemical biology and drug discovery, combining multitask DMPNN models across 820,000+ compounds with 1,441 alert substructures.
 external_url: https://chemfh.scbdd.com/
 tags:
   - False Positives
   - Screening
   - Chemical Biology
   - API
+category: Interactions & Screening
+order: 7
 ---
 
 An integrated platform for screening frequent false positives in chemical biology and drug discovery.

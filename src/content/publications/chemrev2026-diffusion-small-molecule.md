@@ -4,6 +4,8 @@ author: Jiacai Yi, Yue Li, Dejun Jiang, Youchao Deng, Xinyu Gu, Chengkun Wu, Aip
 date: "2026-11-25"
 journal: Chemical Reviews
 external_url: https://doi.org/10.1021/acs.chemrev.6c00161
+platform_url: https://diffsmd.scbdd.com/
+doi: "10.1021/acs.chemrev.6c00161"
 description: A comprehensive review of diffusion models for controllable small-molecule drug design, organizing molecular representations, generative dynamics, property- and structure-guided generation, and validation into a unified roadmap alongside the DiffSMD companion platform.
 tags:
   - Diffusion Models
@@ -11,7 +13,9 @@ tags:
   - Drug Discovery
   - Review
 authorRole: First author
+impactFactor: 64.2
 quartile: JCR Q1
+highlight: Rank 1/402
 selected: true
 ---
 

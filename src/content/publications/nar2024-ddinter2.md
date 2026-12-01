@@ -4,6 +4,7 @@ author: Yao Tian, Jiacai Yi, Ningning Wang, Chengkun Wu, Jinfu Peng, Shao Liu, G
 date: "2025-01-01"
 journal: Nucleic Acids Research
 external_url: https://academic.oup.com/nar/article/53/D1/D1356/7740584
+platform_url: https://ddinter2.scbdd.com/
 image: /images/publications/nar2024-ddinter2.svg
 description: Drug interactions pose significant challenges in clinical practice, potentially leading to adverse drug reactions, reduced efficacy, and even life-threatening consequences. DDInter 2.0 substantially expands data…
 tags:
@@ -12,7 +13,7 @@ tags:
   - Knowledge Base
   - Web Resource
 authorRole: Co-first author
-impactFactor: 13.1
+impactFactor: 15.0
 quartile: JCR Q1
 selected: true
 ---

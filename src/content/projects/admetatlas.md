@@ -7,6 +7,8 @@ tags:
   - Peptide Therapeutics
   - Database
   - Web Resource
+category: ADMET & Metabolism
+order: 1
 ---
 
 An open-access, registration-free peptide ADMET, safety, and developability evidence database designed for evidence-based peptide optimization and condition-aware modeling.

@@ -5,9 +5,9 @@ const citationLabel = scholar.citations.toLocaleString("en-US");
 
 function proofLine(lang: Lang): string {
     if (lang === "zh") {
-        return `${citationLabel} 次引用 · h-index ${scholar.hIndex} · ${scholar.articles} 篇论文 · 平台覆盖 100+ 个国家`;
+        return `${citationLabel} 次引用 · h-index ${scholar.hIndex} · ${scholar.articles} 篇论文 · 10+ 开放平台累计 550 万+ 次访问，覆盖 100+ 个国家`;
     }
-    return `${citationLabel} citations · h-index ${scholar.hIndex} · ${scholar.articles} papers · platforms used in 100+ countries`;
+    return `${citationLabel} citations · h-index ${scholar.hIndex} · ${scholar.articles} papers · 10+ open platforms (5.5M+ visits across 100+ countries)`;
 }
 
 export interface ResearchArea {

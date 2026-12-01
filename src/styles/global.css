@@ -2105,3 +2105,160 @@ a.plain-name:hover {
     line-height: 1.55;
     color: var(--text-muted);
 }
+
+/* ---------- Restrained interactive utilities (publications filter, BibTeX, CV link) ---------- */
+.page-header-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.bib-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.bib-tabs {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.bib-tab {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.bib-tab:hover {
+    color: var(--foreground);
+}
+
+.bib-tab.is-active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.bib-tab-sep {
+    font-size: 0.82rem;
+    color: var(--border);
+    user-select: none;
+}
+
+.bib-filter-input {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.25rem 0.1rem;
+    font: inherit;
+    font-size: 0.86rem;
+    color: var(--foreground);
+    width: 14rem;
+    max-width: 100%;
+    outline: none;
+}
+
+.bib-filter-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.bib-filter-input:focus {
+    border-bottom-color: var(--accent);
+}
+
+.bib-actions {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.bib-cite-toggle,
+.bib-copy-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.bib-cite-drawer {
+    margin-top: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+.bib-cite-detail {
+    margin-top: 1.5rem;
+}
+
+.bib-cite-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.bib-cite-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.bib-cite-code {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+
+.bib-cite-code code {
+    font-size: inherit;
+    background: transparent;
+    padding: 0;
+}
+
+.bib-empty {
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.bib-item[hidden],
+.bib-group[hidden],
+.bib-cite-drawer[hidden],
+.bib-empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .bib-filter-input {
+        width: 100%;
+    }
+}

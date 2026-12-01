@@ -1,11 +1,13 @@
 ---
 title: ChemMORT
-description: An automatic ADMET optimization platform using deep learning and multi-objective particle swarm optimization. - Supports multi-objective molecular optimization. - Combines learning-based models with swarm optimization.…
+description: An automatic ADMET lead-optimization platform combining deep learning molecular translation with multi-objective particle swarm optimization.
 external_url: https://cadd.nscc-tj.cn/deploy/chemmort/
 tags:
   - Deep Learning
   - Multi-Objective Optimization
   - Molecular Design
+category: Molecular Design
+order: 11
 ---
 
 An automatic ADMET optimization platform using deep learning and multi-objective particle swarm optimization.

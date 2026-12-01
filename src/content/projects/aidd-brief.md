@@ -6,6 +6,8 @@ tags:
   - AI Drug Discovery
   - Research Intelligence
   - Web Platform
+category: MindDance Ecosystem
+order: 9
 ---
 
 A bilingual daily briefing workbench covering AI-driven drug discovery, published under MindDance.

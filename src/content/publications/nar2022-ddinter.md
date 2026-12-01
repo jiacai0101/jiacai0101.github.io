@@ -11,7 +11,7 @@ tags:
   - Database
   - Clinical Decision Making
 authorRole: Co-first author
-impactFactor: 13.1
+impactFactor: 15.0
 quartile: JCR Q1
 ---
 

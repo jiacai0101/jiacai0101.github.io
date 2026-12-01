@@ -6,6 +6,8 @@ tags:
   - AI Drug Discovery
   - Research Strategy
   - Knowledge Atlas
+category: MindDance Ecosystem
+order: 10
 ---
 
 A scientific-problem-first research atlas mapping high-value AI opportunities across drug discovery, built under MindDance.

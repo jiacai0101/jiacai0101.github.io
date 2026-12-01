@@ -5,7 +5,7 @@ export const SITE: SiteConfig = {
     author: "Jiacai Yi",
     desc: "Personal academic homepage of Jiacai Yi — postdoctoral researcher in AI-enabled drug design and biomedical AI platforms at Hong Kong Baptist University.",
     title: "Jiacai Yi",
-    ogImage: "og.webp",
+    ogImage: "/og.png",
     postPerPage: 8,
     favicon: "/favicon.svg",
     lang: "en",

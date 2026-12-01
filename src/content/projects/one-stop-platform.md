@@ -1,18 +1,19 @@
 ---
-title: One-Stop Intelligent Drug Design Platform
-description: An in-progress end-to-end intelligent drug design platform intended to let researchers focus more on science and creativity. - Uses low-code and microservice architecture according to the CV. - Designed as a one-stop…
+title: DrugStudio
+description: A unified, problem-driven workbench for molecular modeling, ADMET evaluation, lead optimization, and reproducible scientific workflows in early-stage drug discovery.
 external_url: ""
+category: Molecular Design
+order: 8
 tags:
-  - Low-Code
-  - Microservices
   - Drug Design
+  - Scientific Workflows
   - Platform Engineering
+  - Molecular Modeling
 ---
 
-An in-progress end-to-end intelligent drug design platform intended to let researchers focus more on science and creativity.
+An integrated one-stop workbench designed to bring molecular property prediction, structural alert screening, lead optimization, and modeling workflows into a cohesive, reproducible environment for medicinal chemists and computational researchers.
 
 ## Highlights
 
-- Uses low-code and microservice architecture according to the CV.
-- Designed as a one-stop workflow system for drug researchers and designers.
-- Basic architecture and core functions have already been implemented and are being refined.
+- Built on a modular, microservice-oriented architecture supporting low-code scientific workflow orchestration.
+- Currently evolving in vNext toward a problem-driven research workbench uniting ADMET, structural-alert, and optimization components under the MindDance / DrugVerse initiative.

@@ -4,6 +4,7 @@ author: Li Fu, Shaohua Shi, Jiacai Yi, Ningning Wang, Yuanhang He, Zhenxing Wu, 
 date: "2024-07-01"
 journal: Nucleic Acids Research
 external_url: https://academic.oup.com/nar/article/52/W1/W422/7640525
+platform_url: https://admetlab3.scbdd.com/
 image: /images/publications/nar2024-admetlab3.svg
 description: ADMETlab 3.0 is the second updated version of the web server that provides a comprehensive and efficient platform for evaluating ADMET-related parameters as well as physicochemical properties and medicinal chemistry…
 tags:
@@ -12,9 +13,9 @@ tags:
   - Decision Support
   - API
 authorRole: Co-first author
-impactFactor: 13.1
+impactFactor: 15.0
 quartile: JCR Q1
-highlight: Cited 1,700+
+highlight: ESI Highly Cited & Hot · 1,700+ cites
 selected: true
 ---
 

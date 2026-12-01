@@ -24,6 +24,12 @@ if (page) entries = page.data;
 entries = entries.filter((e: any) => (locale === "zh" ? isZhId(e.id) : !isZhId(e.id)));
 
 const sortedEntries = [...entries].sort((a: any, b: any) => {
+    if (collection === "projects") {
+        const orderA = typeof a.data.order === "number" ? a.data.order : 999;
+        const orderB = typeof b.data.order === "number" ? b.data.order : 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return String(a.data.title || "").localeCompare(String(b.data.title || ""));
+    }
     const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
     const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
     return dateB - dateA;
@@ -39,7 +45,7 @@ const sortedEntries = [...entries].sort((a: any, b: any) => {
     )}
 
     {collection === "publications" ? (
-        <BibliographyList entries={sortedEntries} locale={locale} groupByYear />
+        <BibliographyList entries={sortedEntries} locale={locale} groupByYear interactive />
     ) : (
         <section class="item-list">
             {sortedEntries.map((entry: any) => {

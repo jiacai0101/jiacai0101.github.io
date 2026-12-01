@@ -4,13 +4,14 @@ author: Yiling Zhou, Sen Yang, Xiaoli Wang, Yuanhang He, Yao Tian, Jiacai Yi, Yi
 date: "2026-05-19"
 journal: Nucleic Acids Research
 external_url: https://academic.oup.com/nar/article/54/W1/W22/8687169
+platform_url: https://deepcyp.scbdd.com/
 description: DeepCYP is an integrated deep learning web server for holistic prediction of CYP450-mediated metabolism, jointly inferring the metabolic pathway, the site of metabolism, and the resulting product within a single platform…
 tags:
   - CYP450
   - Drug Metabolism
   - Deep Learning
   - Web Server
-impactFactor: 16.6
+impactFactor: 15.0
 quartile: JCR Q1
 selected: true
 ---
