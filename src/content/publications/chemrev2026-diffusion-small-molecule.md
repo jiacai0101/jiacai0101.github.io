@@ -5,6 +5,7 @@ date: "2026-11-25"
 journal: Chemical Reviews
 external_url: https://doi.org/10.1021/acs.chemrev.6c00161
 platform_url: https://diffsmd.scbdd.com/
+project_id: diffsmd
 doi: "10.1021/acs.chemrev.6c00161"
 description: A comprehensive review of diffusion models for controllable small-molecule drug design, organizing molecular representations, generative dynamics, property- and structure-guided generation, and validation into a unified roadmap alongside the DiffSMD companion platform.
 tags:

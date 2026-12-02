@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250318 | DTIAM通过从大量无标签数据中学习药物和靶点的表示，提高了下游任务的预测性能
 date: "2025-03-18"
-description: 本文提出了DTIAM框架，用于预测药物-靶点相互作用、结合亲和力及药物作用机制，创新性地结合了自监督预训练和多任务学习。DTIAM通过从大量无标签数据中学习药物和靶点的表示，提高了下游任务的预测性能。实验在Yamanishi_08和Hetionet等数据集上进行，结果表明DTIAM在冷启动场景下表现优异，尤其在预测新药物或靶点时具有强大的泛化能力，验证了其在实际应用中的有效性。
+description: "本文提出结合自监督预训练与多任务学习的统一框架 DTIAM，在冷启动场景下提升药物–靶点相互作用、结合亲和力与作用机制预测泛化能力。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. DTIAM: a unified framework for predicting drug-target interactions, binding affinities and drug mechanisms
 [Nature Communications](https://doi.org/10.1038/s41467-025-57828-0)  

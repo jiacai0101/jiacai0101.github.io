@@ -1,12 +1,11 @@
 ---
-title: Research Presentation at the Yiwu Synthetic Biology Symposium
+title: "Yiwu Synthetic Biology Symposium"
 date: "2024-09-01"
-event: Yiwu Synthetic Biology Symposium
-description: Delivered a research presentation at the Yiwu Synthetic Biology Symposium.
+role: "Oral presentation"
+location: "Yiwu, China"
+description: "Delivered an oral presentation on computational molecular design and biomedical AI platforms at the Yiwu Synthetic Biology Symposium."
 tags:
-  - oral
+  - Oral Presentation
 ---
 
-**Location:** Yiwu, China
-
-Delivered a research presentation at the Yiwu Synthetic Biology Symposium.
+Delivered an oral presentation on AI-enabled molecular design and open computational platforms at the Yiwu Synthetic Biology Symposium in Yiwu, China.

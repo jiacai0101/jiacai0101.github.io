@@ -1,14 +1,17 @@
 ---
 title: ADMETatlas
-description: An open-access, curated peptide ADMET, safety, and developability evidence database integrating 39,641 experimental measurements across 17 endpoints and 37,467 canonical peptide identities.
+description: Open-access, curated peptide ADMET, safety, and developability database integrating 39,641 experimental measurements across 17 endpoints, 37,467 canonical peptides, and 110 drug products.
 external_url: https://admetatlas.scbdd.com/
+publication_id: nar2026-admetatlas
+venue: "Nucleic Acids Res. 2026"
+status: active
+category: "Curated Databases & Knowledgebases"
+order: 7
 tags:
   - ADMET
   - Peptide Therapeutics
   - Database
   - Web Resource
-category: ADMET & Metabolism
-order: 1
 ---
 
 An open-access, registration-free peptide ADMET, safety, and developability evidence database designed for evidence-based peptide optimization and condition-aware modeling.
@@ -19,4 +22,4 @@ An open-access, registration-free peptide ADMET, safety, and developability evid
 - Preserves measurement values, units, formal endpoint definitions, assay contexts, and primary literature provenance while cross-linking peptide identities, molecular forms, and drug products.
 - Includes a developability profiling module to inspect individual peptide candidates and compare multiple candidates side by side.
 
-**Links:** [Paper](https://doi.org/10.1093/nar/gkag1147) · [Database](https://admetatlas.scbdd.com/)
+**Links:** [Paper](/publications/nar2026-admetatlas) · [Database](https://admetatlas.scbdd.com/)

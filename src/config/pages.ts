@@ -7,9 +7,9 @@ export const PAGES: PagesConfig = {
         isActive: true,
     },
     blog: {
-        title: "Blog",
-        subtitle: "2025 research snapshots archive. Daily AI drug discovery briefings now live at brief.minddanceai.com.",
-        isActive: true,
+        title: "Notes",
+        subtitle: "2025 research snapshots archive. Live bilingual briefings at brief.minddanceai.com and research proposals at aiddea.minddanceai.com.",
+        isActive: false,
     },
     publications: {
         title: "Publications",
@@ -28,7 +28,7 @@ export const PAGES: PagesConfig = {
     },
     tags: {
         title: "Tags",
-        subtitle: "Explore content by topic.",
+        subtitle: "Explore publications and projects by topic.",
         isActive: true,
     },
     cv: {

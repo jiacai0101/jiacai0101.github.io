@@ -1,16 +1,13 @@
 ---
-title: AI+Drug Snapshot | 250402 |
-date: "2025-04-01"
-description: "**期刊**: arxiv"
+title: "AI+Drug Snapshot | 250402 | 基于大语言模型的科学智能体综述：架构、评估与科研应用"
+date: "2025-04-02"
+description: "该综述系统梳理基于大语言模型的科学智能体（Scientific Agents）在规划器、记忆机制、工具调用与跨学科科研任务中的架构与局限。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents
 **期刊**: arxiv

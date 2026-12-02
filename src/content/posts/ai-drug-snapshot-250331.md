@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250331 | UniMoMo首次实现用单一模型设计多种分子类型的结合物
 date: "2025-03-31"
-description: "**期刊:** bioRxiv"
+description: "本文提出统一三维分子生成框架 UniMoMo，利用基于块的图表示与几何潜在扩散模型在单一模型中支持小分子、多肽与抗体结合物从头设计。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Functional prediction of DNA/RNA-binding proteins by deep learning
 **期刊:** bioRxiv

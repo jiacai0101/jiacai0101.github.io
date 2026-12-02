@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250329 | OpenComplex能统一预测蛋白质、RNA及蛋白质-RNA复合物的三维结构
 date: "2025-03-29"
-description: "**期刊:** bioRxiv"
+description: "本文提出开源生物分子复合物三维结构预测平台 OpenComplex，统一支持蛋白质、RNA 及蛋白质–RNA 复合物原子级建模。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. OpenComplex I: Predicting Three-Dimensional Atomic-Level Structures of Biomolecular Complexes
 **期刊:** bioRxiv

@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250322 | AMCGRL通过跨域解码器和层次化互注意力机制捕捉复杂分子间相互作用模式
 date: "2025-03-22"
-description: 本文提出了名为AMCGRL的多领域协同图表示学习框架，用于分子相互作用预测，创新点在于借助跨域解码器和层次化互注意力机制捕捉复杂分子间相互作用模式。方法上，结合图卷积网络和图变换器，从域内和域间图中学习分子表示。实验在PepPI3966、MLI3099和RPI7317等数据集上开展，结果显示AMCGRL在分子表示学习能力上优于现有方法。总结表明，AMCGRL在分子相互作用预测任务中表现出色，...
+description: "本文提出注意力增强的多领域协同图表示学习框架 AMCGRL，通过跨域解码器与层次化互注意力机制捕捉复杂分子间相互作用模式。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Attention-augmented multi-domain cooperative graph representation learning for molecular interaction prediction  
 [Neural Networks](https://doi.org/10.1016/j.neunet.2025.107265)  

@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250401 | Pharmolix-FM：一种基于全原子表示的多模态生成模型，用于统一药物设计任务
 date: "2025-04-01"
-description: "**期刊:** bioRxiv"
+description: "本文提出全原子多模态基础模型 Pharmolix-FM，结合扩散模型与贝叶斯流网络统一处理分子对接、结合亲和力预测与三维分子生成。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. MetDeeCINE: Deciphering Metabolic Regulation through Deep Learning and Multi-Omics
 **期刊:** bioRxiv
@@ -26,7 +23,7 @@ tags:
 
 **链接:** https://doi.org/10.1016/j.jmb.2025.169115
 
-**简介:** 研究提出了基于蛋白质语言模型的可解释框架PLPTP，用于预测肽毒性。方法结合ESM2和BiLSTM模型，通过Focal Loss处理类别不平衡，并利用基序分析增强模型透明度。实验使用Jiao等构建的数据集(含2,138毒性肽和5,375非毒性肽)，结果显示PLPTP在平衡准确率\((BACC = 0.976)\)、AUC(0.997)等指标上优于现有方法，尤其在少样本场景下表现突出。研究为药物开发中肽毒性评估提供了高效工具，并搭建了在线服务器。
+**简介:** 研究提出了基于蛋白质语言模型的可解释框架PLPTP，用于预测肽毒性。方法结合ESM2和BiLSTM模型，通过Focal Loss处理类别不平衡，并利用基序分析增强模型透明度。实验使用Jiao等构建的数据集(含2,138毒性肽和5,375非毒性肽)，结果显示PLPTP在平衡准确率(BACC = 0.976)、AUC(0.997)等指标上优于现有方法，尤其在少样本场景下表现突出。研究为药物开发中肽毒性评估提供了高效工具，并搭建了在线服务器。
 
 ---
 

@@ -14,7 +14,7 @@ function formatBibAuthors(raw?: string): string {
     if (!raw) return "";
     return raw
         .split(",")
-        .map((name) => name.trim())
+        .map((name) => name.replace(/[†*]/g, "").trim())
         .filter(Boolean)
         .join(" and ");
 }
@@ -44,10 +44,10 @@ export function generateBibtex(input: BibtexInput): string {
     if (journal) lines.push(`  ${venueField} = {${journal}},`);
     if (year) lines.push(`  year = {${year}},`);
 
-    let doi = input.doi;
+    let doi = input.doi?.trim();
     if (!doi && input.external_url) {
         const m = input.external_url.match(/doi\.org\/(.+)$/i);
-        if (m) doi = m[1];
+        if (m) doi = m[1].trim();
     }
     if (doi) lines.push(`  doi = {${doi}},`);
     if (input.external_url) lines.push(`  url = {${input.external_url}}`);

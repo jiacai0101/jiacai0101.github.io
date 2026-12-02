@@ -4,8 +4,11 @@ author: Jiacai Yi, Ziyi Yang, Wentao Zhao, Zhijiang Yang, Xiaochen Zhang, Chengk
 date: "2024-03-01"
 journal: Briefings in Bioinformatics
 external_url: https://academic.oup.com/bib/article/25/2/bbae008/7611273
-image: /images/publications/bib2024-chemmort.svg
-description: Drug discovery and development constitute a laborious and costly undertaking. The success of a drug hinges not only on good efficacy but also on acceptable ADMET properties. ChemMORT is an automatic ADMET optimization…
+platform_url: https://cadd.nscc-tj.cn/deploy/chemmort/
+code_url: https://github.com/antwiser/ChemMORT
+project_id: chemmort
+doi: "10.1093/bib/bbae008"
+description: ChemMORT is an automated ADMET lead-optimization platform that couples an invertible neural molecular translation model with multi-objective particle swarm optimization in continuous latent space to simultaneously improve multiple pharmacokinetic and safety endpoints.
 tags:
   - Molecular Optimization
   - Deep Learning

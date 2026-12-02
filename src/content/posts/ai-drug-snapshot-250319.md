@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250319 | LigUnity利用对比学习，采用列表排序方法，在虚拟筛选和先导化合物优化中均表现出色
 date: "2025-03-19"
-description: 本文提出了名为LigUnity的基础模型，通过联合优化虚拟筛选和先导化合物优化来预测蛋白质-配体结合亲和力，创新点在于将两个任务统一在一个模型中提升性能。方法上，利用对比学习进行虚拟筛选，采用列表排序方法进行先导化合物优化，并在八个基准数据集上验证。结果显示在DUD-E和DEKOIS 2.0基准上性能提升超50%，在未见蛋白质上泛化能力良好。实验表明，LigUnity在虚拟筛选和先导化合物优...
+description: "本文提出蛋白质–配体亲和力预测基础模型 LigUnity，联合对比学习与列表排序统一优化虚拟筛选与先导化合物结构优化。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. A foundation model for protein-ligand affinity prediction through jointly optimizing virtual screening and hit-to-lead optimization
 [biorxiv](https://doi.org/10.1101/2025.02.17.638554)  

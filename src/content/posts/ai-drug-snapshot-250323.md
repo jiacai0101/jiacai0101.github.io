@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250323 | Nature | geneBurdenRD, 一个罕见变异基因负担分析框架
 date: "2025-03-23"
-description: "**期刊:** Nature"
+description: "本研究开发了罕见变异基因负担分析框架 geneBurdenRD，应用于十万基因组计划中 34,851 例罕见病患者队列，识别出 141 个疾病–基因关联。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. geneBurdenRD: 一个罕见变异基因负担分析框架
 **期刊:** Nature

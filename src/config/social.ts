@@ -9,13 +9,13 @@ export const SOCIALS: SocialLink[] = [
     },
     {
         name: "Mail",
-        href: "mailto:yjc0101@hkbu.edu.hk",
-        linkTitle: `Email Jiacai Yi`,
+        href: "mailto:yjc970101@163.com",
+        linkTitle: "Email Jiacai Yi (yjc970101@163.com)",
         isActive: true,
     },
     {
         name: "Google Scholar",
-        href: "https://scholar.google.com.hk/citations?user=jkrVys8AAAAJ",
+        href: "https://scholar.google.com/citations?user=jkrVys8AAAAJ",
         linkTitle: `Jiacai Yi on Google Scholar`,
         isActive: true,
     },

@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250311 | KGDRP结合基因表达数据、化学分子结构和生物网络信息，解决了药物冷启动问题
 date: "2025-03-11"
-description: 本文提出了一种名为KGDRP的知识引导图学习方法，通过整合多模态生物医学数据，显著提升了表型筛选和靶点发现的预测性能。该方法利用异质图神经网络（HGNN）构建生物医学异质图（BioHG），结合基因表达数据、化学分子结构和生物网络信息，解决了药物冷启动问题，并在药物反应预测和靶点发现任务中表现出色。实验使用了GDSC数据集进行药物反应预测，并在COVID-19零样本评估中展示了较高的成功率，结...
+description: "本文提出知识引导异质图学习框架 KGDRP，整合基因表达、分子结构与生物网络信息缓解药物冷启动问题，提升表型筛选与靶点发现表现。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. A Knowledge-Guided Graph Learning Approach Bridging Phenotype- and Target-Based Drug Discovery  
 [Advanced Science](https://doi.org/10.1002/advs.202412402)  

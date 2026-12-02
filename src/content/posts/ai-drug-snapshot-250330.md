@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250330 | QuickProt是用于DIA和PRM质谱蛋白质组学数据集分析和可视化的工具，可提高分析效率
 date: "2025-03-30"
-description: "**期刊:** bioRxiv"
+description: "本文介绍面向 DIA 与 PRM 质谱蛋白质组学数据的自动化分析与交互式可视化工具 QuickProt，提升高通量质谱数据分析效率。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Dimensionality Reduction of Genetic Data using Contrastive Learning
 **期刊:** bioRxiv

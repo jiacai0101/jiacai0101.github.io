@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250327 | IgCraft, 一种基于贝叶斯流网络的多功能配对人类抗体序列生成模型，统一解决多种抗体序列设计任务
 date: "2025-03-27"
-description: "**期刊:** arxiv"
+description: "本文提出基于贝叶斯流网络的配对人类抗体序列生成模型 IgCraft，统一支持无条件生成、序列修复、逆折叠与 CDR 嫁接任务。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. IgCraft: A VERSATILE SEQUENCE GENERATION FRAMEWORK FOR ANTIBODY DISCOVERY AND ENGINEERING
 **期刊:** arxiv

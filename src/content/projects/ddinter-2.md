@@ -1,21 +1,24 @@
 ---
 title: DDInter 2.0
-description: An enhanced drug interaction database covering 2,310 drugs and 302,516 drug–drug, drug–food, and drug–disease interaction records with mechanism annotations and clinical guidance.
+description: Curated clinical drug interaction resource covering 2,310 approved drugs and 302,516 drug–drug interaction associations, alongside drug–food, drug–disease, and therapeutic-duplication records.
 external_url: https://ddinter2.scbdd.com/
+publication_id: nar2024-ddinter2
+venue: "Nucleic Acids Res. 2025"
+status: active
+category: "Curated Databases & Knowledgebases"
+order: 9
 tags:
   - Drug Interaction
   - Clinical Decision Support
   - Database
-category: Interactions & Screening
-order: 6
 ---
 
-A free drug interaction platform covering drug-drug, drug-food, and drug-disease interactions.
+An expanded clinical drug interaction knowledgebase building on [DDInter 1.0](/projects/ddinter) to cover multi-type pharmacological and clinical interactions.
 
 ## Highlights
 
-- Covers 2,310 drugs and 302,516 interaction records.
-- Adds mechanism descriptions, management advice, and visualization tools.
-- Designed to support clinical decision making and patient safety.
+- Curates **2,310 approved drugs** and **302,516 drug–drug interaction associations**, expanded with **857 drug–food**, **8,359 drug–disease**, and **6,033 therapeutic-duplication** records.
+- Annotates interactions with severity classifications, mechanistic explanations, clinical management strategies, and alternative medication options.
+- Provides interactive multi-drug prescription checking and network visualization for safer polypharmacy decision-making.
 
-**Links:** [Paper](https://academic.oup.com/nar/article/53/D1/D1356/7740584)
+**Links:** [Paper](/publications/nar2024-ddinter2) · [Database](https://ddinter2.scbdd.com/) · [DDInter 1.0 Paper](/publications/nar2022-ddinter)

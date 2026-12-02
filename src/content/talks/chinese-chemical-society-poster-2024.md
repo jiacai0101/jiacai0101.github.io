@@ -1,12 +1,11 @@
 ---
-title: Poster Presentation at the Chinese Chemical Society Meeting
-date: "2024-06-01"
-event: Chinese Chemical Society Meeting
-description: Presented a research poster at the Chinese Chemical Society meeting.
+title: "34th Chinese Chemical Society (CCS) Congress"
+date: "2024-06-15"
+role: "Poster presentation"
+location: "Guangzhou, China"
+description: "Presented a research poster on AI-enabled ADMET prediction and lead optimization at the 34th Chinese Chemical Society Congress in Guangzhou."
 tags:
-  - poster
+  - Poster Presentation
 ---
 
-**Location:** Conference Venue
-
-Presented a research poster at the Chinese Chemical Society meeting.
+Presented a research poster on deep learning-based ADMET evaluation and substructure-guided lead optimization at the 34th Chinese Chemical Society (CCS) Congress in Guangzhou, China.

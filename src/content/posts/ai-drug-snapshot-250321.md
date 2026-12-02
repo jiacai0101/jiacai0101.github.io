@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250321 | DrugFlow通过多领域分布学习，生成蛋白质结合分子的三维结构，并扩展了蛋白质侧链构象的采样
 date: "2025-03-21"
-description: 本文提出了一种基于片段的蛋白质表示方法，通过使用40个进化保守的片段来显著降低蛋白质表示的维度，同时保留功能信息，创新地解决了传统蛋白质设计方法计算成本高的问题。该方法通过将蛋白质结构分解为片段图或片段集，利用滑动窗口算法和多种距离度量进行片段检测，并在PDBench和PFD数据集上验证了其有效性。实验结果表明，片段表示在功能聚类、数据库搜索和蛋白质设计中均优于传统方法，特别是在功能聚类中，...
+description: "本文提出面向基于结构药物设计的生成模型 DrugFlow，结合连续流匹配、离散马尔可夫桥与偏好对齐策略生成蛋白质结合分子三维结构并扩展侧链构象采样。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. From Atoms to Fragments: A Coarse Representation for Functional and Efficient Protein Design  
 [biorxiv](https://doi.org/10.1101/2025.03.19.644162)  
@@ -26,7 +23,7 @@ tags:
 
 ### 3. STmiR: A Novel XGBoost-Based Framework for Spatially Resolved miRNA Activity Prediction  
 [biorxiv](https://doi.org/10.1101/2025.03.18.644021)  
-本文提出了STmiR，一种基于XGBoost的框架，用于在空间转录组学中预测miRNA活性，创新地解决了现有方法在空间异质性组织中预测miRNA活性的局限性。该方法整合了TCGA和CCLE的RNA-seq数据，通过XGBoost模型预测miRNA活性，并在10X Visium空间转录组数据上验证了其准确性。实验结果表明，STmiR在四种主要癌症类型中表现出高预测准确性（Spearman's \(p>0.8\) ），并识别出六种在九种癌症中保守的miRNA。总结来说，STmiR为研究miRNA在肿瘤微环境中的调控机制提供了强大的工具。
+本文提出了STmiR，一种基于XGBoost的框架，用于在空间转录组学中预测miRNA活性，创新地解决了现有方法在空间异质性组织中预测miRNA活性的局限性。该方法整合了TCGA和CCLE的RNA-seq数据，通过XGBoost模型预测miRNA活性，并在10X Visium空间转录组数据上验证了其准确性。实验结果表明，STmiR在四种主要癌症类型中表现出高预测准确性（Spearman's (p > 0.8)），并识别出六种在九种癌症中保守的miRNA。总结来说，STmiR为研究miRNA在肿瘤微环境中的调控机制提供了强大的工具。
 
 ---
 

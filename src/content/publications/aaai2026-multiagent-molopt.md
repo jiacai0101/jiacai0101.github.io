@@ -4,6 +4,7 @@ author: Daojian Zeng, Tianle Li, Jiahao Yang, Jiacai Yi, Xieping Gao, Lincheng J
 date: "2026-03-14"
 journal: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-26)
 external_url: https://ojs.aaai.org/index.php/AAAI/article/view/40757
+doi: "10.1609/aaai.v40i41.40757"
 description: MAMO is a multi-agent molecular design framework that simulates expert collaboration. Specialized agents optimize individual objectives while a central scheduler reallocates tasks from evaluation feedback, balancing conflicting properties.
 tags:
   - Multi-Agent Systems

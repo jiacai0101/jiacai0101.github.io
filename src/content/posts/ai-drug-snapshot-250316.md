@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250316 | 基于深度学习的GluN1/GluN3A受体抑制剂的高效筛选
 date: "2025-03-16"
-description: 本文提出了一种基于深度学习的策略，用于高效筛选GluN1/GluN3A受体抑制剂，创新点在于结合序列和复合物评分函数，平衡了筛选效率和准确性。方法上，首先使用序列评分函数从1800万化合物库中筛选出20,000个候选分子，随后采用IGModel和RTMScore两种复合物评分函数进行精确评分，最终通过全细胞电压钳电生理实验验证了活性分子PAT-505，其IC50为2.87±0.80μM。实验...
+description: "本文提出结合序列初筛与三维复合物评分函数的分层深度学习虚拟筛选策略，从 1,800 万化合物库中识别并实验验证了 GluN1/GluN3A 受体抑制剂。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. An efficient deep learning-based strategy to screen inhibitors for GluN1/GluN3A receptor  
 [Acta Pharmacologica Sinica](https://doi.org/10.1038/s41401-025-01513-x)  

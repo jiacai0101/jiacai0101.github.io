@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250314 | DyRAMO结合了贝叶斯优化和生成模型，实现了多目标优化与预测可靠性的平衡
 date: "2025-03-14"
-description: 本文提出了一种名为DyRAMO的动态可靠性调整框架，用于在多目标分子设计中避免奖励黑客问题，其创新点在于通过动态调整预测模型的可靠性水平，确保设计的分子在多个目标属性上具有高预测可靠性。方法上，DyRAMO结合了贝叶斯优化和生成模型，通过迭代设置可靠性水平、设计分子和评估结果，实现了多目标优化与预测可靠性的平衡。实验以抗癌药物EGFR抑制剂设计为例，使用了ChemTSv2生成模型和多个预测模...
+description: "本文提出动态可靠性调整框架 DyRAMO，结合贝叶斯优化与分子生成模型抑制多目标分子设计中的奖励黑客问题。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. A data-driven generative strategy to avoid reward hacking in multi-objective molecular design  
 [Nature Communications](https://doi.org/10.1038/s41467-025-57582-3)  

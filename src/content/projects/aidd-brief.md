@@ -1,21 +1,22 @@
 ---
 title: AIDD Brief
-description: A bilingual daily research briefing platform for AI-driven drug discovery, curating verified papers, industry disclosures, and social signals.
+description: Open-access bilingual daily research briefing for AI-driven drug discovery, curating peer-reviewed literature, preprints, and translational R&D disclosures.
 external_url: https://brief.minddanceai.com/
+status: active
+category: "Workbenches & Research Intelligence"
+order: 12
 tags:
   - AI Drug Discovery
   - Research Intelligence
   - Web Platform
-category: MindDance Ecosystem
-order: 9
 ---
 
-A bilingual daily briefing workbench covering AI-driven drug discovery, published under MindDance.
+An open-access bilingual (EN/ZH) daily research briefing workbench covering AI-driven drug discovery under MindDance.
 
 ## Highlights
 
-- Curates verified scientific papers, regulatory and clinical disclosures, and R&D transactions in a clean, searchable reading workbench.
-- Separates verified daily digests from real-time community signals with explicit evidence labels.
-- Supports topic browsing, archive timelines, and RSS feeds.
+- Curates peer-reviewed articles, preprints, regulatory milestones, and translational R&D disclosures in a structured, searchable reading archive.
+- Separates verified literature digests from community signals with explicit source provenance.
+- Supports topic filtering, chronological archives, and RSS syndication.
 
 **Links:** [Platform](https://brief.minddanceai.com/)

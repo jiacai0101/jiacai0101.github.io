@@ -1,22 +1,25 @@
 ---
 title: DeepCYP
-description: A freely accessible deep-learning web server for end-to-end CYP450 metabolic profiling, covering the pathway–site–product continuum across nine major isoforms.
+description: Freely accessible deep-learning web server for end-to-end CYP450 metabolic profiling across the pathway–site–product continuum for nine major human isoforms.
 external_url: https://deepcyp.scbdd.com/
+publication_id: nar2026-deepcyp
+venue: "Nucleic Acids Res. 2026"
+status: active
+category: "Web Servers & Predictive Platforms"
+order: 2
 tags:
   - CYP450
   - Drug Metabolism
   - Deep Learning
   - Web Server
-category: ADMET & Metabolism
-order: 4
 ---
 
-A freely accessible deep-learning web server for end-to-end CYP450 metabolic profiling.
+A freely accessible deep-learning web server for end-to-end CYP450 metabolic profiling across nine major human isoforms.
 
 ## Highlights
 
-- Covers nine major CYP isoforms in a unified pathway–site–product pipeline.
-- Multi-task graph neural network with multi-scale descriptors, operating directly on 2D molecular graphs.
-- Supports high-throughput batch processing for early metabolic-liability assessment.
+- Unifies metabolic pathway classification, site-of-metabolism localization, and reaction-rule-guided metabolite generation in a single pipeline.
+- Built on a multi-task graph neural network with multi-scale descriptors operating directly on 2D molecular graphs.
+- Supports high-throughput batch evaluation for early assessment of metabolic liabilities.
 
-**Links:** [Paper](https://academic.oup.com/nar/article/54/W1/W22/8687169) · [Server](https://deepcyp.scbdd.com/)
+**Links:** [Paper](/publications/nar2026-deepcyp) · [Server](https://deepcyp.scbdd.com/)

@@ -4,6 +4,7 @@ author: Bo Huang, Dongsheng Cao, Aiping Lu, Rong Qian, Tingfei Zhu, Jiacai Yi, W
 date: "2026-11-18"
 journal: Digital Discovery
 external_url: https://doi.org/10.1039/d6dd00558f
+doi: "10.1039/D6DD00558F"
 description: A systematic review of pocket-based 3D molecular generation for structure-based drug design, examining binding-environment representations—from atomic coordinates to surfaces and physicochemical fields—and pocket conformational adaptability.
 tags:
   - Structure-Based Drug Design

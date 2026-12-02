@@ -5,6 +5,7 @@ date: "2026-11-13"
 journal: Nucleic Acids Research
 external_url: https://doi.org/10.1093/nar/gkag1147
 platform_url: https://admetatlas.scbdd.com/
+project_id: admetatlas
 doi: "10.1093/nar/gkag1147"
 description: ADMETatlas is an open-access, curated peptide ADMET, safety, and developability database integrating 39,641 experimental measurements across 17 endpoints, 37,467 canonical peptide identities, and 110 drug products with preserved assay context and provenance.
 tags:

@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250326 | ProteiNN为蛋白质结构预测研究提供了新的思路和方法，推动了结构生物信息学的发展
 date: "2025-03-26"
-description: "**期刊:** bioRxiv"
+description: "本文提出基于 Transformer 的蛋白质结构预测基准模型 ProteiNN，系统评估氨基酸序列到二级与三级结构的表征学习表现。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Deep Learning for Protein Structure Prediction: Advancements in Structural Bioinformatics
 **期刊:** bioRxiv

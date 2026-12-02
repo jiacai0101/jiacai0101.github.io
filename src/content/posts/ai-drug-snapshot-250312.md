@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250312 | CheapVS通过整合专家知识、多目标优化和扩散模型，有效解决了虚拟筛选中的长期挑战
 date: "2025-03-12"
-description: 本文提出了一种名为CheapVS的新型框架，通过结合偏好多目标贝叶斯优化和扩散对接模型，显著提高了药物发现中虚拟筛选的效率和可靠性。该方法利用化学家的成对偏好反馈，优化多个药物属性（如结合亲和力、溶解度和毒性），从而在有限的计算预算内识别出更多潜在药物。实验在包含10万个化学候选物的EGFR靶点库上进行，结果显示CheapVS在仅扫描6%的库时能够恢复37种已知药物中的16种，优于现有对接方...
+description: "本文提出结合偏好多目标贝叶斯优化与扩散对接模型的虚拟筛选框架 CheapVS，利用专家成对偏好反馈在有限计算预算下高效富集多属性候选分子。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Preferential Multi-Objective Bayesian Optimization for Drug Discovery  
 [ICLR 2025](https://openreview.net/forum?id=uIze2Z5bzd)  

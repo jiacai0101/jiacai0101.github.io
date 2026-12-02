@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250315 | DockEM通过局部密度图和物理能量优化，结合REMC模拟，实现了高精度配体定位
 date: "2025-03-15"
-description: 本文提出了一种名为DockEM的蛋白质-配体对接方法，创新性地利用中低分辨率冷冻电镜密度图进行精确对接。该方法通过局部密度图和物理能量优化，结合REMC模拟，实现了高精度配体定位。实验在DUDE和COACH数据集上进行了测试，结果显示DockEM在121个蛋白质-配体目标上表现优于其他先进对接方法。该方法显著提升了冷冻电镜密度图在虚拟药物筛选中的应用，为药物发现提供了更可靠的框架。
+description: "本文提出利用中低分辨率冷冻电镜密度图与物理能量优化进行原子级蛋白质–配体对接精修的方法 DockEM，提升复合物配体定位精度。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. DockEM: an enhanced method for atomic-scale protein–ligand docking refinement leveraging low-to-medium resolution cryo-EM density maps
 [Briefings in Bioinformatics](https://doi.org/10.1093/bib/bbaf091)

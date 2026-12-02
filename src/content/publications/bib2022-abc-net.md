@@ -4,8 +4,8 @@ author: Xiaochen Zhang, Jiacai Yi, Guoping Yang, Chengkun Wu, Tingjun Hou, Dongs
 date: "2022-03-01"
 journal: Briefings in Bioinformatics
 external_url: https://academic.oup.com/bib/article/doi/10.1093/bib/bbac033/6535678
-image: /images/publications/bib2022-abc-net.svg
-description: ABC-Net proposes a divide-and-conquer architecture for translating molecular images into SMILES strings. By decomposing the recognition problem into coordinated sub-tasks, the model improves robustness across diverse…
+doi: "10.1093/bib/bbac033"
+description: ABC-Net proposes a divide-and-conquer deep learning architecture for optical chemical structure recognition, decomposing molecular images into coordinated atom and bond detection sub-tasks to reconstruct accurate SMILES strings across diverse drawing styles.
 tags:
   - Optical Chemical Structure Recognition
   - SMILES Recognition

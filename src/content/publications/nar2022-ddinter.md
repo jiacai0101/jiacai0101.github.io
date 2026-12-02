@@ -1,11 +1,13 @@
 ---
 title: "DDInter: an online drug-drug interaction database towards improving clinical decision-making and patient safety"
-author: Guoli Xiong, Zhijiang Yang, Jiacai Yi, Ningning Wang, Lei Wang, Huimin Zhu, Chengkun Wu, Aiping Lu, Xiang Chen, Shao Liu, Tingjun Hou, Dongsheng Cao
+author: Guoli Xiong†, Zhijiang Yang†, Jiacai Yi†, Ningning Wang, Lei Wang, Huimin Zhu, Chengkun Wu, Aiping Lu, Xiang Chen, Shao Liu, Tingjun Hou, Dongsheng Cao
 date: "2022-01-01"
 journal: Nucleic Acids Research
 external_url: https://academic.oup.com/nar/article/50/D1/D1200/6389535
-image: /images/publications/nar2022-ddinter.svg
-description: Drug-drug interaction (DDI) can trigger many adverse effects in patients and has emerged as a threat to medicine and public health. We present DDInter, a curated DDI database with comprehensive data, practical…
+platform_url: http://ddinter.scbdd.com/
+project_id: ddinter
+doi: "10.1093/nar/gkab880"
+description: DDInter is an online drug–drug interaction database curating approximately 240,000 interaction associations across 1,833 approved drugs with severity classifications, mechanism annotations, management strategies, and clinical prescription checking.
 tags:
   - Drug Interaction
   - Database
@@ -15,4 +17,4 @@ impactFactor: 15.0
 quartile: JCR Q1
 ---
 
-Drug-drug interaction (DDI) can trigger many adverse effects in patients and has emerged as a threat to medicine and public health. We present DDInter, a curated DDI database with comprehensive data, practical medication guidance, intuitive function interface, and powerful visualization. DDInter contains about 0.24M DDI associations connecting 1,833 approved drugs. Each interaction is annotated with severity, mechanism description, management strategies, and alternative medications. A prescription checking function is provided to help clinicians decide whether drug combinations can be used safely.
+Drug–drug interactions (DDIs) can trigger clinically significant adverse effects and threaten patient safety. DDInter ([http://ddinter.scbdd.com/](http://ddinter.scbdd.com/)) is a curated DDI knowledgebase containing approximately 0.24 million DDI associations connecting 1,833 approved drugs. Each interaction record is annotated with severity grading, mechanistic descriptions, clinical management recommendations, and therapeutic alternatives, accompanied by an interactive prescription checker to support safe medication combinations.

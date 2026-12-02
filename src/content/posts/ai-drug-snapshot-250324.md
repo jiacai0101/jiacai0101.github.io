@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250324 | TopEC，一种基于3D图神经网络和局部3D描述符的酶分类预测工具，为酶功能预测提供了新的工具
 date: "2025-03-24"
-description: "**期刊**: bioRxiv"
+description: "本文提出基于 3D 图神经网络与局部活性位点 3D 描述符的酶分类预测工具 TopEC，在降低折叠偏差的同时提升了酶功能预测性能。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. gapTrick-Structural characterisation of protein-protein interactions using AlphaFold
 **期刊**: bioRxiv

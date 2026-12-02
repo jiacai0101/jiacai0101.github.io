@@ -1,22 +1,25 @@
 ---
 title: ChemFH
-description: An integrated web platform for screening frequent false positives in chemical biology and drug discovery, combining multitask DMPNN models across 820,000+ compounds with 1,441 alert substructures.
+description: Integrated web platform for screening frequent false positives in chemical biology and hit discovery, combining multi-task DMPNN models across 820,000+ compounds with 1,441 alert substructures.
 external_url: https://chemfh.scbdd.com/
+publication_id: nar2024-chemfh
+venue: "Nucleic Acids Res. 2024"
+status: active
+category: "Web Servers & Predictive Platforms"
+order: 4
 tags:
   - False Positives
   - Screening
   - Chemical Biology
   - API
-category: Interactions & Screening
-order: 7
 ---
 
-An integrated platform for screening frequent false positives in chemical biology and drug discovery.
+An integrated online platform for screening frequent assay false positives and promiscuous compounds in chemical biology and high-throughput screening.
 
 ## Highlights
 
-- Built with multitask DMPNN models and more than 820,000 compounds.
-- Integrates seven categories of false-positive mechanisms, 1,441 alert substructures, and ten filtering rules.
-- Supports batch evaluation and API access for scalable screening.
+- Combines multi-task DMPNN models trained on **820,000+ compounds** with **1,441 structural alert rules** and ten medicinal chemistry filters.
+- Covers seven major interference mechanisms including PAINS, colloidal aggregators, reactive species, and fluorescence interferents.
+- Supports batch screening and programmatic API integration early in hit-to-lead triage.
 
-**Links:** [Paper](https://academic.oup.com/nar/article/52/W1/W439/7680615)
+**Links:** [Paper](/publications/nar2024-chemfh) · [Server](https://chemfh.scbdd.com/)

@@ -1,12 +1,10 @@
 ---
-title: Research Presentation at ICBAI 2024
+title: "2024 International Conference on Biomedical Artificial Intelligence (ICBAI 2024)"
 date: "2024-10-01"
-event: ICBAI 2024
-description: Presented research work at ICBAI 2024.
+role: "Oral presentation"
+description: "Delivered an oral presentation on AI-driven molecular property prediction and open drug discovery platforms at ICBAI 2024."
 tags:
-  - oral
+  - Oral Presentation
 ---
 
-**Location:** Conference Venue
-
-Presented research work at ICBAI 2024.
+Delivered an oral presentation on deep learning frameworks and open web platforms for molecular property prediction and lead optimization at the 2024 International Conference on Biomedical Artificial Intelligence (ICBAI 2024).

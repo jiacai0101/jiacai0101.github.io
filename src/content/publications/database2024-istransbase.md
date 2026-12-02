@@ -4,12 +4,14 @@ author: Jinfu Peng, Jiacai Yi, Guoping Yang, Zhijun Huang, Dongsheng Cao
 date: "2024-06-01"
 journal: Database
 external_url: https://academic.oup.com/database/article/doi/10.1093/database/baae053/7701695
-image: /images/publications/database2024-istransbase.svg
-description: ISTransbase is an online knowledgebase for drug transporters that systematically collects inhibitor and substrate data from the literature. It supports transporter-centered exploration of drug transport mechanisms and…
+platform_url: https://istransbase.scbdd.com/
+project_id: istransbase
+doi: "10.1093/database/baae053"
+description: ISTransbase is an online knowledgebase curating experimentally reported inhibitors and substrates of clinically relevant drug transporters to support ADMET profiling and transporter-mediated interaction analysis.
 tags:
   - Drug Transporters
   - Database
   - Drug Discovery
 ---
 
-ISTransbase is an online knowledgebase for drug transporters that systematically collects inhibitor and substrate data from the literature. It supports transporter-centered exploration of drug transport mechanisms and provides a practical reference resource for ADMET evaluation and transporter-aware drug discovery.
+ISTransbase ([https://istransbase.scbdd.com/](https://istransbase.scbdd.com/)) is an online knowledgebase for drug transporters that systematically curates inhibitor and substrate records from primary literature and public bioactivity resources. It supports transporter-centered exploration of drug disposition mechanisms and provides a structured reference resource for ADMET evaluation and transporter-aware drug discovery.

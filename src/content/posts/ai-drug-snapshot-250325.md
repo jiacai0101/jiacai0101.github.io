@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250325 | GDF-DDI，一种基于图对比学习和双视图融合的药物相互作用预测模型
 date: "2025-03-25"
-description: "**期刊**: Computational Biology and Chemistry"
+description: "本文提出基于图对比学习与双视图融合的药物相互作用预测模型 GDF-DDI，结合知识图谱与分子结构自监督学习提升冷启动泛化能力。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Drug-drug interaction prediction based on graph contrastive learning and dual-view fusion
 **期刊**: Computational Biology and Chemistry
@@ -37,7 +34,7 @@ tags:
 
 **链接**: https://doi.org/10.26434/chemrxiv-2024-twmlz-v2
 
-**简介**: 本文提出了一种结合主动学习(AL)和元动力学(WTMetaD-IB)的自动化工作流程，用于训练反应性机器学习势函数。该方法通过迭代采样和对比学习优化数据集，无需预先了解过渡态结构。实验在$S_N2$反应、甲基转移反应和糖基化反应中验证，结果表明模型在隐式和显式溶剂环境下均能准确预测反应路径和自由能垒。与传统方法相比，WTMetaD-IB AL显著减少了计算成本，为复杂化学反应的动态模拟提供了高效解决方案。
+**简介**: 本文提出了一种结合主动学习(AL)和元动力学(WTMetaD-IB)的自动化工作流程，用于训练反应性机器学习势函数。该方法通过迭代采样和对比学习优化数据集，无需预先了解过渡态结构。实验在SN2反应、甲基转移反应和糖基化反应中验证，结果表明模型在隐式和显式溶剂环境下均能准确预测反应路径和自由能垒。与传统方法相比，WTMetaD-IB AL显著减少了计算成本，为复杂化学反应的动态模拟提供了高效解决方案。
 
 ---
 

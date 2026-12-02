@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250328 | 通过少样本学习整合AlphaFold2，预测突变诱导的相对蛋白质-配体结合亲和力变化
 date: "2025-03-28"
-description: "**期刊:** bioRxiv"
+description: "该研究整合 AlphaFold2 构象子采样、集成对接与少样本连体学习（STGNet），预测蛋白质突变诱导的相对配体结合亲和力变化。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Predicting Mutation-Induced Relative Protein-Ligand Binding Affinity Changes via Conformational Sampling and Diversity Integration with Subsampled Alphafold2 in Few-Shot Learning
 **期刊:** bioRxiv

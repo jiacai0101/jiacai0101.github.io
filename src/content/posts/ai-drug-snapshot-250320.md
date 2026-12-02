@@ -1,16 +1,13 @@
 ---
-title: AI+Drug Snapshot | 250320 | DTIAM通过自监督预训练从大量无标签数据中学习药物和靶标的表示，显著提升了冷启动场景下的预测性能
+title: "AI+Drug Snapshot | 250320 | ABCFold：标准化运行与对比 AlphaFold 3、Boltz-1 和 Chai-1 的结构预测工作流"
 date: "2025-03-20"
-description: 本文提出了ABCFold，简化了AlphaFold 3、Boltz-1和Chai-1的运行与结果比较，通过标准化输入和统一输出格式，提升了用户体验和结果的可比性。该方法通过单一JSON输入文件自动转换为各工具所需格式，支持自定义多序列比对(MSA)和模板，并利用MMseqs2 API生成MSA，避免了本地数据库的下载需求。实验中使用UniRef30和colabfold_envdb数据集进行M...
+description: "本文提出结构预测标准化工作流 ABCFold，通过统一 JSON 输入、自动多序列比对生成与交互式评估简化 AlphaFold 3、Boltz-1 和 Chai-1 的运行与对比。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. ABCFold: easier running and comparison of AlphaFold 3, Boltz-1 and Chai-1
 [biorxiv](https://doi.org/10.1101/2025.03.12.642791)  

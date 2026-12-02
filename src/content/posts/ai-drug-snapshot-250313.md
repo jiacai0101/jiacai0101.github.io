@@ -1,16 +1,13 @@
 ---
 title: AI+Drug Snapshot | 250313 | Llama-Gram通过整合蛋白质折叠嵌入、图分子表示和不确定性估计，解决了幻觉问题
 date: "2025-03-13"
-description: 本文提出了一种基于折叠的端到端药物设计框架Llama-Gram，通过整合蛋白质折叠嵌入、图分子表示和不确定性估计，解决了传统大语言模型在药物设计中的幻觉问题。该方法利用冻结梯度的ESMFold模型和Graph Transformer变体，结合分组查询注意力机制和支持点理论的Gram层，提高了蛋白质-配体相互作用的预测准确性和可靠性。实验在ChEMBL 23、激酶和GPCR数据集上进行，Lla...
+description: "本文提出基于蛋白质折叠嵌入、图变换器与不确定性估计的端到端药物设计框架 Llama-Gram，提升蛋白质–配体相互作用预测与虚拟筛选可靠性。"
 author: Jiacai Yi
 tags:
   - AI+Drug
   - Snapshot
   - Drug Design
 ---
-
-> 关注**`MindDance`**微信公众号，每日推送**AI+Drug**的最新文章和资讯，获取领域最新的技术进展
-
 
 ### 1. Folding-Based End-To-End Chemical Drug Design with Uncertainty Estimation: Tackling Hallucination in the Post-GPT Era 
 [Journal of Medicinal Chemistry](https://doi.org/10.1021/acs.jmedchem.5c00271)
