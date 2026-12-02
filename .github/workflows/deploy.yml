@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Sync Google Scholar"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,12 +32,15 @@ jobs:
           cache: npm
 
       - name: Setup uv (for RenderCV / Typst)
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install CJK fonts for Chinese CV (Typst)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk && fc-cache -f
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build CV (RenderCV YAML -> PDF & cv.md)
+      - name: Build CV (RenderCV EN & ZH YAML -> PDFs & cv.md)
         run: npm run cv:build
 
       - name: Build (Astro + Pagefind index)

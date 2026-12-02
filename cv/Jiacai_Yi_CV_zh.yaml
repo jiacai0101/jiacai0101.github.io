@@ -1,0 +1,381 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Single-source Chinese academic CV for Jiacai Yi (rendered via RenderCV v2.8 + Typst).
+# Run `npm run cv:build` to regenerate public/cv/Jiacai_Yi_CV_zh.pdf (with live Scholar citation sync).
+# Public version intentionally omits private phone, demographics, and registry IDs.
+# For private applications needing a mobile phone number, override locally via CLI:
+#   rendercv render cv/Jiacai_Yi_CV_zh.yaml --cv.phone "+86 1XX-XXXX-XXXX"
+
+cv:
+  name: 蚁佳才
+  headline: 香港浸会大学中医药学院 · 博士后研究员
+  photo: ../public/avatar.jpg
+  email:
+    - yjc970101@163.com
+    - yjc0101@hkbu.edu.hk
+  website: https://jiacai0101.github.io/
+  social_networks:
+    - network: Google Scholar
+      username: jkrVys8AAAAJ
+    - network: ORCID
+      username: 0000-0001-6823-1882
+    - network: GitHub
+      username: jiacai0101
+
+  sections:
+    个人简介:
+      - "国防科技大学计算机学院硕博，现任香港浸会大学中医药学院博士后。研究方向为人工智能与药物研发交叉研究。共发表学术论文25篇，其中以第一/共同第一作者身份在Chemical Reviews、Nature Protocols、Nucleic Acids Research等国际顶级期刊发表SCI论文12篇，其中最高期刊影响因子#zh-u[64.2]，影响因子大于10的#zh-u[8篇]。高被引、热点文章2篇，文章总引用次数#zh-u[5,951+次]；参与国家级科研项目#zh-u[5项]，开发#zh-u[10余款]AI药物设计开放平台，累计访问次数#zh-u[550万]余次。受到来自国内外知名药企、研究所以及企业的关注和认可，其中包括天津超级计算中心，中南大学湘雅医院、湘雅三医院，上海药物研究所，百时美施贵宝，辉瑞，阿斯利康等。曾获#zh-blue[首届中国科协青年人才托举工程博士生专项计划]、#zh-blue[国家奖学金(本硕博)]和#zh-blue[湖南省优秀硕士学位论文]等荣誉，并在中国研究生创新实践大赛获一等奖。具备AI+Science、跨学科协作、高性能计算与工具平台研发能力与科学基础。"
+
+    核心成果与科研实践:
+      - label: "影响因子>40(一作)"
+        details: "1篇"
+        column: left
+      - label: "影响因子>10(一作)"
+        details: "8篇"
+        column: left
+      - label: "中国科协青年人才托举工程博士生专项"
+        details: "2025年"
+        column: left
+      - label: "湖南省优秀硕士学位论文"
+        details: "2024年"
+        column: left
+      - label: "本科、硕士、博士均获国家奖学金"
+        details: "18/21/24年"
+        column: left
+      - label: "国家级竞赛奖项"
+        details: "3项(一、二、三等奖各1项)"
+        column: right
+      - label: "国家级项目参与"
+        details: "5项(包含1项国家重点项目)"
+        column: right
+      - label: "合作、培养学生"
+        details: "国防科大、军医科、中南、湖大、#linebreak()香港浸会大学、哈工深、河套学院等"
+        column: right
+      - label: "科研服务审稿"
+        details: "《Nature Communications》、《npj Artificial Intelligence》等数十期刊"
+        column: right
+
+    代表性学术成果:
+      - num: "1"
+        title: "Diffusion Models for Small-Molecule Design."
+        authors:
+          - "#zh-me[Yi, J.]"
+          - "Li, Y."
+          - "et al."
+        journal: "Chemical Reviews"
+        citation_meta: "accepted/in press, 2026."
+        impact: "第一作者，JCR Q1，影响因子: 64.2，Top期刊，排名 1/402"
+      - num: "2"
+        title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds."
+        authors:
+          - "#zh-me[Yi, J.]"
+          - "Shi, S."
+          - "Fu, L."
+          - "Yang, Z."
+          - "et al."
+        journal: "Nature Protocols"
+        citation_meta: "2024, 19, 1105–1121."
+        impact: "第一作者，JCR Q1，影响因子: 18.4，Top期刊，排名 6/223，Nature子刊"
+      - num: "3"
+        title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development."
+        authors:
+          - "#zh-me[Yi, J.]"
+          - "Tian, Y."
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "accepted/in press, 2026."
+        impact: "第一作者，JCR Q1，影响因子: 15，Top期刊，排名 5/357"
+      - num: "4"
+        title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support."
+        authors:
+          - "Fu, L.#zh-star()"
+          - "Shi, S.#zh-star()"
+          - "#zh-me[Yi, J.#zh-star()]"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2024, 52(W1), W422–W431."
+        impact: "共同第一，JCR Q1，影响因子: 15，Top期刊，排名 5/357，高被引论文、热点论文"
+      - num: "5"
+        title: "MICER: a pre-trained encoder–decoder architecture for molecular image captioning."
+        authors:
+          - "#zh-me[Yi, J.]"
+          - "Wu, C."
+          - "et al."
+        journal: "Bioinformatics"
+        citation_meta: "2022, 38(19), 4562–4572."
+        impact: "第一作者，JCR Q1，影响因子: 5.5，CCF A类文章"
+
+    教育与工作经历:
+      - institution: "香港浸会大学"
+        area: "中医药学院，博士后"
+        date: "2026.03-至今"
+        location: "香港，九龙"
+      - institution: "国防科技大学"
+        area: "计算机学院，计算机科学与技术专业，博士"
+        date: "2022.03-2025.12"
+        location: "湖南，长沙"
+      - institution: "国防科技大学"
+        area: "计算机学院，软件工程专业，硕士"
+        date: "2019.09-2021.12"
+        location: "湖南，长沙"
+      - institution: "东莞理工学院"
+        area: "网络空间安全学院，软件工程专业，本科"
+        date: "2015.09-2019.06"
+        location: "广东，东莞"
+
+    第一 / 共同第一作者论文（12 篇）:
+      - num: "1"
+        title: "Diffusion Models for Small-Molecule Design."
+        authors:
+          - "**Yi, J.**"
+          - "Li, Y."
+          - "et al."
+        journal: "Chemical Reviews"
+        citation_meta: "accepted/in press, 2026."
+      - num: "2"
+        title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds."
+        authors:
+          - "**Yi, J.**"
+          - "Shi, S."
+          - "Fu, L."
+          - "Yang, Z."
+          - "et al."
+        journal: "Nature Protocols"
+        citation_meta: "2024, 19, 1105–1121."
+      - num: "3"
+        title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development."
+        authors:
+          - "**Yi, J.**"
+          - "Tian, Y."
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "accepted/in press, 2026."
+      - num: "4"
+        title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support."
+        authors:
+          - "Fu, L.#zh-star()"
+          - "Shi, S.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2024, 52(W1), W422–W431."
+      - num: "5"
+        title: "Pushing the boundaries of few-shot learning for low-data drug discovery with a Bayesian meta-learning hypernetwork framework."
+        authors:
+          - "**Yi, J.**"
+          - "Jiang, D."
+          - "et al."
+        journal: "Briefings in Bioinformatics"
+        citation_meta: "2025, 26(4), bbaf408."
+      - num: "6"
+        title: "ChemMORT: an automatic ADMET optimization platform using deep learning and multi-objective particle swarm optimization."
+        authors:
+          - "**Yi, J.**"
+          - "Yang, Z."
+          - "et al."
+        journal: "Briefings in Bioinformatics"
+        citation_meta: "2024, 25(2), bbae008."
+      - num: "7"
+        title: "Decoding the limits of deep learning in molecular docking for drug discovery."
+        authors:
+          - "Li, Y.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Chemical Science"
+        citation_meta: "2025, 16(37), 17374–17390."
+      - num: "8"
+        title: "DDInter 2.0: an enhanced drug interaction resource with expanded data coverage, new interaction types, and improved user interface."
+        authors:
+          - "Tian, Y.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2025, 53(D1), D1356–D1362."
+      - num: "9"
+        title: "ChemFH: an integrated tool for screening frequent false positives in chemical biology and drug discovery."
+        authors:
+          - "Shi, S.#zh-star()"
+          - "Fu, L.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2024, 52(W1), W439–W449."
+      - num: "10"
+        title: "MICER: a pre-trained encoder–decoder architecture for molecular image captioning."
+        authors:
+          - "**Yi, J.**"
+          - "Wu, C."
+          - "et al."
+        journal: "Bioinformatics"
+        citation_meta: "2022, 38(19), 4562–4572."
+      - num: "11"
+        title: "DDInter: an online drug–drug interaction database towards improving clinical decision-making and patient safety."
+        authors:
+          - "Xiong, G.#zh-star()"
+          - "Yang, Z.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2022, 50(D1), D1200–D1207."
+      - num: "12"
+        title: "ADMETlab 2.0: an integrated online platform for accurate and comprehensive predictions of ADMET properties."
+        authors:
+          - "Xiong, G.#zh-star()"
+          - "Wu, Z.#zh-star()"
+          - "**Yi, J.#zh-star()**"
+          - "et al."
+        journal: "Nucleic Acids Research"
+        citation_meta: "2021, 49(W1), W5–W14."
+
+    人才计划与主要荣誉:
+      - name: "入选首届中国科协青年人才托举工程博士生专项计划"
+        date: "2025年01月"
+      - name: "博士研究生国家奖学金"
+        date: "2024年12月"
+      - name: "国防科技大学一等优秀奖学金"
+        date: "2024年10月"
+      - name: "获评湖南省优秀硕士学位论文"
+        date: "2024年08月"
+        summary: "论文题目：《面向药物设计的智能支撑平台关键技术及应用研究》"
+      - name: "国防科技大学二等优秀奖学金"
+        date: "2022年10月"
+      - name: "硕士研究生国家奖学金"
+        date: "2021年12月"
+      - name: "第三届中国研究生人工智能创新大赛 · 全国三等奖"
+        date: "2021年12月"
+        summary: "参赛作品：《基于人工智能技术的药物ADMET性质智能预测与优化》"
+      - name: "第二届中国研究生人工智能创新大赛 · 全国一等奖"
+        date: "2020年12月"
+        summary: "参赛作品：《自适应的混合黑盒对抗攻击》"
+      - name: "本科国家奖学金"
+        date: "2018年"
+
+    学术交流与服务:
+      - name: "参加中国科协党校“领航计划”青年科技人才国情研修活动#linebreak()（湖南省科协党校班）并作报告"
+        date: "2025年09月"
+      - name: "参加 2024 ICBAI 大会并作学术报告"
+        date: "2024年10月"
+      - name: "参加义乌合成生物研讨会并作学术报告"
+        date: "2024年09月"
+      - name: "参加中国化学会并作学术海报展示"
+        date: "2024年06月"
+      - name: "参与国家级项目5项，参与发表软件著作权5项"
+      - name: "期刊审稿：包括《Nature Communications》、《npj Artificial Intelligence》、《Journal of Cheminformatics》、《Archives of Computational Methods in Engineering》、《Briefings in Bioinformatics》等期刊"
+
+    个人技能:
+      - bullet: "吃苦耐劳的毅力、高效的执行力、天马行空的想象力、快速学习的能力及跨学科整合能力、较强的图文设计撰写能力等"
+      - bullet: "掌握基于PyTorch的模型设计，领域知识涉及扩散模型、图网络以及主流的大模型技术，较为系统的药物设计思维"
+      - bullet: "较好的团队合作能力，任务调度能力，能充分发挥团队成员的优势，高效高质完成目标。"
+
+    自我评价:
+      - "秉持“#zh-blue[凡事认真，待人真诚，求知创新，脚踏实地，仰望星空]”的座右铭，我在科研道路上始终保持严谨方法与真诚合作的初心；同时坚持“#zh-blue[学科交叉、思维跃动、创新涌现]”的理念，乐于在计算机科学与生物医药之间搭建沟通桥梁，以多学科视角激发创新。多年的项目历练，使我形成了系统化问题拆解、模型设计与工具平台工程化落地的综合能力，并锻造了兼顾学术高度与应用价值的科研观。我热爱并专注当前的研究领域，期待在更广阔的学术与产业场景中，将前沿算法与真实需求深度耦合，持续创造可衡量的社会与行业价值。"
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 0.85cm
+    bottom_margin: 0.85cm
+    left_margin: 1.05cm
+    right_margin: 1.05cm
+    show_footer: false
+    show_top_note: false
+  colors:
+    body: rgb(0, 0, 0)
+    name: rgb(0, 0, 0)
+    headline: rgb(0, 0, 0)
+    connections: rgb(0, 0, 0)
+    section_titles: rgb(0, 0, 0)
+    links: rgb(0, 74, 173)
+    footer: rgb(135, 135, 135)
+    top_note: rgb(135, 135, 135)
+  typography:
+    line_spacing: 0.82em
+    alignment: justified-with-no-hyphenation
+    date_and_location_column_alignment: right
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
+    font_size:
+      body: 11.0pt
+      name: 21pt
+      headline: 10pt
+      connections: 9.5pt
+      section_titles: 1.16em
+    bold:
+      name: true
+      headline: false
+      connections: false
+      section_titles: true
+  links:
+    underline: false
+    show_external_link_icon: false
+  header:
+    alignment: left
+    photo_position: right
+    photo_width: 2.95cm
+    photo_space_left: 0.36cm
+    photo_space_right: 0cm
+    space_below_name: 0.20cm
+    space_below_headline: 0.20cm
+    space_below_connections: 0.20cm
+    connections:
+      hyperlink: true
+      show_icons: false
+      display_urls_instead_of_usernames: false
+      separator: "｜"
+      space_between_connections: 0.22cm
+  section_titles:
+    type: with_full_line
+    line_thickness: 1.4pt
+    space_above: 0.34cm
+    space_below: 0.16cm
+  sections:
+    allow_page_break: true
+    space_between_regular_entries: 1.28em
+    space_between_text_based_entries: 0.42em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 5.5cm
+    side_space: 0cm
+    space_between_columns: 0.20cm
+    allow_page_break: true
+    short_second_row: true
+    degree_width: 0cm
+    summary:
+      space_left: 0cm
+      space_above: 0.08cm
+    highlights:
+      bullet: "•"
+      space_left: 0.12cm
+      space_above: 0.12cm
+      space_between_items: 0.14cm
+      space_between_bullet_and_text: 0.45em
+  templates:
+    footer: ""
+    single_date: "YEAR年MONTH_IN_TWO_DIGITS月"
+    date_range: "START_DATE – END_DATE"
+    education_entry:
+      main_column: "#zh-crimson[INSTITUTION]#h(0.55em)AREA"
+      degree_column: null
+      date_and_location_column: "#zh-edu-right([DATE], [LOCATION])"
+    normal_entry:
+      main_column: "NAME\nSUMMARY"
+      date_and_location_column: "DATE"
+
+locale:
+  language: mandarin_chinese
+  present: 至今
+
+settings:
+  current_date: today
+  render_command:
+    output_folder: rendercv_output
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_typst: false
+    dont_generate_pdf: false
+    dont_generate_png: true
+  pdf_title: 蚁佳才 - 个人简历

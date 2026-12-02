@@ -2,13 +2,15 @@
 # Single-source academic CV for Jiacai Yi (rendered via RenderCV + Typst).
 # Run `npm run cv:build` to regenerate public/cv/Jiacai_Yi_CV.pdf and sync src/content/cv.md.
 # For private applications needing mobile phone or personal email, override via CLI:
-#   rendercv render cv/Jiacai_Yi_CV.yaml --cv.phone "+86 187-0731-2701"
+#   rendercv render cv/Jiacai_Yi_CV.yaml --cv.phone "+86 1XX-XXXX-XXXX"
 
 cv:
   name: Jiacai Yi
   headline: Postdoctoral Researcher · School of Chinese Medicine, Hong Kong Baptist University
   location: Hong Kong SAR
-  email: yjc0101@hkbu.edu.hk
+  email:
+    - yjc970101@163.com
+    - yjc0101@hkbu.edu.hk
   website: https://jiacai0101.github.io/
   social_networks:
     - network: Google Scholar
@@ -20,7 +22,7 @@ cv:
   sections:
     Summary:
       - Postdoctoral researcher at the School of Chinese Medicine, Hong Kong Baptist University, working on AI-enabled drug design and deployable biomedical AI platforms. Ph.D. and M.S. in Computer Science & Software Engineering from the National University of Defense Technology (NUDT).
-      - Published 24 peer-reviewed papers (**12 first / co-first author**, including **8 with IF > 10** and **1 with IF > 40** in *Chemical Reviews*), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
+      - Published 25 peer-reviewed papers (**13 first / co-first author**, including 12 international SCI papers in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
       - Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical organizations including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.
 
     Appointments:
@@ -40,7 +42,7 @@ cv:
         end_date: 2025-12
         location: Changsha, China
         highlights:
-          - "Dissertation: *Research on Key Technologies for Deep Learning-based Small Molecule Drug Design* (Advisors: Prof. Chengkun Wu & Prof. Dong-Sheng Cao)"
+          - "Dissertation: *Research on Key Technologies for Deep Learning-based Small Molecule Drug Design* (Advisors: Prof. Chengkun Wu & Prof. Dong-Sheng Cao)."
           - Focus on molecular property prediction, multi-objective lead optimization, and diffusion-based 3D molecular generation.
       - institution: National University of Defense Technology (NUDT)
         area: Software Engineering
@@ -49,7 +51,7 @@ cv:
         end_date: 2021-12
         location: Changsha, China
         highlights:
-          - "Thesis: *Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design* (**Hunan Provincial Outstanding Master's Thesis**, 2024; National Scholarship, 2021)"
+          - "Thesis: *Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design* (**Hunan Provincial Outstanding Master's Thesis**, 2024; National Scholarship, 2021)."
       - institution: Dongguan University of Technology (DGUT)
         area: Software Engineering (School of Cyberspace Security)
         degree: B.S.
@@ -67,7 +69,7 @@ cv:
           - Dejun Jiang
           - et al.
         date: 2026-11
-        journal: Chemical Reviews · First Author · JCR Q1, IF 64.2 (Rank 1/402)
+        journal: Chemical Reviews · First Author
         doi: 10.1021/acs.chemrev.6c00161
         summary: Accompanied by the interactive companion platform [DiffSMD](https://diffsmd.scbdd.com/).
       - title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds"
@@ -78,7 +80,7 @@ cv:
           - Ziyi Yang
           - et al.
         date: 2024-04
-        journal: Nature Protocols, 19, 1105–1121 · First Author · JCR Q1, IF 18.4 (Rank 6/223)
+        journal: Nature Protocols, 19, 1105–1121 · First Author
         doi: 10.1038/s41596-023-00942-4
       - title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development"
         authors:
@@ -87,7 +89,7 @@ cv:
           - Youchao Deng
           - et al.
         date: 2026-11
-        journal: Nucleic Acids Research, gkag1147 · First Author · JCR Q1, IF 15.0 (Rank 5/357)
+        journal: Nucleic Acids Research, gkag1147 · First Author
         doi: 10.1093/nar/gkag1147
         summary: Open-access peptide ADMET database ([admetatlas.scbdd.com](https://admetatlas.scbdd.com/)) with 39,641 measurements across 37,467 peptides.
       - title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support"
@@ -97,7 +99,7 @@ cv:
           - "**Jiacai Yi†**"
           - et al.
         date: 2024-07
-        journal: Nucleic Acids Research, 52(W1), W422–W431 · Co-First Author (†Equal contribution) · IF 15.0 · ESI Highly Cited & Hot Paper (1,700+ cites)
+        journal: Nucleic Acids Research, 52(W1), W422–W431 · Co-First Author · †Denotes equal contribution · ESI Highly Cited & Hot Paper
         doi: 10.1093/nar/gkae236
       - title: "MICER: a pre-trained encoder–decoder architecture for molecular image captioning"
         authors:
@@ -106,7 +108,7 @@ cv:
           - Xiaochen Zhang
           - et al.
         date: 2022-10
-        journal: Bioinformatics, 38(19), 4562–4572 · First Author · JCR Q1, IF 5.5, CCF-A
+        journal: Bioinformatics, 38(19), 4562–4572 · First Author · CCF-A
         doi: 10.1093/bioinformatics/btac545
 
     Other First & Co-First Publications:
@@ -116,7 +118,20 @@ cv:
       - number: "Shi, S.†, Fu, L.†, **Yi, J.†**, et al. ChemFH: an integrated tool for screening frequent false positives in chemical biology and drug discovery. *Nucleic Acids Research*, 2024, 52(W1), W439–W449. (Co-First Author)"
       - number: "**Yi, J.**, Yang, Z., et al. ChemMORT: an automatic ADMET optimization platform using deep learning and multi-objective particle swarm optimization. *Briefings in Bioinformatics*, 2024, 25(2), bbae008. (First Author)"
       - number: "Xiong, G.†, Yang, Z.†, **Yi, J.†**, et al. DDInter: an online drug–drug interaction database towards improving clinical decision-making and patient safety. *Nucleic Acids Research*, 2022, 50(D1), D1200–D1207. (Co-First Author; 180+ cites)"
+      - number: "**Yi, J.**, Liu, B., Yao, L., Zhao, W. Satellite cyber situational understanding based on knowledge reasoning. *Systems Engineering and Electronics*, 2022, 44(5), 1595–1604. (First Author)"
       - number: "Xiong, G.†, Wu, Z.†, **Yi, J.†**, et al. ADMETlab 2.0: an integrated online platform for accurate and comprehensive predictions of ADMET properties. *Nucleic Acids Research*, 2021, 49(W1), W5–W14. (Co-First Author; ESI Highly Cited; 3,300+ cites)"
+
+    Selected Co-Authored Publications:
+      - number: 'Zhou, Y., Yang, S., Wang, X., He, Y., Tian, Y., **Yi, J.**, et al. DeepCYP: an integrated deep learning web server for the holistic "pathway–site–product" prediction of CYP450 metabolism. *Nucleic Acids Research*, 2026, 54(W1), W22–W32.'
+      - number: "Huang, B., Cao, D.-S., Lu, A., Qian, R., Zhu, T., **Yi, J.**, et al. Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability. *Digital Discovery*, 2026. (DOI: 10.1039/D6DD00558F)"
+      - number: "Zeng, D., Li, T., Yang, J., **Yi, J.**, et al. Expert-inspired multi-agent coordination for multi-objective molecular optimization. *Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-26)*, 2026, 40(41)."
+      - number: "Tian, Y., **Yi, J.**, Li, K., Peng, J., Deng, Y., Jiang, D., Cao, D.-S. Machine learning prediction of pediatric adverse drug reactions using consensus-derived scarce data. *Communications Chemistry*, 2025, 8, 391."
+      - number: "Li, K., **Yi, J.**, Ye, Q., Yang, X., Yu, L., Deng, Y., et al. A fused deep learning approach to transform drug repositioning. *Communications Chemistry*, 2025, 8, 340."
+      - number: "Zhou, Y., Jiang, D., Wei, X., **Yi, J.**, Wang, Y., Deng, Y., Cao, D.-S. DeepMetab: a comprehensive and mechanistically informed graph learning framework for end-to-end drug metabolism prediction. *Chemical Science*, 2025, 16, 16908–16922."
+      - number: "Peng, J., **Yi, J.**, Yang, G., Huang, Z., Cao, D.-S. ISTransbase: an online database for inhibitor and substrate of drug transporters. *Database*, 2024, 2024, baae053."
+      - number: "Zhang, X., Wu, C., **Yi, J.**, Zeng, X., Yang, C., Lyu, A., Hou, T., Cao, D.-S. Pushing the boundaries of molecular property prediction for drug discovery with multitask learning BERT enhanced by SMILES enumeration. *Research*, 2022, 2022, 0004."
+      - number: "Zhang, X., **Yi, J.**, Yang, G., Wu, C., Hou, T., Cao, D.-S. ABC-Net: a divide-and-conquer based deep learning architecture for SMILES recognition from molecular images. *Briefings in Bioinformatics*, 2022, 23(2), bbac033."
+      - number: "Zhang, X., Wu, C., Yang, Z., Wu, Z., **Yi, J.**, Hsieh, C.-Y., Hou, T., Cao, D.-S. MG-BERT: leveraging unsupervised atomic representation learning for molecular property prediction. *Briefings in Bioinformatics*, 2021, 22(6), bbab152."
 
     Open Scientific Platforms:
       - label: ADMETatlas
@@ -127,15 +142,15 @@ cv:
         details: "Flagship ADMET prediction platforms covering 119 endpoints, uncertainty estimation, and API access ([admetlab3.scbdd.com](https://admetlab3.scbdd.com/))."
       - label: OptADMET & DeepCYP
         details: "Substructure-based lead optimization ([OptADMET](https://cadd.nscc-tj.cn/deploy/optadmet/)) and end-to-end CYP450 metabolism prediction ([DeepCYP](https://deepcyp.scbdd.com/))."
-      - label: DDInter 2.0 & ChemFH
-        details: "Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)) and frequent-hitter screening tool ([ChemFH](https://chemfh.scbdd.com/))."
+      - label: DDInter 2.0, ChemFH & ISTransbase
+        details: "Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)), frequent-hitter screening ([ChemFH](https://chemfh.scbdd.com/)), and drug transporter knowledgebase ([ISTransbase](https://istransbase.scbdd.com/))."
       - label: MindDance Ecosystem
         details: "Research intelligence and strategy tools including [AIDD Brief](https://brief.minddanceai.com/) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals)."
 
     Honors & Awards:
       - name: CAST Youth Talent Support Program for Doctoral Students (Inaugural Cohort)
         date: 2025-01
-        summary: "China Association for Science and Technology · STID: 156-O-520-0001022-6"
+        summary: China Association for Science and Technology
       - name: National Scholarship for Doctoral Students
         date: 2024-12
         summary: Ministry of Education of China (awarded consecutively across B.S., M.S., and Ph.D. levels)
@@ -181,15 +196,13 @@ cv:
       - name: Yiwu Synthetic Biology Symposium
         date: 2024-09
         summary: Academic talk
-      - name: Chinese Chemical Society (CCS) Congress
+      - name: 34th Chinese Chemical Society (CCS) Congress (Guangzhou)
         date: 2024-06
         summary: Poster presentation
 
     Academic Service:
       - label: Journal Peer Reviewer
         details: "10+ peer-reviewed journals including *Nature Communications*, *npj Artificial Intelligence*, *Communications Biology*, *Briefings in Bioinformatics*, *Journal of Cheminformatics*, *Journal of Chemical Information and Modeling*, *Journal of Computer-Aided Molecular Design*, and *Archives of Computational Methods in Engineering*."
-      - label: Complete Publication Record
-        details: "24 peer-reviewed articles (including co-authored works in *AAAI-26*, *Nucleic Acids Research*, *Chemical Science*, *Communications Chemistry*, and *Digital Discovery*) indexed on [Google Scholar](https://scholar.google.com/citations?user=jkrVys8AAAAJ). †Denotes equal contribution."
 
     Skills:
       - label: AI & Modeling
@@ -220,7 +233,7 @@ design:
     top_note: rgb(128, 128, 128)
   typography:
     line_spacing: 0.68em
-    alignment: left
+    alignment: justified-with-no-hyphenation
     date_and_location_column_alignment: right
     font_family:
       body: Source Sans 3
@@ -267,7 +280,7 @@ design:
     date_and_location_width: 3.6cm
     side_space: 0.15cm
     space_between_columns: 0.28cm
-    allow_page_break: false
+    allow_page_break: true
     short_second_row: true
     degree_width: 1.15cm
     highlights:
@@ -282,6 +295,20 @@ design:
 
 locale:
   language: english
+  present: Present
+  month_abbreviations:
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
 
 settings:
   current_date: today
