@@ -2,31 +2,42 @@
 #import "@preview/rendercv:0.3.0": *
 
 {% if locale.language == "mandarin_chinese" %}
-#let zh-fonts = ("Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC")
-#let zh-black = rgb(0, 0, 0)
-#let zh-blue-rgb = rgb(0, 74, 173)
-#let zh-orange-rgb = rgb(204, 78, 0)
-#let zh-red-rgb = rgb(204, 0, 0)
-#let zh-muted-rgb = rgb(84, 84, 84)
-#let zh-rule-color = rgb(72, 72, 72)
-
+#let cv-fonts = ("Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC")
+#let zh-fonts = cv-fonts
 #set text(cjk-latin-spacing: none)
+{% else %}
+#let cv-fonts = "{{ design.typography.font_family.body }}"
+{% endif %}
 
-#let zh-rule() = line(
+#let cv-black = rgb(0, 0, 0)
+#let cv-blue-rgb = rgb(0, 74, 173)
+#let cv-orange-rgb = rgb(204, 78, 0)
+#let cv-red-rgb = rgb(204, 0, 0)
+#let cv-muted-rgb = rgb(84, 84, 84)
+#let cv-rule-color = rgb(72, 72, 72)
+
+#let zh-black = cv-black
+#let zh-blue-rgb = cv-blue-rgb
+#let zh-orange-rgb = cv-orange-rgb
+#let zh-red-rgb = cv-red-rgb
+#let zh-muted-rgb = cv-muted-rgb
+#let zh-rule-color = cv-rule-color
+
+#let cv-rule() = line(
   length: 100%,
-  stroke: (paint: zh-rule-color, thickness: 1.4pt, dash: (4.6pt, 1.35pt)),
+  stroke: (paint: cv-rule-color, thickness: 1.4pt, dash: (4.6pt, 1.35pt)),
 )
+#let zh-rule = cv-rule
 
 // Top-level page breaks via level-3 headings (group-sections places headings at document root)
 #show heading.where(level: 3): it => {
   pagebreak(weak: true)
   if it.body != [\_\_break\_\_] and it.body != [__break__] {
-    block(above: 0pt, below: 0.28cm, width: 100%)[
-      #align(center)[#text(font: zh-fonts, size: 18pt, weight: "bold", fill: zh-black)[#it.body]]
+    block(above: 0pt, below: 0.30cm, width: 100%)[
+      #align(center)[#text(font: cv-fonts, size: {% if locale.language == "mandarin_chinese" %}18pt{% else %}17.5pt{% endif %}, weight: "bold", fill: cv-black)[#it.body]]
     ]
   }
 }
-{% endif %}
 
 // Apply the rendercv template with custom configuration
 #show: rendercv.with(
@@ -119,10 +130,9 @@
     day: {{ settings._resolved_current_date.day }},
   ),
 )
-{% if locale.language == "mandarin_chinese" %}
 
-// Exact section heading + dashed divider matching original CV (no #set/#show after rendercv.with)
-#let zh-h2(body, above: 0.46cm, below: 0.24cm) = block(
+// Exact section heading + dashed divider (unified across EN & ZH)
+#let cv-h2(body, above: 0.46cm, below: 0.24cm) = block(
   above: above,
   below: below,
   sticky: true,
@@ -130,19 +140,20 @@
   stack(
     dir: ttb,
     spacing: 4pt,
-    text(font: zh-fonts, size: 12.8pt, weight: "bold", fill: zh-black)[#body],
-    zh-rule(),
+    text(font: cv-fonts, size: {% if locale.language == "mandarin_chinese" %}12.8pt{% else %}12.4pt{% endif %}, weight: "bold", fill: cv-black)[#body],
+    cv-rule(),
   ),
 )
+#let zh-h2 = cv-h2
 
-// Academic accent helpers matching exact measured RGB palette of original CV
-#let zh-blue(body) = text(fill: zh-blue-rgb, weight: "bold", body)
-#let zh-amber(body) = text(fill: zh-orange-rgb, weight: "bold", body)
-#let zh-crimson(body) = text(fill: zh-red-rgb, weight: "bold", body)
-#let zh-u(body) = box(underline(offset: 1.9pt, stroke: 0.75pt + zh-blue-rgb, evade: false, text(fill: zh-blue-rgb, weight: "bold", body)))
-#let zh-me(body) = underline(offset: 1.8pt, stroke: 0.75pt + zh-black, evade: false, strong(body))
-#let zh-star() = [\*]
-#let zh-arrow() = pad(
+// Academic accent helpers matching exact measured RGB palette
+#let cv-blue(body) = text(fill: cv-blue-rgb, weight: "bold", body)
+#let cv-amber(body) = text(fill: cv-orange-rgb, weight: "bold", body)
+#let cv-crimson(body) = text(fill: cv-red-rgb, weight: "bold", body)
+#let cv-u(body) = box(underline(offset: 1.9pt, stroke: 0.75pt + cv-blue-rgb, evade: false, text(fill: cv-blue-rgb, weight: "bold", body)))
+#let cv-me(body) = underline(offset: 1.8pt, stroke: 0.75pt + cv-black, evade: false, strong(body))
+#let cv-star() = [\*]
+#let cv-arrow() = pad(
   top: 2.2pt,
   polygon(
     fill: rgb(65, 65, 65),
@@ -153,6 +164,14 @@
   ),
 )
 
+#let zh-blue = cv-blue
+#let zh-amber = cv-amber
+#let zh-crimson = cv-crimson
+#let zh-u = cv-u
+#let zh-me = cv-me
+#let zh-star = cv-star
+#let zh-arrow = cv-arrow
+
 #let zh-edu-right(d, loc) = grid(
   columns: (1fr, 2.05cm),
   column-gutter: 0.24cm,
@@ -160,7 +179,14 @@
   [#d], [#loc],
 )
 
-#let zh-summary-table(title, rows, cols: (1fr, auto), val-align: right, key-size: 10.5pt, val-size: 10.5pt) = {
+#let cv-edu-right(d, loc) = grid(
+  columns: (1fr, 2.90cm),
+  column-gutter: 0.20cm,
+  align: (right + top, right + top),
+  [#d], [#loc],
+)
+
+#let cv-summary-table(title, rows, cols: (1fr, auto), val-align: right, key-size: 10.5pt, val-size: 10.5pt, title-size: 12.6pt, row-gap: 10pt, line-lead: 0.62em) = {
   block(
     width: 100%,
     breakable: false,
@@ -169,24 +195,25 @@
       stack(
         dir: ttb,
         spacing: 4pt,
-        text(size: 12.6pt, weight: "bold", fill: zh-black)[#title],
-        zh-rule(),
+        text(size: title-size, weight: "bold", fill: cv-black)[#title],
+        cv-rule(),
       )
-      v(7pt)
-      set par(leading: 0.62em, justify: false)
+      v(7.5pt)
+      set par(leading: line-lead, justify: false)
       grid(
         columns: cols,
-        column-gutter: 5pt,
-        row-gutter: 10pt,
+        column-gutter: 6pt,
+        row-gutter: row-gap,
         align: (left + top, val-align + top),
         ..rows.map(((k, v)) => (
-          text(size: key-size, fill: zh-black)[#k],
-          text(size: val-size, fill: zh-black)[#v],
+          text(size: key-size, fill: cv-black)[#k],
+          text(size: val-size, fill: cv-black)[#v],
         )).flatten(),
       )
     },
   )
 }
+#let zh-summary-table = cv-summary-table
 
 #let zh-matrix(left-title, left-rows, right-title, right-rows) = {
   block(above: 0.54cm, below: 0.18cm, width: 100%, breakable: false)[
@@ -194,9 +221,20 @@
       columns: (0.98fr, 1.02fr),
       column-gutter: 0.44cm,
       align: top,
-      zh-summary-table(left-title, left-rows, cols: (1fr, auto), val-align: right, key-size: 10.4pt, val-size: 10.4pt),
-      zh-summary-table(right-title, right-rows, cols: (auto, 1fr), val-align: left, key-size: 10.4pt, val-size: 9.6pt),
+      cv-summary-table(left-title, left-rows, cols: (1fr, auto), val-align: right, key-size: 10.4pt, val-size: 10.4pt, title-size: 12.6pt, row-gap: 10pt, line-lead: 0.62em),
+      cv-summary-table(right-title, right-rows, cols: (auto, 1fr), val-align: left, key-size: 10.4pt, val-size: 9.6pt, title-size: 12.6pt, row-gap: 10pt, line-lead: 0.62em),
     )
   ]
 }
-{% endif %}
+
+#let cv-matrix(left-title, left-rows, right-title, right-rows) = {
+  block(above: 0.62cm, below: 0.28cm, width: 100%, breakable: false)[
+    #grid(
+      columns: (0.94fr, 1.06fr),
+      column-gutter: 0.44cm,
+      align: top,
+      cv-summary-table(left-title, left-rows, cols: (1fr, auto), val-align: right, key-size: 9.9pt, val-size: 9.9pt, title-size: 12.0pt, row-gap: 11.5pt, line-lead: 0.78em),
+      cv-summary-table(right-title, right-rows, cols: (auto, 1fr), val-align: left, key-size: 9.9pt, val-size: 9.4pt, title-size: 12.0pt, row-gap: 11.5pt, line-lead: 0.78em),
+    )
+  ]
+}

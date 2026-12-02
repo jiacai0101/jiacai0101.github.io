@@ -1,13 +1,17 @@
 export interface NewsItem {
-    date: string;        // display date, e.g. "Apr 2026"
-    dateZh: string;      // display date in Chinese, e.g. "2026年4月"
+    date: string;        // display date, e.g. "Nov 2026"
+    dateZh: string;      // display date in Chinese, e.g. "2026年11月"
     sortDate: string;    // ISO for sorting
     badge: string;
-    title: string;
-    summary: string;
-    summaryZh: string;
+    title: string;       // concise headline (EN)
+    titleZh: string;     // concise headline (ZH)
+    venue?: string;      // journal, conference, institution, or domain
+    venueZh?: string;    // localized venue (defaults to venue)
+    venueMono?: boolean; // render domain / code-style venue in monospace
+    summary: string;     // concise 1-line context (EN)
+    summaryZh: string;   // concise 1-line context (ZH)
     description: string;
-    link?: { text: string; url: string };
+    link?: { text: string; textZh?: string; url: string };
 }
 
 // Sorted newest-first.
@@ -18,109 +22,127 @@ export const NEWS: NewsItem[] = [
         sortDate: "2026-11-25",
         badge: "Paper",
         title: "Diffusion Models for Small-Molecule Design",
+        titleZh: "Diffusion Models for Small-Molecule Design",
+        venue: "Chemical Reviews",
         summary:
-            "First-authored review on Diffusion Models for Small-Molecule Design published in Chemical Reviews, accompanied by the DiffSMD companion platform.",
+            "First-authored review charting diffusion-based small-molecule design, with the DiffSMD companion platform.",
         summaryZh:
-            "第一作者综述发表于 Chemical Reviews，系统梳理小分子扩散生成模型，并同步上线配套平台 DiffSMD。",
+            "第一作者综述系统梳理小分子扩散生成模型，并同步上线交互式配套平台 DiffSMD。",
         description:
             "First-authored review published in Chemical Reviews charting methodological foundations, controllable generation, and validation for diffusion-based small-molecule design, alongside the DiffSMD companion platform.",
-        link: { text: "Paper", url: "/publications/chemrev2026-diffusion-small-molecule" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/chemrev2026-diffusion-small-molecule" },
     },
     {
         date: "Nov 2026",
         dateZh: "2026年11月",
         sortDate: "2026-11-18",
         badge: "Paper",
-        title: "Pocket-Based 3D Molecular Generation: Binding-Environment Representations and Pocket Adaptability",
+        title: "Pocket-Based 3D Molecular Generation",
+        titleZh: "Pocket-Based 3D Molecular Generation",
+        venue: "Digital Discovery",
         summary:
-            "Co-authored review on pocket-based 3D molecular generation and binding-environment adaptability published in Digital Discovery.",
+            "Co-authored review on binding-environment representations and pocket conformational adaptability.",
         summaryZh:
-            "合作综述发表于 Digital Discovery，探讨基于靶点口袋的三维分子生成与构象适应性。",
+            "合作综述探讨基于靶点口袋的三维分子生成表征与构象适应性。",
         description:
             "Review published in Digital Discovery examining binding-environment representations and pocket conformational adaptability in 3D structure-based molecular generation.",
-        link: { text: "Paper", url: "/publications/digdiscov2026-pocket-3d-generation" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/digdiscov2026-pocket-3d-generation" },
     },
     {
         date: "Nov 2026",
         dateZh: "2026年11月",
         sortDate: "2026-11-13",
         badge: "Paper",
-        title: "ADMETatlas: an online database of peptide ADMET evidence toward peptide therapeutic development",
+        title: "ADMETatlas: Peptide ADMET & Developability Database",
+        titleZh: "ADMETatlas：多肽 ADMET 与成药性数据库",
+        venue: "Nucleic Acids Research",
         summary:
-            "First-authored paper introducing ADMETatlas, an open-access peptide ADMET and developability database, published in Nucleic Acids Research.",
+            "First-authored paper introducing an open-access database of 39,641 experimental peptide measurements.",
         summaryZh:
-            "第一作者论文发表于 Nucleic Acids Research，推出免费开放的多肽 ADMET 与成药性数据库 ADMETatlas。",
+            "第一作者论文推出免费开放的多肽成药性证据数据库，收录 39,641 条实验数据。",
         description:
             "First-authored paper published in Nucleic Acids Research introducing ADMETatlas (admetatlas.scbdd.com), an open-access curated peptide ADMET, safety, and developability database.",
-        link: { text: "Paper", url: "/publications/nar2026-admetatlas" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/nar2026-admetatlas" },
     },
     {
         date: "Jul 2026",
-        dateZh: "2026年7月",
+        dateZh: "2026年07月",
         sortDate: "2026-07-21",
         badge: "Release",
-        title: "Released AIDD Idea Atlas — 100 literature-grounded AI drug discovery research proposals",
+        title: "AIDD Idea Atlas",
+        titleZh: "AIDD Idea Atlas",
+        venue: "aiddea.minddanceai.com",
+        venueMono: true,
         summary:
-            "Released AIDD Idea Atlas (aiddea.minddanceai.com), an open atlas of 100 literature-grounded research proposals across AI-driven drug discovery.",
+            "Released an open atlas of 100 literature-grounded research proposals across AI-driven drug discovery.",
         summaryZh:
-            "发布 AIDD Idea Atlas（aiddea.minddanceai.com），整理 100 项基于前沿文献的 AI 药物发现研究课题。",
+            "发布 AI 药物发现研究课题图谱，整理 100 项基于前沿文献的研究课题与科学瓶颈。",
         description:
             "Released AIDD Idea Atlas v1.11.0 (aiddea.minddanceai.com), compiling 100 literature-grounded research proposals with explicit scientific bottlenecks, hypotheses, and experimental ground truth.",
-        link: { text: "Visit", url: "https://aiddea.minddanceai.com/" },
+        link: { text: "Visit", textZh: "访问", url: "https://aiddea.minddanceai.com/" },
     },
     {
         date: "May 2026",
-        dateZh: "2026年5月",
+        dateZh: "2026年05月",
         sortDate: "2026-05-19",
         badge: "Paper",
-        title:
-            "DeepCYP: an integrated deep learning web server for the holistic “pathway–site–product” prediction of CYP450 metabolism",
+        title: "DeepCYP: Holistic CYP450 Metabolism Prediction",
+        titleZh: "DeepCYP：端到端 CYP450 代谢预测平台",
+        venue: "Nucleic Acids Research",
         summary:
-            "Co-authored paper presenting DeepCYP for end-to-end CYP450 metabolism prediction published in the Nucleic Acids Research Web Server Issue.",
+            "Co-authored Web Server paper for end-to-end pathway–site–product prediction across nine CYP isoforms.",
         summaryZh:
-            "合作论文发表于 Nucleic Acids Research（Web Server 专刊），推出端到端 CYP450 代谢预测平台 DeepCYP。",
+            "合作论文发表于 Web Server 专刊，实现九大主要 CYP 亚型“途径—位点—产物”全链条预测。",
         description:
             "Paper published in Nucleic Acids Research presenting DeepCYP, a deep learning web server that jointly predicts the metabolic pathway, site of metabolism, and resulting product for CYP450-mediated drug metabolism.",
-        link: { text: "Paper", url: "/publications/nar2026-deepcyp" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/nar2026-deepcyp" },
     },
     {
         date: "Apr 2026",
-        dateZh: "2026年4月",
+        dateZh: "2026年04月",
         sortDate: "2026-04-07",
         badge: "Release",
-        title: "Launched MindDance AIDD Brief — a bilingual daily research briefing site",
+        title: "AIDD Brief",
+        titleZh: "AIDD Brief",
+        venue: "brief.minddanceai.com",
+        venueMono: true,
         summary:
-            "Launched AIDD Brief (brief.minddanceai.com), an open-access bilingual daily research briefing for AI-driven drug discovery.",
+            "Launched an open-access bilingual daily research briefing for AI-driven drug discovery.",
         summaryZh:
-            "上线 AIDD Brief（brief.minddanceai.com），提供免费开放的 AI 药物发现中英双语每日简报。",
+            "上线免费开放的 AI 药物发现中英双语每日科研简报，持续追踪前沿文献与转化动态。",
         description:
             "Released AIDD Brief (brief.minddanceai.com), a bilingual (EN/ZH) daily briefing site covering AI-driven drug discovery, with automated paper fetching, LLM-powered scoring, and curated digests.",
-        link: { text: "Visit", url: "https://brief.minddanceai.com/" },
+        link: { text: "Visit", textZh: "访问", url: "https://brief.minddanceai.com/" },
     },
     {
         date: "Mar 2026",
-        dateZh: "2026年3月",
+        dateZh: "2026年03月",
         sortDate: "2026-03-14",
         badge: "Paper",
-        title: "Expert-Inspired Multi-Agent Coordination for Multi-Objective Molecular Optimization",
+        title: "MAMO: Multi-Agent Multi-Objective Molecular Optimization",
+        titleZh: "MAMO：多智能体协同多目标分子优化",
+        venue: "AAAI-26",
         summary:
-            "Co-authored paper on multi-agent coordination for multi-objective molecular optimization (MAMO) published at AAAI-26.",
+            "Co-authored paper introducing expert-inspired multi-agent coordination for multi-objective lead optimization.",
         summaryZh:
-            "合作论文发表于 AAAI-26，提出多智能体协同框架 MAMO，解决多目标分子优化难题。",
+            "合作论文提出受专家分工启发的多智能体协同框架，解决多目标分子优化冲突难题。",
         description:
             "AAAI-26 paper introducing MAMO, a multi-agent molecular design framework in which specialized agents and a central scheduler balance conflicting optimization objectives.",
-        link: { text: "Paper", url: "/publications/aaai2026-multiagent-molopt" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/aaai2026-multiagent-molopt" },
     },
     {
         date: "Mar 2026",
-        dateZh: "2026年3月",
+        dateZh: "2026年03月",
         sortDate: "2026-03-01",
         badge: "Career",
-        title: "Started postdoctoral research at Hong Kong Baptist University",
+        title: "Joined Hong Kong Baptist University",
+        titleZh: "加入香港浸会大学中医药学院",
+        venue: "School of Chinese Medicine",
+        venueZh: "博士后研究员",
         summary:
-            "Joined the School of Chinese Medicine, Hong Kong Baptist University, as a postdoctoral researcher.",
+            "Started postdoctoral research on AI-enabled drug design and deployable biomedical AI platforms.",
         summaryZh:
-            "加入香港浸会大学中医药学院，担任博士后研究员。",
+            "担任博士后研究员，开展人工智能与药物研发交叉研究及开放科学平台建设。",
         description:
             "Joined the School of Chinese Medicine, Hong Kong Baptist University, as a postdoctoral researcher.",
     },
@@ -129,9 +151,12 @@ export const NEWS: NewsItem[] = [
         dateZh: "2025年12月",
         sortDate: "2025-12-08",
         badge: "Milestone",
-        title: "Successfully defended Ph.D. dissertation",
+        title: "Defended Ph.D. Dissertation",
+        titleZh: "通过博士学位论文答辩",
+        venue: "NUDT",
+        venueZh: "国防科技大学",
         summary:
-            "Defended Ph.D. dissertation in Computer Science and Technology at the National University of Defense Technology.",
+            "Completed Ph.D. in Computer Science and Technology at the National University of Defense Technology.",
         summaryZh:
             "顺利通过国防科技大学计算机科学与技术专业博士学位论文答辩。",
         description:
@@ -139,40 +164,48 @@ export const NEWS: NewsItem[] = [
     },
     {
         date: "Sep 2025",
-        dateZh: "2025年9月",
+        dateZh: "2025年09月",
         sortDate: "2025-09-01",
         badge: "Talk",
-        title: "Delivered a report at the CAST Young Scientific Talent Pilot Program",
+        title: "CAST Young Scientific Talent Pilot Program",
+        titleZh: "中国科协青年科技人才“领航计划”报告",
+        venue: "Hunan",
+        venueZh: "湖南",
         summary:
-            "Delivered an invited report at the CAST Young Scientific Talent Pilot Program workshop in Hunan.",
+            "Delivered an invited report at the CAST Young Scientific Talent Pilot Program workshop.",
         summaryZh:
-            "受邀在中国科协青年科技人才“领航计划”（湖南）交流活动中作报告。",
+            "受邀在中国科协党校“领航计划”青年科技人才国情研修活动中作交流报告。",
         description:
             "Presented at the CAST Young Scientific Talent Pilot Program in Hunan and exchanged ideas with fellow early-career researchers.",
-        link: { text: "News", url: "https://news.qq.com/rain/a/20250924A01T5000" },
+        link: { text: "News", textZh: "报道", url: "https://news.qq.com/rain/a/20250924A01T5000" },
     },
     {
         date: "Aug 2025",
-        dateZh: "2025年8月",
+        dateZh: "2025年08月",
         sortDate: "2025-08-19",
         badge: "Paper",
-        title: "Decoding the limits of deep learning in molecular docking for drug discovery",
+        title: "Decoding the Limits of Deep Learning in Molecular Docking",
+        titleZh: "Decoding the Limits of Deep Learning in Molecular Docking",
+        venue: "Chemical Science",
         summary:
-            "Co-first-authored benchmark decoding the limits of deep learning in molecular docking published in Chemical Science.",
+            "Co-first-authored benchmark dissecting generalization limits and failure modes of deep learning docking.",
         summaryZh:
-            "共同一作论文发表于 Chemical Science，系统评估深度学习分子对接的能力边界与局限。",
+            "共同一作论文系统评估深度学习分子对接的能力边界与典型失效模式。",
         description:
             "Co-first authored paper published in Chemical Science (RSC), systematically decoding the boundaries and failure modes of deep learning-based molecular docking.",
-        link: { text: "Paper", url: "/publications/chemsci2025-docking-limits" },
+        link: { text: "Paper", textZh: "论文", url: "/publications/chemsci2025-docking-limits" },
     },
     {
         date: "Jan 2025",
-        dateZh: "2025年1月",
+        dateZh: "2025年01月",
         sortDate: "2025-01-01",
         badge: "Award",
-        title: "Selected for the inaugural CAST Youth Talent Support Program for doctoral students",
+        title: "CAST Youth Talent Support Program",
+        titleZh: "入选首届中国科协青年人才托举工程",
+        venue: "Inaugural Doctoral Cohort",
+        venueZh: "博士生专项计划",
         summary:
-            "Selected for the inaugural doctoral-student cohort of the CAST Youth Talent Support Program.",
+            "Selected for the inaugural doctoral-student track of the CAST Youth Talent Support Program.",
         summaryZh:
             "入选首届中国科协青年人才托举工程博士生专项计划。",
         description:

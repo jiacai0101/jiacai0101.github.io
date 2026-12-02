@@ -9,9 +9,17 @@ function formatDate(
     if (!dateValue) return undefined;
     const date = typeof dateValue === "string" ? new Date(dateValue) : dateValue;
     if (isNaN(date.getTime())) return undefined;
-    const tag = locale === "zh" ? "zh-CN" : "en-US";
+    if (locale === "zh") {
+        const year = date.getUTCFullYear();
+        const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+        if (includeDay) {
+            const day = String(date.getUTCDate()).padStart(2, "0");
+            return `${year}年${month}月${day}日`;
+        }
+        return `${year}年${month}月`;
+    }
     return date.toLocaleDateString(
-        tag,
+        "en-US",
         includeDay
             ? { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }
             : { year: "numeric", month: "long", timeZone: "UTC" },

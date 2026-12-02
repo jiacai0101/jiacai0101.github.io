@@ -62,7 +62,7 @@ cv:
           - "Li, Y."
           - "et al."
         journal: "Chemical Reviews"
-        citation_meta: "accepted/in press, 2026."
+        citation_meta: "2026, DOI: 10.1021/acs.chemrev.6c00161."
         impact: "第一作者，JCR Q1，影响因子: 64.2，Top期刊，排名 1/402"
       - num: "2"
         title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds."
@@ -82,8 +82,8 @@ cv:
           - "Tian, Y."
           - "et al."
         journal: "Nucleic Acids Research"
-        citation_meta: "accepted/in press, 2026."
-        impact: "第一作者，JCR Q1，影响因子: 15，Top期刊，排名 5/357"
+        citation_meta: "2026, gkag1147."
+        impact: "第一作者，JCR Q1，影响因子: 15.0，Top期刊，排名 5/357"
       - num: "4"
         title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support."
         authors:
@@ -93,7 +93,7 @@ cv:
           - "et al."
         journal: "Nucleic Acids Research"
         citation_meta: "2024, 52(W1), W422–W431."
-        impact: "共同第一，JCR Q1，影响因子: 15，Top期刊，排名 5/357，高被引论文、热点论文"
+        impact: "共同第一，JCR Q1，影响因子: 15.0，Top期刊，排名 5/357，高被引论文、热点论文"
       - num: "5"
         title: "MICER: a pre-trained encoder–decoder architecture for molecular image captioning."
         authors:
@@ -130,7 +130,7 @@ cv:
           - "Li, Y."
           - "et al."
         journal: "Chemical Reviews"
-        citation_meta: "accepted/in press, 2026."
+        citation_meta: "2026, DOI: 10.1021/acs.chemrev.6c00161."
       - num: "2"
         title: "OptADMET: a web-based tool for substructure modifications to improve ADMET properties of lead compounds."
         authors:
@@ -148,7 +148,7 @@ cv:
           - "Tian, Y."
           - "et al."
         journal: "Nucleic Acids Research"
-        citation_meta: "accepted/in press, 2026."
+        citation_meta: "2026, gkag1147."
       - num: "4"
         title: "ADMETlab 3.0: an updated comprehensive online ADMET prediction platform enhanced with broader coverage, improved performance, API functionality and decision support."
         authors:
@@ -246,7 +246,9 @@ cv:
       - name: "第二届中国研究生人工智能创新大赛 · 全国一等奖"
         date: "2020年12月"
         summary: "参赛作品：《自适应的混合黑盒对抗攻击》"
-      - name: "本科国家奖学金"
+      - name: "第九届蓝桥杯全国软件和信息技术专业人才大赛 · 全国二等奖、省级一等奖"
+        date: "2018年"
+      - name: "本科国家奖学金（另获 2016、2017 年国家励志奖学金）"
         date: "2018年"
 
     学术交流与服务:
@@ -258,8 +260,8 @@ cv:
         date: "2024年09月"
       - name: "参加中国化学会并作学术海报展示"
         date: "2024年06月"
-      - name: "参与国家级项目5项，参与发表软件著作权5项"
-      - name: "期刊审稿：包括《Nature Communications》、《npj Artificial Intelligence》、《Journal of Cheminformatics》、《Archives of Computational Methods in Engineering》、《Briefings in Bioinformatics》等期刊"
+      - name: "参与国家级项目5项（含1项国家重点项目），参与登记软件著作权5项"
+      - name: "期刊审稿：包括《Nature Communications》、《npj Artificial Intelligence》、《Communications Biology》、《Briefings in Bioinformatics》、《Journal of Cheminformatics》、《Journal of Chemical Information and Modeling》、《Journal of Computer-Aided Molecular Design》、《Archives of Computational Methods in Engineering》等数十期刊"
 
     个人技能:
       - bullet: "吃苦耐劳的毅力、高效的执行力、天马行空的想象力、快速学习的能力及跨学科整合能力、较强的图文设计撰写能力等"

@@ -3,44 +3,43 @@ name: Jiacai Yi
 title: Postdoctoral Researcher, Hong Kong Baptist University
 experience:
   - role: Postdoctoral Researcher
-    institution: School of Chinese Medicine, Hong Kong Baptist University
+    institution: School of Chinese Medicine, Hong Kong Baptist University (Hong Kong SAR)
     period: Mar 2026 – Present
     description: AI-enabled small-molecule and peptide drug design, diffusion-based molecular generation, and open biomedical AI platforms.
 education:
-  - degree: Ph.D. in Computer Science and Technology
-    institution: National University of Defense Technology (NUDT)
+  - degree: Ph.D. in Computer Science and Technology (College of Computer Science)
+    institution: National University of Defense Technology (Changsha, China)
     period: Mar 2022 – Dec 2025
     description: "Dissertation: Research on Key Technologies for Deep Learning-based Small Molecule Drug Design (Advisors: Prof. Chengkun Wu & Prof. Dong-Sheng Cao). Focus on molecular property prediction, multi-objective lead optimization, and diffusion-based 3D molecular generation."
-  - degree: M.S. in Software Engineering
-    institution: National University of Defense Technology (NUDT)
+  - degree: M.S. in Software Engineering (College of Computer Science)
+    institution: National University of Defense Technology (Changsha, China)
     period: Sep 2019 – Dec 2021
     description: "Thesis: Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design (Hunan Provincial Outstanding Master's Thesis, 2024; National Scholarship, 2021)."
   - degree: B.S. in Software Engineering (School of Cyberspace Security)
-    institution: Dongguan University of Technology (DGUT)
+    institution: Dongguan University of Technology (Dongguan, China)
     period: Sep 2015 – Jun 2019
     description: Ranked 1st / 194 in major; National Scholarship (2018) and National Encouragement Scholarships (2016, 2017).
 ---
 
 ## Research Impact & Infrastructure
 
-- **Publications & Citations:** Published 25 peer-reviewed papers (**13 first / co-first author**, including 12 international SCI papers in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
-- **Community Adoption:** Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical organizations including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.
-- **National Research Grants:** Participated in **5 national-level scientific research projects** (including **1 National Key Project**).
-- **Software Copyrights:** Co-authored **5 registered software copyrights** covering intelligent drug design and ADMET platform engineering.
-- **Mentorship & Collaboration:** Co-mentored students and collaborated across NUDT, Academy of Military Medical Sciences, Central South University, Hunan University, Hong Kong Baptist University, Harbin Institute of Technology (Shenzhen), and Hetao Institute.
+- **Publications & Citations:** Published 25 peer-reviewed papers (**12 first / co-first author SCI papers** in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*, plus 1 first-author Chinese core journal paper; top JIF **64.2**, **8** papers with JIF > 10), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
+- **Open Platforms & Industry Adoption:** Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical companies including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.
+- **National Research Grants & Software IP:** Participated in **5 national-level scientific research projects** (including **1 National Key Project**) and co-authored **5 registered software copyrights**.
+- **Collaboration & Mentorship:** Co-mentored students and collaborated across NUDT, Academy of Military Medical Sciences, Central South University, Hunan University, Hong Kong Baptist University, Harbin Institute of Technology (Shenzhen), and Hetao Institute.
 
-## Talent Programs, Honors & Awards
+## Talent Programs & Major Honors
 
-- **CAST Youth Talent Support Program for Doctoral Students (Inaugural Cohort)** — China Association for Science and Technology *(Jan 2025)*
-- **National Scholarship for Doctoral Students** — Ministry of Education of China (awarded consecutively across B.S., M.S., and Ph.D. levels) *(Dec 2024)*
-- **First-Class Outstanding Scholarship** — National University of Defense Technology *(Oct 2024)*
-- **Hunan Provincial Outstanding Master's Thesis** — *Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design* *(Aug 2024)*
-- **Second-Class Outstanding Scholarship** — National University of Defense Technology *(Oct 2022)*
-- **National Scholarship for Master's Students** — Ministry of Education of China *(Dec 2021)*
-- **National Third Prize, 3rd China Graduate AI Innovation Competition** — *AI-Based Intelligent Prediction and Optimization of Drug ADMET Properties* *(Dec 2021)*
-- **National First Prize, 2nd China Graduate AI Innovation Competition** — *Adaptive Hybrid Black-Box Adversarial Attacks* *(Dec 2020)*
-- **National Second Prize & Provincial First Prize, 9th Blue Bridge Cup Programming Contest** *(2018)*
-- **National Scholarship for Undergraduates** — Ministry of Education of China (also National Encouragement Scholarships, 2016 & 2017) *(2018)*
+- **CAST Youth Talent Support Program for Doctoral Students (Inaugural Cohort)** *(Jan 2025)*
+- **National Scholarship for Doctoral Students** *(Dec 2024)*
+- **First-Class Outstanding Scholarship, National University of Defense Technology** *(Oct 2024)*
+- **Hunan Provincial Outstanding Master's Thesis** — Thesis: *Research on Key Technologies and Applications of Intelligent Support Platforms for Drug Design* *(Aug 2024)*
+- **Second-Class Outstanding Scholarship, National University of Defense Technology** *(Oct 2022)*
+- **National Scholarship for Master's Students** *(Dec 2021)*
+- **3rd China Graduate AI Innovation Competition · National Third Prize** — Entry: *AI-Based Intelligent Prediction and Optimization of Drug ADMET Properties* *(Dec 2021)*
+- **2nd China Graduate AI Innovation Competition · National First Prize** — Entry: *Adaptive Hybrid Black-Box Adversarial Attacks* *(Dec 2020)*
+- **9th Blue Bridge Cup National Software & IT Contest · National Second Prize & Provincial First Prize** *(2018)*
+- **National Scholarship for Undergraduates (also National Encouragement Scholarships, 2016 & 2017)** *(2018)*
 
 ## Open Scientific Platforms
 
@@ -51,12 +50,12 @@ education:
 - **DDInter 2.0, ChemFH & ISTransbase:** Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)), frequent-hitter screening ([ChemFH](https://chemfh.scbdd.com/)), and drug transporter knowledgebase ([ISTransbase](https://istransbase.scbdd.com/)).
 - **MindDance Ecosystem:** Research intelligence and strategy tools including [AIDD Brief](https://brief.minddanceai.com/) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals).
 
-## Professional Service
+## Academic Service
 
-- **Journal Peer Reviewer:** 10+ peer-reviewed journals including *Nature Communications*, *npj Artificial Intelligence*, *Communications Biology*, *Briefings in Bioinformatics*, *Journal of Cheminformatics*, *Journal of Chemical Information and Modeling*, *Journal of Computer-Aided Molecular Design*, and *Archives of Computational Methods in Engineering*.
+- **Journal Peer Reviewer:** 10+ international peer-reviewed journals including *Nature Communications*, *npj Artificial Intelligence*, *Communications Biology*, *Briefings in Bioinformatics*, *Journal of Cheminformatics*, *Journal of Chemical Information and Modeling*, *Journal of Computer-Aided Molecular Design*, and *Archives of Computational Methods in Engineering*.
 
-## Technical Expertise
+## Core Skills
 
-- **AI & Modeling:** PyTorch, Diffusion Models, Graph Neural Networks (GNNs), Large Language Models, Multi-Agent Systems, Bayesian Meta-Learning, Multi-Objective Optimization
-- **Drug Discovery:** ADMET Prediction & Lead Optimization, Peptide Developability, CYP450 Metabolism, 3D Structure-Based Molecular Generation, Molecular Docking, Virtual Screening
-- **Engineering & HPC:** Scientific Web Platforms & Curated Databases, REST APIs, High-Performance Computing (HPC) Workflows, Cross-Disciplinary Project Leadership
+- Strong perseverance, decisive execution, creative problem-solving, rapid learning, cross-disciplinary synthesis, and publication-grade scientific writing and visual communication.
+- Proficient in PyTorch-based deep learning architecture design, with domain expertise in diffusion models, graph neural networks (GNNs), and large language models (LLMs), paired with systematic drug design thinking.
+- Proven team collaboration and task coordination across multi-institution projects, mobilizing team strengths to deliver rigorous research and deployable scientific platforms.

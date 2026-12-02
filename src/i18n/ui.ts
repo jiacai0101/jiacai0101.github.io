@@ -31,6 +31,7 @@ export const ui: Record<Lang, Dict> = {
         // Home sections
         "page.home.title": "About Me",
         "news.title": "News",
+        "news.showLess": "Show fewer",
         "home.research": "Research",
         "home.skills": "Skills & Methods",
         "home.platforms": "Platforms",
@@ -69,6 +70,7 @@ export const ui: Record<Lang, Dict> = {
         "page.cv.title": "Curriculum Vitae",
         "page.cv.subtitle": "Academic and professional history.",
         "cv.downloadPdf": "Download PDF",
+        "cv.downloadZhPdf": "Chinese PDF",
         "cv.appointments": "Appointments",
         "cv.education": "Education",
         "cv.talks": "Invited Talks & Presentations",
@@ -120,6 +122,7 @@ export const ui: Record<Lang, Dict> = {
         // Home sections
         "page.home.title": "个人简介",
         "news.title": "最新动态",
+        "news.showLess": "收起部分动态",
         "home.research": "研究方向",
         "home.skills": "技术专长",
         "home.platforms": "开放平台",

@@ -1,6 +1,6 @@
 ---
 import { NEWS } from "../../data/news";
-import { getLangFromUrl, localizePath, type Lang } from "../../i18n/ui";
+import { getLangFromUrl, localizePath, useTranslations, type Lang } from "../../i18n/ui";
 
 interface Props {
     limit?: number;
@@ -9,66 +9,191 @@ interface Props {
 
 const { limit, locale: propLocale } = Astro.props;
 const locale = propLocale ?? getLangFromUrl(Astro.url);
-const items = [...NEWS]
-    .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
-    .slice(0, limit ?? NEWS.length);
+const t = useTranslations(locale);
+const allItems = [...NEWS].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+const visibleLimit = limit ?? allItems.length;
+const hasOverflow = allItems.length > visibleLimit;
 
-const NEWS_EMOJI_MAP: Record<string, string> = {
-    paper: "📄",
-    release: "🚀",
-    career: "🎓",
-    milestone: "🎓",
-    talk: "🎤",
-    award: "🏆",
+const BADGE_LABELS_ZH: Record<string, string> = {
+    paper: "论文",
+    release: "发布",
+    career: "履新",
+    milestone: "里程碑",
+    talk: "报告",
+    award: "荣誉",
 };
 
-function getNewsEmoji(badge?: string): string {
-    return NEWS_EMOJI_MAP[(badge ?? "").trim().toLowerCase()] ?? "✨";
+function getBadgeMeta(badge?: string): { kind: string; label: string } {
+    const raw = (badge ?? "").trim();
+    const kind = raw.toLowerCase() || "update";
+    if (locale === "zh") {
+        return { kind, label: BADGE_LABELS_ZH[kind] ?? raw };
+    }
+    return { kind, label: raw || "Update" };
 }
+
+const showAllLabel =
+    locale === "zh"
+        ? `展开全部动态（共 ${allItems.length} 条）`
+        : `Show all ${allItems.length} updates`;
+const showLessLabel = t("news.showLess");
 ---
 
-<ul class="news-list">
+<div class="news-card" data-news-root>
+    <ul class="news-list">
+        {
+            allItems.map((item, idx) => {
+                const headline = locale === "zh" ? item.titleZh || item.title : item.title;
+                const summary =
+                    locale === "zh"
+                        ? item.summaryZh || item.summary
+                        : item.summary;
+                const venue = locale === "zh" ? item.venueZh ?? item.venue : item.venue;
+                const dateLabel = locale === "zh" ? item.dateZh : item.date;
+                const rawUrl = item.link?.url;
+                const isExternal = Boolean(rawUrl && /^https?:\/\//i.test(rawUrl));
+                const url = rawUrl
+                    ? isExternal
+                        ? rawUrl
+                        : localizePath(rawUrl, locale)
+                    : undefined;
+                const actionLabel =
+                    locale === "zh"
+                        ? item.link?.textZh || item.link?.text || "查看"
+                        : item.link?.text || "View";
+                const badgeMeta = getBadgeMeta(item.badge);
+                const isExtra = idx >= visibleLimit;
+
+                return (
+                    <li
+                        class="news-row"
+                        data-news-extra={isExtra ? "true" : undefined}
+                        hidden={isExtra}
+                    >
+                        <div class="news-lead">
+                            <time class="news-date" datetime={item.sortDate}>
+                                {dateLabel}
+                            </time>
+                            <span class="news-badge" data-kind={badgeMeta.kind}>
+                                {badgeMeta.label}
+                            </span>
+                        </div>
+
+                        <div class="news-body">
+                            <div class="news-headline-row">
+                                {url ? (
+                                    <a
+                                        class="news-headline"
+                                        href={url}
+                                        target={isExternal ? "_blank" : undefined}
+                                        rel={
+                                            isExternal
+                                                ? "noopener noreferrer"
+                                                : undefined
+                                        }
+                                    >
+                                        {headline}
+                                    </a>
+                                ) : (
+                                    <span class="news-headline">{headline}</span>
+                                )}
+                                {venue && (
+                                    <span
+                                        class:list={[
+                                            "news-venue",
+                                            { "news-venue-mono": item.venueMono },
+                                        ]}
+                                    >
+                                        {venue}
+                                    </span>
+                                )}
+                            </div>
+                            {summary && <p class="news-summary">{summary}</p>}
+                        </div>
+
+                        <div class="news-action-col">
+                            {url && (
+                                <a
+                                    class="news-action"
+                                    href={url}
+                                    target={isExternal ? "_blank" : undefined}
+                                    rel={
+                                        isExternal
+                                            ? "noopener noreferrer"
+                                            : undefined
+                                    }
+                                >
+                                    {actionLabel}
+                                    {!isExternal && (
+                                        <span class="news-action-arrow" aria-hidden="true">
+                                            →
+                                        </span>
+                                    )}
+                                </a>
+                            )}
+                        </div>
+                    </li>
+                );
+            })
+        }
+    </ul>
+
     {
-        items.map((item) => {
-            const copy =
-                locale === "zh"
-                    ? item.summaryZh || item.summary || item.title
-                    : item.summary || item.title;
-            const dateLabel = locale === "zh" ? item.dateZh : item.date;
-            const rawUrl = item.link?.url;
-            const isExternal = Boolean(rawUrl && /^https?:\/\//i.test(rawUrl));
-            const url = rawUrl
-                ? isExternal
-                    ? rawUrl
-                    : localizePath(rawUrl, locale)
-                : undefined;
-            const emoji = getNewsEmoji(item.badge);
-            return (
-                <li class="news-row">
-                    <time class="news-date" datetime={item.sortDate}>
-                        {dateLabel}
-                    </time>
-                    <div class="news-body">
-                        <span class="news-emoji" aria-hidden="true" data-pagefind-ignore>{emoji}</span>
-                        {url ? (
-                            <a
-                                class="news-title"
-                                href={url}
-                                target={isExternal ? "_blank" : undefined}
-                                rel={
-                                    isExternal
-                                        ? "noopener noreferrer"
-                                        : undefined
-                                }
-                            >
-                                {copy}
-                            </a>
-                        ) : (
-                            <span class="news-title">{copy}</span>
-                        )}
-                    </div>
-                </li>
-            );
-        })
+        hasOverflow && (
+            <div class="news-toggle-bar">
+                <button
+                    type="button"
+                    class="news-toggle-btn"
+                    data-news-toggle
+                    data-expand-label={showAllLabel}
+                    data-collapse-label={showLessLabel}
+                    aria-expanded="false"
+                >
+                    <span data-news-toggle-text>{showAllLabel}</span>
+                </button>
+            </div>
+        )
     }
-</ul>
+</div>
+
+<script>
+    function initNewsToggle() {
+        document
+            .querySelectorAll<HTMLElement>("[data-news-root]")
+            .forEach((root) => {
+                if (root.dataset.newsBound === "true") return;
+                root.dataset.newsBound = "true";
+
+                const toggleBtn =
+                    root.querySelector<HTMLButtonElement>("[data-news-toggle]");
+                const toggleText =
+                    root.querySelector<HTMLElement>("[data-news-toggle-text]");
+                const extraRows = Array.from(
+                    root.querySelectorAll<HTMLElement>("[data-news-extra]"),
+                );
+
+                if (!toggleBtn || extraRows.length === 0) return;
+
+                let expanded = false;
+                toggleBtn.addEventListener("click", () => {
+                    expanded = !expanded;
+                    extraRows.forEach((row) => {
+                        row.hidden = !expanded;
+                    });
+                    toggleBtn.setAttribute("aria-expanded", String(expanded));
+                    if (toggleText) {
+                        toggleText.textContent = expanded
+                            ? toggleBtn.dataset.collapseLabel || "Show fewer"
+                            : toggleBtn.dataset.expandLabel || "Show all";
+                    }
+                });
+            });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initNewsToggle);
+    } else {
+        initNewsToggle();
+    }
+    document.addEventListener("astro:page-load", initNewsToggle);
+</script>

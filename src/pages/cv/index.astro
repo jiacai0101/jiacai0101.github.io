@@ -40,14 +40,24 @@ const fmtTalkDate = (d?: string) =>
     <header class="page-header">
         <div class="page-header-row">
             <h1 class="page-title">{PAGES.cv.title}</h1>
-            <a
-                class="section-more"
-                href="/cv/Jiacai_Yi_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Download PDF
-            </a>
+            <div class="cv-pdf-links">
+                <a
+                    class="section-more"
+                    href="/cv/Jiacai_Yi_CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Download PDF
+                </a>
+                <a
+                    class="section-more cv-pdf-secondary"
+                    href="/cv/Jiacai_Yi_CV_zh.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Chinese PDF
+                </a>
+            </div>
         </div>
         <p class="page-subtitle">{PAGES.cv.subtitle}</p>
     </header>

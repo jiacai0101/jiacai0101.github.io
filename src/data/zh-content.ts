@@ -305,7 +305,7 @@ export const CV_ZH: CvZhData = {
         {
             role: "博士后研究员",
             institution: "香港浸会大学中医药学院（香港，九龙）",
-            period: "2026年3月 – 至今",
+            period: "2026年03月 – 至今",
             description:
                 "围绕人工智能与药物研发交叉领域开展研究，重点聚焦小分子与多肽药物设计、扩散模型分子生成及开放科学平台研发。",
         },
@@ -314,21 +314,21 @@ export const CV_ZH: CvZhData = {
         {
             degree: "计算机科学与技术 博士（计算机学院）",
             institution: "国防科技大学（湖南，长沙）",
-            period: "2022年3月 – 2025年12月",
+            period: "2022年03月 – 2025年12月",
             description:
                 "博士论文：《基于深度学习的小分子药物设计关键技术研究》（导师：吴诚堃教授、曹东升教授）。主要研究方向包括分子性质预测、多目标先导化合物优化与基于扩散模型的三维分子生成。",
         },
         {
             degree: "软件工程 硕士（计算机学院）",
             institution: "国防科技大学（湖南，长沙）",
-            period: "2019年9月 – 2021年12月",
+            period: "2019年09月 – 2021年12月",
             description:
                 "硕士论文：《面向药物设计的智能支撑平台关键技术及应用研究》（获评 2024 年湖南省优秀硕士学位论文；获 2021 年硕士研究生国家奖学金）。",
         },
         {
             degree: "软件工程 本科（网络空间安全学院）",
             institution: "东莞理工学院（广东，东莞）",
-            period: "2015年9月 – 2019年6月",
+            period: "2015年09月 – 2019年06月",
             description:
                 "专业排名 1 / 194；获本科国家奖学金（2018）及国家励志奖学金（2016、2017）。",
         },
@@ -360,7 +360,7 @@ export const CV_ZH: CvZhData = {
             items: [
                 {
                     label: "入选首届中国科协青年人才托举工程博士生专项计划",
-                    text: "中国科学技术协会（2025年1月）",
+                    text: "中国科学技术协会（2025年01月）",
                 },
                 {
                     label: "博士研究生国家奖学金",
@@ -372,7 +372,7 @@ export const CV_ZH: CvZhData = {
                 },
                 {
                     label: "获评湖南省优秀硕士学位论文",
-                    text: "论文题目：《面向药物设计的智能支撑平台关键技术及应用研究》（2024年8月）",
+                    text: "论文题目：《面向药物设计的智能支撑平台关键技术及应用研究》（2024年08月）",
                 },
                 {
                     label: "国防科技大学二等优秀奖学金",
@@ -434,7 +434,7 @@ export const CV_ZH: CvZhData = {
             items: [
                 {
                     label: "期刊审稿",
-                    text: "担任 Nature Communications、npj Artificial Intelligence、Journal of Cheminformatics、Archives of Computational Methods in Engineering、Briefings in Bioinformatics 等数十种国际学术期刊审稿人。",
+                    text: "担任 Nature Communications、npj Artificial Intelligence、Communications Biology、Briefings in Bioinformatics、Journal of Cheminformatics、Journal of Chemical Information and Modeling、Journal of Computer-Aided Molecular Design、Archives of Computational Methods in Engineering 等数十种国际学术期刊审稿人。",
                 },
             ],
         },
@@ -460,7 +460,7 @@ export const CV_ZH: CvZhData = {
         "cast-young-talent-report-2025": {
             title: "中国科协党校“领航计划”青年科技人才国情研修活动（湖南省科协党校班）",
             role: "受邀报告",
-            dateZh: "2025年9月",
+            dateZh: "2025年09月",
         },
         "icbai-2024-talk": {
             title: "2024 ICBAI 大会",
@@ -470,12 +470,12 @@ export const CV_ZH: CvZhData = {
         "yiwu-synbio-symposium-2024": {
             title: "义乌合成生物研讨会",
             role: "学术报告",
-            dateZh: "2024年9月",
+            dateZh: "2024年09月",
         },
         "chinese-chemical-society-poster-2024": {
             title: "中国化学会学术年会",
             role: "学术海报展示",
-            dateZh: "2024年6月",
+            dateZh: "2024年06月",
         },
     },
 };

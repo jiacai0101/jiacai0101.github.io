@@ -1,4 +1,1 @@
-{% if locale.language == "mandarin_chinese" %}
-{% else %}
-{{entry.main_column}}
-{% endif %}
+{# Matrix rows are rendered inside SectionBeginning.j2.typ for both EN and ZH #}
