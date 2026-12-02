@@ -14,8 +14,13 @@ const bioEntry = await getEntry("bio", "bio");
 const { Content: BioContent } = bioEntry
     ? await render(bioEntry)
     : { Content: undefined };
-const selected = (await getCollection("publications"))
-    .filter((entry) => !entry.id.startsWith("zh/") && entry.data.selected)
+
+const allPubs = (await getCollection("publications")).filter(
+    (entry) => !entry.id.startsWith("zh/"),
+);
+
+const selected = allPubs
+    .filter((entry) => entry.data.selected)
     .sort((a, b) => {
         const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
         const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
@@ -27,29 +32,35 @@ const selected = (await getCollection("publications"))
     <div class="home">
         <header class="home-hero">
             <h1 class="home-identity">{profile.statement}</h1>
-            {BioContent && (
-                <div class="home-bio">
-                    <BioContent />
-                </div>
-            )}
+            {
+                BioContent && (
+                    <div class="home-bio">
+                        <BioContent />
+                    </div>
+                )
+            }
             <p class="home-proof">{profile.proof}</p>
         </header>
 
         <section class="home-section">
-            <h2 class="section-heading"><span class="section-emoji">📰</span>{t("news.title")}</h2>
+            <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>📰</span>{t("news.title")}</h2>
             <NewsList limit={6} />
         </section>
 
-        {selected.length > 0 && (
-            <section class="home-section">
-                <div class="section-heading-row">
-                    <h2 class="section-heading"><span class="section-emoji">📚</span>{t("home.selected")}</h2>
-                    <a class="section-more" href="/publications">{t("home.all")}</a>
-                </div>
-                <BibliographyList entries={selected} locale={locale} />
-            </section>
-        )}
+        <HomeSections locale={locale} section="research" />
 
-        <HomeSections locale={locale} />
+        {
+            selected.length > 0 && (
+                <section class="home-section">
+                    <div class="section-heading-row">
+                        <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>📚</span>{t("home.selected")}</h2>
+                        <a class="section-more" href="/publications">
+                            {t("home.all")}
+                        </a>
+                    </div>
+                    <BibliographyList entries={selected} locale={locale} />
+                </section>
+            )
+        }
     </div>
 </BaseLayout>

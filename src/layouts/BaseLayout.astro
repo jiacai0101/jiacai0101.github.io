@@ -1,21 +1,24 @@
 ---
-import { SITE, THEME_CONFIG, ANALYTICS, THEMES } from "../config";
-import { getLangFromUrl } from "../i18n/ui";
+import { SITE, THEME_CONFIG, ANALYTICS, THEMES, SOCIALS } from "../config";
 import BackToTop from "../components/layout/BackToTop.astro";
 import LeftSidebar from "../components/layout/LeftSidebar.astro";
 import RightMain from "../components/layout/RightMain.astro";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/400-italic.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
+import { getLangFromUrl, switchLocalePath, useTranslations } from "../i18n/ui";
+import { getProfile } from "../data/profile";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
-import "katex/dist/katex.min.css";
 import "../styles/global.css";
 
-const themeLightKey = (THEME_CONFIG.themeLight.startsWith('light_') ? THEME_CONFIG.themeLight : `light_${THEME_CONFIG.themeLight}`) as keyof typeof THEMES;
-const themeDarkKey = (THEME_CONFIG.themeDark.startsWith('dark_') ? THEME_CONFIG.themeDark : `dark_${THEME_CONFIG.themeDark}`) as keyof typeof THEMES;
+const themeLightKey = (
+    THEME_CONFIG.themeLight.startsWith("light_")
+        ? THEME_CONFIG.themeLight
+        : `light_${THEME_CONFIG.themeLight}`
+) as keyof typeof THEMES;
+const themeDarkKey = (
+    THEME_CONFIG.themeDark.startsWith("dark_")
+        ? THEME_CONFIG.themeDark
+        : `dark_${THEME_CONFIG.themeDark}`
+) as keyof typeof THEMES;
 
 const themeLight = THEMES[themeLightKey] || THEMES.light_default;
 const themeDark = THEMES[themeDarkKey] || THEMES.dark_default;
@@ -28,33 +31,80 @@ interface Props {
     robots?: "index, follow" | "noindex, nofollow";
 }
 
-const { 
-    title, 
-    description = SITE.desc, 
+const locale = getLangFromUrl(Astro.url);
+const htmlLang = locale === "zh" ? "zh-CN" : "en";
+const t = useTranslations(locale);
+const profile = getProfile(locale);
+const defaultDesc =
+    locale === "zh"
+        ? `${profile.name}个人学术主页 — ${profile.role}。${profile.statement}`
+        : SITE.desc;
+
+const {
+    title,
+    description = defaultDesc,
     ogImage = SITE.ogImage,
     ogType = "website",
-    robots = "index, follow"
+    robots = "index, follow",
 } = Astro.props;
 
-const pageTitle = title === SITE.title ? SITE.title : `${title} | ${SITE.title}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.website);
-const htmlLang = getLangFromUrl(Astro.url);
+const siteBase = Astro.site || SITE.website;
+const siteBrand = locale === "zh" ? profile.name : SITE.title;
+const pageTitle = title === siteBrand ? siteBrand : `${title} | ${siteBrand}`;
+const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const rssURL = new URL("rss.xml", siteBase);
 
-const jsonLd = {
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const is404 = normalizedPath === "/404" || normalizedPath === "/404.html";
+const enUrl = !is404
+    ? new URL(switchLocalePath(Astro.url.pathname, "en"), siteBase)
+    : null;
+const zhUrl = !is404
+    ? new URL(switchLocalePath(Astro.url.pathname, "zh"), siteBase)
+    : null;
+
+const safeOgPath =
+    ogImage && !/\.svg(\?.*)?$/i.test(ogImage) ? ogImage : SITE.ogImage;
+const resolvedOgImage = new URL(safeOgPath, siteBase);
+
+const sameAs = SOCIALS.filter(
+    (s) => s.isActive && s.href.startsWith("http"),
+).map((s) => s.href);
+
+const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: SITE.author,
-    url: SITE.website,
-    jobTitle: "Postdoctoral Researcher",
-    description: SITE.desc,
+    name: profile.name,
+    alternateName: locale === "zh" ? SITE.author : "蚁佳才",
+    url: new URL(locale === "zh" ? "/zh/" : "/", siteBase).href,
+    image: new URL("/avatar.jpg", siteBase).href,
+    jobTitle: locale === "zh" ? "博士后研究员" : "Postdoctoral Researcher",
+    description: defaultDesc,
+    affiliation: {
+        "@type": "Organization",
+        name:
+            locale === "zh"
+                ? "香港浸会大学"
+                : "Hong Kong Baptist University",
+        department:
+            locale === "zh" ? "中医药学院" : "School of Chinese Medicine",
+    },
+    alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name:
+            locale === "zh"
+                ? "国防科技大学"
+                : "National University of Defense Technology",
+    },
+    sameAs,
 };
 ---
 
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} data-theme-preset="simple-large">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/svg+xml" href={SITE.favicon} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <meta name="generator" content={Astro.generator} />
@@ -67,6 +117,7 @@ const jsonLd = {
             define:vars={{
                 lightBg: themeLight.background,
                 lightFg: themeLight.foreground,
+                lightPrimary: themeLight.primary,
                 lightAccent: themeLight.accent,
                 lightMuted: themeLight.muted,
                 lightBorder: themeLight.border,
@@ -74,6 +125,7 @@ const jsonLd = {
 
                 darkBg: themeDark.background,
                 darkFg: themeDark.foreground,
+                darkPrimary: themeDark.primary,
                 darkAccent: themeDark.accent,
                 darkMuted: themeDark.muted,
                 darkBorder: themeDark.border,
@@ -81,161 +133,313 @@ const jsonLd = {
             }}
         >
             :root {
+                color-scheme: light;
                 --background: var(--lightBg);
                 --foreground: var(--lightFg);
+                --primary: var(--lightPrimary);
+                --link-color: var(--lightPrimary);
                 --accent: var(--lightAccent);
-                --accent-2: #1d4e89;
+                --muted-foreground: var(--lightMuted);
                 --text-muted: var(--lightMuted);
                 --border: var(--lightBorder);
                 --surface: var(--lightSurface);
                 scrollbar-gutter: stable;
             }
 
+            html.dark,
             [data-theme="dark"] {
+                color-scheme: dark;
                 --background: var(--darkBg);
                 --foreground: var(--darkFg);
+                --primary: var(--darkPrimary);
+                --link-color: var(--darkPrimary);
                 --accent: var(--darkAccent);
-                --accent-2: #8cb4e0;
+                --muted-foreground: var(--darkMuted);
                 --text-muted: var(--darkMuted);
                 --border: var(--darkBorder);
                 --surface: var(--darkSurface);
             }
         </style>
 
-        <!-- Canonical URL -->
+        <!-- Canonical, Hreflang & Feeds -->
         <link rel="canonical" href={canonicalURL} />
+        {
+            enUrl && zhUrl && (
+                <>
+                    <link rel="alternate" hreflang="en" href={enUrl} />
+                    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+                    <link rel="alternate" hreflang="x-default" href={enUrl} />
+                </>
+            )
+        }
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={siteBrand}
+            href={rssURL}
+        />
 
         <!-- General Meta Tags -->
         <title>{pageTitle}</title>
         <meta name="title" content={pageTitle} />
         <meta name="description" content={description} />
-        <meta name="author" content={SITE.author} />
+        <meta name="author" content={profile.name} />
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content={ogType} />
-        <meta property="og:url" content={Astro.url} />
+        <meta property="og:url" content={canonicalURL} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL(ogImage, Astro.url)} />
+        <meta property="og:image" content={resolvedOgImage} />
 
         <!-- Twitter -->
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={Astro.url} />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
-        <meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonicalURL} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={resolvedOgImage} />
 
-        <!-- Structured Data (JSON-LD) -->
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        <!-- Structured Data (Person JSON-LD) -->
+        <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+        <slot name="head" />
 
         {
-            (ANALYTICS.umami.websiteId || ANALYTICS.ga4Id) && (
-                <script is:inline define:vars={{
-                    umamiId: ANALYTICS.umami.websiteId,
-                    umamiSrc: ANALYTICS.umami.src,
-                    ga4Id: ANALYTICS.ga4Id
-                }}>
+            (ANALYTICS.umami?.websiteId || ANALYTICS.ga4Id) && (
+                <script
+                    is:inline
+                    define:vars={{
+                        umamiId: ANALYTICS.umami?.websiteId,
+                        umamiSrc: ANALYTICS.umami?.src,
+                        ga4Id: ANALYTICS.ga4Id,
+                    }}
+                >
                     let analyticsLoaded = false;
                     const loadAnalytics = () => {
                         if (analyticsLoaded) return;
                         analyticsLoaded = true;
 
                         if (umamiId && umamiSrc) {
-                            const script = document.createElement('script');
+                            const script = document.createElement("script");
                             script.src = umamiSrc;
                             script.defer = true;
-                            script.setAttribute('data-website-id', umamiId);
+                            script.setAttribute("data-website-id", umamiId);
                             document.head.appendChild(script);
                         }
 
                         if (ga4Id) {
-                            const script1 = document.createElement('script');
-                            script1.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+                            const script1 = document.createElement("script");
+                            script1.src =
+                                "https://www.googletagmanager.com/gtag/js?id=" +
+                                ga4Id;
                             script1.async = true;
                             document.head.appendChild(script1);
 
                             window.dataLayer = window.dataLayer || [];
-                            window.gtag = function(){window.dataLayer.push(arguments);}
-                            window.gtag('js', new Date());
-                            window.gtag('config', ga4Id);
+                            window.gtag = function () {
+                                window.dataLayer.push(arguments);
+                            };
+                            window.gtag("js", new Date());
+                            window.gtag("config", ga4Id);
 
-                            document.addEventListener('astro:page-load', () => {
-                                window.gtag('config', ga4Id, {
+                            document.addEventListener("astro:page-load", () => {
+                                window.gtag("config", ga4Id, {
                                     page_path: window.location.pathname,
                                 });
                             });
                         }
                     };
 
-                    ['scroll', 'click', 'mousemove', 'touchstart', 'keydown'].forEach(event => {
-                        window.addEventListener(event, loadAnalytics, { once: true, passive: true });
+                    [
+                        "scroll",
+                        "click",
+                        "mousemove",
+                        "touchstart",
+                        "keydown",
+                    ].forEach((event) => {
+                        window.addEventListener(event, loadAnalytics, {
+                            once: true,
+                            passive: true,
+                        });
                     });
-                    setTimeout(loadAnalytics, 5000); // Fallback
+                    setTimeout(loadAnalytics, 5000);
                 </script>
             )
         }
         <script is:inline>
-            function setTheme() {
-                const theme = (() => {
-                    if (
-                        typeof localStorage !== "undefined" &&
-                        localStorage.getItem("theme")
-                    ) {
-                        return localStorage.getItem("theme");
+            function getPreferredTheme() {
+                try {
+                    const stored =
+                        typeof localStorage !== "undefined"
+                            ? localStorage.getItem("theme")
+                            : null;
+                    if (stored === "light" || stored === "dark") {
+                        return stored;
                     }
-                    if (
-                        window.matchMedia("(prefers-color-scheme: dark)")
-                            .matches
-                    ) {
-                        return "dark";
-                    }
-                    return "light";
-                })();
+                } catch {}
+                return window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+            }
 
-                document.documentElement.setAttribute("data-theme", theme);
-                localStorage.setItem("theme", theme);
+            function syncTheme(theme) {
+                const root = document.documentElement;
+                root.setAttribute("data-theme", theme);
+                root.classList.toggle("dark", theme === "dark");
+            }
+
+            function setTheme() {
+                syncTheme(getPreferredTheme());
             }
 
             setTheme();
             document.addEventListener("astro:after-swap", setTheme);
 
+            if (!window.__themeMediaBound) {
+                window.__themeMediaBound = true;
+                window
+                    .matchMedia("(prefers-color-scheme: dark)")
+                    .addEventListener("change", (e) => {
+                        try {
+                            const stored = localStorage.getItem("theme");
+                            if (stored === "light" || stored === "dark") return;
+                        } catch {}
+                        syncTheme(e.matches ? "dark" : "light");
+                    });
+            }
+
+            function applyThemeWithNoTransition(next) {
+                const root = document.documentElement;
+                root.classList.add("disable-transitions");
+                syncTheme(next);
+                try {
+                    localStorage.setItem("theme", next);
+                } catch {}
+                void root.offsetHeight;
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        root.classList.remove("disable-transitions");
+                    });
+                });
+            }
+
             function initToggle() {
-                const toggles = document.querySelectorAll("#theme-toggle, [data-theme-toggle]");
+                const toggles = document.querySelectorAll(
+                    "#theme-toggle, [data-theme-toggle]",
+                );
                 toggles.forEach((toggle) => {
-                    if (toggle.getAttribute("data-theme-bound") === "true") return;
+                    if (toggle.getAttribute("data-theme-bound") === "true")
+                        return;
                     toggle.setAttribute("data-theme-bound", "true");
                     toggle.addEventListener("click", () => {
                         const current =
                             document.documentElement.getAttribute("data-theme");
                         const next = current === "dark" ? "light" : "dark";
-                        document.documentElement.setAttribute(
-                            "data-theme",
-                            next,
-                        );
-                        localStorage.setItem("theme", next);
+                        applyThemeWithNoTransition(next);
                     });
                 });
             }
 
+            function initGlobalShortcuts() {
+                if (window.__shortcutsBound) return;
+                window.__shortcutsBound = true;
+
+                document.addEventListener("keydown", (e) => {
+                    const active = document.activeElement;
+                    const isEditable =
+                        active instanceof HTMLInputElement ||
+                        active instanceof HTMLTextAreaElement ||
+                        active instanceof HTMLSelectElement ||
+                        (active instanceof HTMLElement &&
+                            active.isContentEditable);
+
+                    if (
+                        e.key === "Escape" &&
+                        active instanceof HTMLInputElement &&
+                        active.hasAttribute("data-pub-query")
+                    ) {
+                        if (active.value) {
+                            active.value = "";
+                            active.dispatchEvent(
+                                new Event("input", { bubbles: true }),
+                            );
+                        }
+                        active.blur();
+                        return;
+                    }
+
+                    const isCmdK =
+                        (e.metaKey || e.ctrlKey) &&
+                        !e.altKey &&
+                        e.key.toLowerCase() === "k";
+                    const isSlash =
+                        !isEditable &&
+                        !e.metaKey &&
+                        !e.ctrlKey &&
+                        !e.altKey &&
+                        e.key === "/";
+
+                    if (!isCmdK && !isSlash) return;
+
+                    e.preventDefault();
+                    const pubQuery = document.querySelector("[data-pub-query]");
+                    if (pubQuery instanceof HTMLInputElement) {
+                        pubQuery.focus();
+                        pubQuery.select();
+                        return;
+                    }
+
+                    const pfInput = document.querySelector(
+                        ".pagefind-ui__search-input",
+                    );
+                    if (pfInput instanceof HTMLInputElement) {
+                        pfInput.focus();
+                        pfInput.select();
+                        return;
+                    }
+
+                    const normalized =
+                        window.location.pathname.replace(/\/$/, "") || "/";
+                    const isZh =
+                        normalized === "/zh" || normalized.startsWith("/zh/");
+                    const searchTarget = isZh ? "/zh/search" : "/search";
+                    if (
+                        normalized !== "/search" &&
+                        normalized !== "/zh/search"
+                    ) {
+                        window.location.href = searchTarget;
+                    }
+                });
+            }
+
             if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", initToggle);
+                document.addEventListener("DOMContentLoaded", () => {
+                    initToggle();
+                    initGlobalShortcuts();
+                });
             } else {
                 initToggle();
+                initGlobalShortcuts();
             }
-            document.addEventListener("astro:page-load", initToggle);
+            document.addEventListener("astro:page-load", () => {
+                initToggle();
+                initGlobalShortcuts();
+            });
         </script>
     </head>
-    <body
-        class="bg-background text-foreground transition-colors duration-300 min-h-screen"
-    >
+    <body class="bg-background text-foreground min-h-screen">
+        <a class="skip-link" href="#main-content">{t("nav.skip")}</a>
         {
             ogType === "article" && (
                 <div class="reading-progress-container">
-                    <div class="reading-progress-bar" id="reading-progress-bar" />
+                    <div
+                        class="reading-progress-bar"
+                        id="reading-progress-bar"
+                    />
                 </div>
             )
         }
-        <div class="page-shell mx-auto w-full max-w-6xl min-h-screen">
+        <div class="page-shell">
             <LeftSidebar />
             <RightMain>
                 <slot />
@@ -246,19 +450,21 @@ const jsonLd = {
 
         <script is:inline>
             function initReadingProgress() {
-                const bar = document.getElementById("reading-progress-bar");
                 const update = () => {
                     const b = document.getElementById("reading-progress-bar");
                     if (!b) return;
                     const h = document.documentElement;
                     const scrolled = document.body.scrollTop || h.scrollTop;
                     const height = h.scrollHeight - h.clientHeight;
-                    b.style.width = height > 0 ? (scrolled / height) * 100 + "%" : "0%";
+                    b.style.width =
+                        height > 0 ? (scrolled / height) * 100 + "%" : "0%";
                 };
                 update();
                 if (!window.__readingProgressInit) {
                     window.__readingProgressInit = true;
-                    document.addEventListener("scroll", update, { passive: true });
+                    document.addEventListener("scroll", update, {
+                        passive: true,
+                    });
                 }
             }
             initReadingProgress();

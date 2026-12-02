@@ -2,22 +2,23 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getAllTags } from "../../utils/tags";
 import Tag from "../../components/ui/Tag.astro";
-import { PAGES } from "../../config";
+import { useTranslations } from "../../i18n/ui";
 
+const t = useTranslations("en");
 const tags = await getAllTags();
 ---
 
-<BaseLayout title={PAGES.tags.title}>
+<BaseLayout title={t("page.tags.title")} description={t("page.tags.subtitle")}>
     <header class="page-header">
-        <h1 class="page-title">{PAGES.tags.title}</h1>
-        <p class="page-subtitle">{PAGES.tags.subtitle}</p>
+        <h1 class="page-title">{t("page.tags.title")}</h1>
+        <p class="page-subtitle">{t("page.tags.subtitle")}</p>
     </header>
 
     <ul class="tag-index">
         {
             tags.map((tag) => (
                 <li>
-                    <Tag name={tag.name} count={tag.count} />
+                    <Tag name={tag.name} count={tag.count} locale="en" />
                 </li>
             ))
         }

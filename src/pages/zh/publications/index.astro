@@ -1,0 +1,18 @@
+---
+import BaseListing from "../../../layouts/BaseListing.astro";
+import { PAGES } from "../../../config";
+import { useTranslations } from "../../../i18n/ui";
+
+if (PAGES.publications.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const t = useTranslations("zh");
+---
+
+<BaseListing
+    collection="publications"
+    locale="zh"
+    title={t("page.publications.title")}
+    subtitle={t("page.publications.subtitle")}
+/>

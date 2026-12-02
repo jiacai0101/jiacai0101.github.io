@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getAllTags } from "../../../utils/tags";
+import Tag from "../../../components/ui/Tag.astro";
+import { useTranslations } from "../../../i18n/ui";
+
+const t = useTranslations("zh");
+const tags = await getAllTags();
+---
+
+<BaseLayout title={t("page.tags.title")} description={t("page.tags.subtitle")}>
+    <header class="page-header">
+        <h1 class="page-title">{t("page.tags.title")}</h1>
+        <p class="page-subtitle">{t("page.tags.subtitle")}</p>
+    </header>
+
+    <ul class="tag-index">
+        {
+            tags.map((tag) => (
+                <li>
+                    <Tag name={tag.name} count={tag.count} locale="zh" />
+                </li>
+            ))
+        }
+    </ul>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsList from "../../components/content/NewsList.astro";
+import HomeSections from "../../components/content/HomeSections.astro";
+import BibliographyList from "../../components/content/BibliographyList.astro";
+import { getProfile } from "../../data/profile";
+import { BIO_ZH_PARAGRAPHS } from "../../data/zh-content";
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../i18n/ui";
+
+const locale = "zh";
+const t = useTranslations(locale);
+const profile = getProfile(locale);
+
+const allPubs = (await getCollection("publications")).filter(
+    (entry) => !entry.id.startsWith("zh/"),
+);
+
+const selected = allPubs
+    .filter((entry) => entry.data.selected)
+    .sort((a, b) => {
+        const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+        const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+        return dateB - dateA;
+    });
+---
+
+<BaseLayout title={profile.name}>
+    <div class="home">
+        <header class="home-hero">
+            <h1 class="home-identity">{profile.statement}</h1>
+            <div class="home-bio">
+                {BIO_ZH_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <p class="home-proof">{profile.proof}</p>
+        </header>
+
+        <section class="home-section">
+            <h2 class="section-heading">
+                <span class="section-emoji" aria-hidden="true" data-pagefind-ignore>📰</span>{t("news.title")}
+            </h2>
+            <NewsList limit={6} locale={locale} />
+        </section>
+
+        <HomeSections locale={locale} section="research" />
+
+        {
+            selected.length > 0 && (
+                <section class="home-section">
+                    <div class="section-heading-row">
+                        <h2 class="section-heading">
+                            <span class="section-emoji" aria-hidden="true" data-pagefind-ignore>📚</span>{t("home.selected")}
+                        </h2>
+                        <a class="section-more" href="/zh/publications">
+                            {t("home.all")}
+                        </a>
+                    </div>
+                    <BibliographyList entries={selected} locale={locale} />
+                </section>
+            )
+        }
+    </div>
+</BaseLayout>

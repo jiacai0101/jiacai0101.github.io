@@ -1,0 +1,98 @@
+---
+import "@pagefind/default-ui/css/ui.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { useTranslations } from "../../i18n/ui";
+
+const t = useTranslations("zh");
+const title = t("page.search.title");
+const subtitle = t("page.search.subtitle");
+const bundlePath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/pagefind/`;
+---
+
+<BaseLayout title={title} description={subtitle} robots="noindex, nofollow">
+    <div data-pagefind-ignore>
+        <header class="page-header">
+            <h1 class="page-title">{title}</h1>
+            <p class="page-subtitle">{subtitle}</p>
+        </header>
+
+        <div id="pagefind-search" data-bundle-path={bundlePath}></div>
+    </div>
+</BaseLayout>
+
+<script>
+    function initZhSearch() {
+        const el = document.querySelector<HTMLElement>("#pagefind-search");
+        if (!el) return;
+        if (el.querySelector("form")) {
+            el.querySelector<HTMLInputElement>(
+                ".pagefind-ui__search-input",
+            )?.focus();
+            return;
+        }
+
+        const bundlePath = el.dataset.bundlePath;
+        if (!bundlePath) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const onIdle =
+            window.requestIdleCallback ||
+            ((cb: () => void) => setTimeout(cb, 1));
+
+        onIdle(async () => {
+            if (import.meta.env.DEV) {
+                el.innerHTML =
+                    '<p class="body-sm">搜索功能需在生产构建后使用，请运行 <code>npm run build &amp;&amp; npm run preview</code> 进行本地测试。</p>';
+                return;
+            }
+            // @ts-expect-error — no types for @pagefind/default-ui
+            const { PagefindUI } = await import("@pagefind/default-ui");
+            const search = new PagefindUI({
+                element: "#pagefind-search",
+                bundlePath,
+                showImages: false,
+                showSubResults: true,
+                translations: {
+                    placeholder: "搜索论文、项目与简历...",
+                    clear_search: "清除",
+                    load_more: "加载更多结果",
+                    search_label: "站内搜索",
+                    filters_label: "筛选条件",
+                    zero_results: "未找到与「[SEARCH_TERM]」相关的结果",
+                    many_results: "共找到 [COUNT] 条与「[SEARCH_TERM]」相关的结果",
+                    one_result: "找到 [COUNT] 条与「[SEARCH_TERM]」相关的结果",
+                    alt_search:
+                        "未找到与「[SEARCH_TERM]」相关的结果，已改为显示「[DIFFERENT_TERM]」的结果",
+                    search_suggestion:
+                        "未找到与「[SEARCH_TERM]」相关的结果，请尝试以下搜索：",
+                    searching: "正在搜索「[SEARCH_TERM]」...",
+                },
+                processTerm: (term: string) => {
+                    params.set("q", term);
+                    history.replaceState(
+                        history.state,
+                        "",
+                        "?" + params.toString(),
+                    );
+                    return term;
+                },
+            });
+            const query = params.get("q");
+            if (query) search.triggerSearch(query);
+
+            requestAnimationFrame(() => {
+                const input = el.querySelector<HTMLInputElement>(
+                    ".pagefind-ui__search-input",
+                );
+                if (input) {
+                    input.focus();
+                    if (query)
+                        input.setSelectionRange(query.length, query.length);
+                }
+            });
+        });
+    }
+
+    document.addEventListener("astro:after-swap", initZhSearch);
+    initZhSearch();
+</script>

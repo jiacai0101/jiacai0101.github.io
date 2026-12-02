@@ -1,36 +1,49 @@
 ---
-import { THEME_CONFIG } from "../../config";
+import { SETTINGS, THEME_CONFIG } from "../../config";
 import Icon from "../ui/Icon.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/ui";
+import { getProfile } from "../../data/profile";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const locale = getLangFromUrl(Astro.url);
+const t = useTranslations(locale);
+const profile = getProfile(locale);
 const currentYear = new Date().getFullYear();
 const showToggle = THEME_CONFIG.lightAndDark;
+const showRSS = SETTINGS.showRSSInFooter !== false;
+const rssLabel = locale === "zh" ? "RSS 订阅" : "RSS Feed";
 ---
 
 <footer class="footer">
-    <div class="footer-copyright body-xs">
-        <span>{t("footer.copyright")} &#169; {currentYear}</span>
-        <span class="footer-sep">&nbsp;|&nbsp;</span>
+    <div class="footer-copyright">
+        <span>{t("footer.copyright")} &#169; {currentYear} {profile.name}</span>
+        <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
         <span>{t("footer.rights")}</span>
     </div>
-    <div class="flex items-center gap-4">
-        <a
-            href="/rss.xml"
-            aria-label="RSS Feed"
-            title="RSS Feed"
-            target="_blank"
-            rel="noreferrer"
-            class="btn-icon"
-        >
-            <Icon name="RSS" size={16} />
+    <div class="footer-links">
+        <a href={localizePath("/tags", locale)} class="footer-link">
+            {t("nav.tags")}
         </a>
+        {
+            showRSS && (
+                <a
+                    href="/rss.xml"
+                    aria-label={rssLabel}
+                    title={rssLabel}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-icon"
+                >
+                    <Icon name="RSS" size={16} />
+                </a>
+            )
+        }
         {
             showToggle && (
                 <button
-                    id="theme-toggle"
-                    aria-label="Toggle Dark Mode"
+                    type="button"
+                    data-theme-toggle
+                    aria-label={t("nav.themeToggle")}
+                    title={t("nav.themeToggle")}
                     class="btn-icon"
                 >
                     <Icon name="Sun" size={16} class="hidden dark:block" />

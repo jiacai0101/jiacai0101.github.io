@@ -2,27 +2,26 @@
 
 ## Project Overview
 
-**scholar-site** — Jiacai Yi's personal academic homepage. A content-driven, minimal, fast academic site.
-
-It integrates two MIT-licensed templates:
-- **Layout / framework**: [academic-portfolio-astro](https://github.com/rubzip/academic-portfolio-astro) (two-column academic layout, content collections)
-- **Polish / aesthetic**: inspired by [AstroPaper](https://github.com/satnaing/astro-paper) (typography, theming, Pagefind search)
+**scholar-site** — Jiacai Yi's personal academic homepage. A content-driven, understated, fast academic site ("素素的感觉" — quiet, plain-text-forward scholarly minimalism).
 
 ## Tech Stack
 
-- **Astro 6** + **Tailwind CSS 4** (`@tailwindcss/vite`, no `tailwind.config.js`)
-- **Content**: Markdown + YAML frontmatter via Astro Content Collections (no database)
-- **Math**: KaTeX (`remark-math` + `rehype-katex`)
-- **Search**: Pagefind (`pagefind --site dist` runs after `astro build`)
-- **Fonts**: Inter (body) + JetBrains Mono (code/meta), self-hosted via fontsource
-- **Deploy**: GitHub Pages via `.github/workflows/deploy.yml` (`withastro/action`)
+- **Astro 7** (`astro` `^7.2.3`) + **Tailwind CSS 4** (`@tailwindcss/vite`, `@layer base` cascade in `src/styles/global.css`)
+- **Content**: Markdown + YAML frontmatter via Astro Content Collections (`src/content.config.ts`)
+- **Math**: `remark-math` + `rehype-katex`
+- **Search**: Pagefind (`pagefind --site dist` runs after `astro build`) + `/` and `⌘K` / `Ctrl+K` keyboard shortcut
+- **Fonts**: IBM Plex Sans (body/headings) + JetBrains Mono (code/tabular metadata), self-hosted via `@fontsource`
+- **CV Pipeline**: RenderCV (`cv/Jiacai_Yi_CV.yaml` + `scripts/build-cv.mjs` → `public/cv/Jiacai_Yi_CV.pdf` and `src/content/cv.md`)
+- **Deploy**: GitHub Pages via `.github/workflows/deploy.yml` (`https://jiacai0101.github.io`)
 
 ## Commands
 
 ```bash
-npm run dev      # dev server (localhost:4321)
-npm run build    # astro build + pagefind index → dist/
-npm run preview  # preview production build (needed to test search locally)
+npm run dev         # dev server (localhost:4321)
+npm run cv:build    # render PDF CV + regenerate src/content/cv.md
+npm run sync:scholar # update src/data/scholar.json metrics
+npm run build       # astro build + pagefind index → dist/
+npm run preview     # preview production build (needed to test Pagefind locally)
 ```
 
 ## Structure
@@ -30,52 +29,35 @@ npm run preview  # preview production build (needed to test search locally)
 ```
 src/
 ├── config/        # site.ts, social.ts, navigation.ts, pages.ts, themes.ts (barrel: index.ts)
-├── content/       # publications/ projects/ posts/ talks/ + bio.md cv.md
+├── content/       # publications/, projects/, posts/, talks/ + bio.md, cv.md
 ├── components/
-│   ├── layout/    # LeftSidebar, Navbar, RightMain, Footer
-│   ├── content/   # ContentHeader, ContentLinks, NewsList
-│   └── ui/        # BaseItemCard, Tag, Timeline, Icon, ...
+│   ├── layout/    # LeftSidebar (masthead), Navbar, RightMain, Footer, BackToTop
+│   ├── content/   # BibliographyList, HomeSections, NewsList, ArchiveList
+│   └── ui/        # BaseItemCard, Tag, Timeline, BackLink, ShareButtons, Icon
 ├── layouts/       # BaseLayout, BaseDetail, BaseListing
-├── data/news.ts   # home-page News timeline data
-├── pages/         # index, search, publications/, projects/, posts/, talks/, cv/, tags/
-└── styles/global.css  # ALL styles (no <style> in .astro files)
+├── data/          # profile.ts, news.ts, scholar.json
+├── pages/         # index, search, 404, rss.xml.ts, publications/, projects/, posts/, cv/, tags/, archives/
+├── utils/         # adapters.ts, bibtex.ts, readingTime.ts, tags.ts, venues.ts
+└── styles/global.css  # ALL styles (no <style> in .astro files except BaseLayout root CSS variables)
 
-content.config.ts  # collection schemas
-public/images/     # migrated image assets
+cv/Jiacai_Yi_CV.yaml   # Canonical CV source for PDF + cv.md
+scripts/build-cv.mjs   # Syncs scholar.json + RenderCV PDF + src/content/cv.md
 ```
 
-## Content Collections (schema in `src/content.config.ts`)
+## Content Collections (`src/content.config.ts`)
 
 | Collection | Key frontmatter |
 |---|---|
-| publications | title, author, date, journal, external_url, image, description, tags |
-| projects | title, description, external_url, image, tags |
-| posts (blog) | title, date, description, author, tags |
-| talks | title, date, event, external_url, description, tags |
-| bio (single) | name, avatar, shortBio, institution |
-| cv (single) | name, title, experience[], education[] |
+| `publications` | `title`, `author` (`†` co-first), `date`, `journal`, `doi`, `external_url`, `platform_url`, `code_url`, `project_id`, `authorRole`, `selected`, `description`, `tags` |
+| `projects` | `title`, `category` (3 modality groups), `order`, `venue`, `status`, `publication_id`, `external_url`, `code_url`, `description`, `tags` |
+| `posts` (`Notes`) | `title`, `date`, `description`, `author`, `tags` |
+| `talks` | `title` (venue/workshop), `role`, `location`, `date`, `external_url`, `description`, `tags` |
+| `bio` (`bio.md`) | `name`, `avatar`, `shortBio`, `institution` |
+| `cv` (`cv.md`) | `name`, `title`, `experience[]` (`role, institution, period, description`), `education[]` (`degree, institution, period, description`) |
 
 ## Conventions
 
-- **No `<style>` in `.astro` files** — all styles live in `src/styles/global.css` using the unified class system (see `DESIGN-GUIDE.md`).
-- **Flat design**: no shadows/glassmorphism; 1px borders; one accent color per theme.
-- **Themes**: edit `THEME_CONFIG` in `src/config/site.ts`; palettes in `src/config/themes.ts`. Preview all at `/dev-tools`.
-- **Brand/social icons**: Tabler outline SVGs in `src/assets/icons/`; register in `src/config/social.ts` (`SOCIAL_ICONS`).
-
-## Deployment
-
-- Push to `main` → GitHub Pages deploy. Target: `https://jiacai0101.github.io` (`base: '/'`).
-- For a project-page repo instead, set `base` in `astro.config.mjs` accordingly.
-
-## Bilingual (i18n)
-
-- Astro i18n: `defaultLocale: 'en'` (no prefix), `zh` under `/zh/`. Config in `astro.config.mjs`.
-- UI strings + helpers in `src/i18n/ui.ts` (`useTranslations`, `getLangFromUrl`, `localizePath`, `stripLocaleId`).
-- Content: EN at each collection root, ZH in `<collection>/zh/` (entry ids prefixed `zh/`). Single-file `bio.md`/`bio-zh.md`, `cv.md`/`cv-zh.md`.
-- `BaseListing`/`BaseDetail` take a `locale` prop and filter by id prefix. EN page routes exclude `zh/`; zh routes live under `src/pages/zh/`.
-- Language switcher + localized nav labels in `Navbar.astro`. Tags are EN-only (hidden on the zh site).
-- Pagefind indexes both languages automatically.
-
-## Notes / Follow-ups
-
-- The retired TermHub/React working copy is no longer a runtime dependency. Historical source is available through the workspace repository snapshot if recovery is ever needed.
+- **Strict Minimalism**: No `<style>` tags in `.astro` components (except `BaseLayout.astro` root CSS variables). No drop shadows, glassmorphism, gradients, or colored vanity/IF pill badges.
+- **Container & Measure**: `54rem` (`864px`) `.page-shell` with `68ch` cap on running prose and `tabular-nums` on all aligned dates/years/counts.
+- **Themes & Accessibility**: WCAG AAA contrast (`#545454` light muted / `#a6a6a6` dark muted) in `src/config/themes.ts`; flicker-free theme toggle in `Navbar.astro` preserving OS `prefers-color-scheme` until explicitly toggled; full `@media print` light stylesheet.
+- **Scholarly SEO**: English-only canonical routes (`defaultLocale: 'en'`), `Person` + `ScholarlyArticle` JSON-LD, Highwire Press `citation_*` meta tags on `/publications/[id]`, RSS auto-discovery, and clean sitemap excluding `/search/` and alias redirects.

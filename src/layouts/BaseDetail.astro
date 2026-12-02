@@ -6,30 +6,60 @@ import Tag from "../components/ui/Tag.astro";
 import { getDetailItem } from "../utils/adapters";
 import { generateBibtex } from "../utils/bibtex";
 import { SITE } from "../config";
-import { localizePath, useTranslations, type Lang } from "../i18n/ui";
+import {
+    getLangFromUrl,
+    localizePath,
+    useTranslations,
+    type Lang,
+} from "../i18n/ui";
+import { getProfile } from "../data/profile";
+import { translateAuthorRole } from "../data/zh-content";
 
 interface Props {
-    collection: "publications" | "talks" | "projects" | "posts" | "teaching";
+    collection: "publications" | "talks" | "projects" | "teaching";
     id: string;
     locale?: Lang;
+    readingTime?: string;
+    descriptionOverride?: string;
 }
 
-const { collection, id, locale = "en" } = Astro.props;
+const {
+    collection,
+    id,
+    locale: propLocale,
+    readingTime,
+    descriptionOverride,
+} = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
 const t = useTranslations(locale);
-const entry = (await getEntry(collection, id)) as any;
+const profile = getProfile(locale);
+const entry = (await getEntry(collection as any, id)) as any;
 
 if (!entry) return Astro.redirect("/404");
 
-const { Content } = await render(entry);
-const detail = getDetailItem(entry, collection);
+const hasCustomBody = Astro.slots.has("default");
+const { Content } = hasCustomBody ? { Content: null } : await render(entry);
+const detail = getDetailItem(entry, collection, locale);
+const authorRoleLabel = translateAuthorRole(detail.authorRole, locale);
 
-const meta: string[] = [];
-if (detail.authors) meta.push(detail.authors);
-if (detail.extraInput) meta.push(detail.extraInput);
-if (detail.date) meta.push(detail.date);
+const escapedAuthor = SITE.author.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const authorSplitRegex = new RegExp(`(${escapedAuthor}[†*]?)`, "g");
+const authorMatchRegex = new RegExp(`^${escapedAuthor}[†*]?$`);
+const authorParts = detail.authors ? detail.authors.split(authorSplitRegex) : [];
 
-const description = entry.data.description || detail.description || SITE.desc;
-const ogImage = entry.data.image || SITE.ogImage;
+const cleanDoi = detail.doi
+    ? detail.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim()
+    : undefined;
+
+const description =
+    descriptionOverride ||
+    entry.data.description ||
+    detail.description ||
+    (locale === "zh" ? profile.statement : SITE.desc);
+const rawImage = entry.data.image;
+const ogImage =
+    rawImage && !/\.svg(\?.*)?$/i.test(rawImage) ? rawImage : SITE.ogImage;
+
 const bibtex =
     collection === "publications"
         ? generateBibtex({
@@ -42,78 +72,360 @@ const bibtex =
               external_url: entry.data.external_url,
           })
         : "";
+
+// Scholarly metadata for Google Scholar, Zotero, Paperpile & Schema.org
+const isPublication = collection === "publications";
+const siteBase = Astro.site || SITE.website;
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+
+const citationAuthors: string[] =
+    isPublication && entry.data.author
+        ? String(entry.data.author)
+              .split(",")
+              .map((n: string) => n.replace(/[†*]/g, "").trim())
+              .filter(Boolean)
+        : [];
+
+const citationPubDate =
+    isPublication && entry.data.date
+        ? String(entry.data.date).trim().replace(/-/g, "/")
+        : undefined;
+
+const scholarlyJsonLd = isPublication
+    ? {
+          "@context": "https://schema.org",
+          "@type": "ScholarlyArticle",
+          headline: entry.data.title,
+          name: entry.data.title,
+          ...(citationAuthors.length > 0
+              ? {
+                    author: citationAuthors.map((name) => ({
+                        "@type": "Person",
+                        name,
+                    })),
+                }
+              : {}),
+          ...(entry.data.date ? { datePublished: entry.data.date } : {}),
+          ...(entry.data.journal
+              ? {
+                    isPartOf: {
+                        "@type": "Periodical",
+                        name: entry.data.journal,
+                    },
+                }
+              : {}),
+          ...(cleanDoi
+              ? {
+                    identifier: `https://doi.org/${cleanDoi}`,
+                    sameAs: `https://doi.org/${cleanDoi}`,
+                }
+              : {}),
+          url: entry.data.external_url || canonicalUrl,
+          description,
+      }
+    : null;
+
+const hasMeta = Boolean(
+    detail.authors ||
+        detail.authorRole ||
+        detail.extraInput ||
+        detail.date ||
+        readingTime ||
+        cleanDoi,
+);
 ---
 
-<BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
-    <div class="flex justify-between items-center mb-4">
-        <BackLink href={localizePath(`/${collection}`, locale)} label={t(`nav.${collection === "posts" ? "blog" : collection}`)} />
+<BaseLayout
+    title={detail.title}
+    description={description}
+    ogImage={ogImage}
+    ogType="article"
+>
+    {
+        isPublication && (
+            <Fragment slot="head">
+                <meta name="citation_title" content={entry.data.title} />
+                {citationAuthors.map((authorName) => (
+                    <meta name="citation_author" content={authorName} />
+                ))}
+                {citationPubDate && (
+                    <meta
+                        name="citation_publication_date"
+                        content={citationPubDate}
+                    />
+                )}
+                {entry.data.journal && (
+                    <meta
+                        name="citation_journal_title"
+                        content={entry.data.journal}
+                    />
+                )}
+                {cleanDoi && <meta name="citation_doi" content={cleanDoi} />}
+                <meta name="citation_public_url" content={canonicalUrl} />
+                {scholarlyJsonLd && (
+                    <script
+                        type="application/ld+json"
+                        set:html={JSON.stringify(scholarlyJsonLd)}
+                    />
+                )}
+            </Fragment>
+        )
+    }
+
+    <div class="flex justify-between items-center mb-4" data-pagefind-ignore>
+        <BackLink
+            href={localizePath(`/${collection}`, locale)}
+            label={t(`nav.${collection}`)}
+            locale={locale}
+        />
         <div class="bib-actions">
-            {detail.platformUrl && (
-                <a href={detail.platformUrl} target="_blank" rel="noopener noreferrer" class="link">
-                    Platform
-                </a>
-            )}
-            {detail.externalUrl && (
-                <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                    {t("detail.external")}
-                </a>
-            )}
+            {
+                collection === "projects" ? (
+                    <>
+                        {detail.externalUrl ? (
+                            <a
+                                href={detail.externalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="bib-link"
+                            >
+                                {t("proj.action.server")}
+                            </a>
+                        ) : (
+                            detail.status === "in-development" && (
+                                <span class="project-status">
+                                    {t("proj.status.indev")}
+                                </span>
+                            )
+                        )}
+                        {detail.publicationId && (
+                            <a
+                                href={localizePath(
+                                    `/publications/${detail.publicationId}`,
+                                    locale,
+                                )}
+                                class="bib-link"
+                            >
+                                {t("proj.action.paper")}
+                            </a>
+                        )}
+                        {detail.codeUrl && (
+                            <a
+                                href={detail.codeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="bib-link"
+                            >
+                                {t("proj.action.code")}
+                            </a>
+                        )}
+                    </>
+                ) : collection === "publications" ? (
+                    <>
+                        {detail.externalUrl && (
+                            <a
+                                href={detail.externalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="bib-link"
+                            >
+                                {t("pub.action.paper")}
+                            </a>
+                        )}
+                        {detail.platformUrl && (
+                            <a
+                                href={detail.platformUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="bib-link"
+                            >
+                                {t("pub.action.platform")}
+                            </a>
+                        )}
+                        {detail.codeUrl && (
+                            <a
+                                href={detail.codeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="bib-link"
+                            >
+                                {t("pub.action.code")}
+                            </a>
+                        )}
+                    </>
+                ) : (
+                    detail.externalUrl && (
+                        <a
+                            href={detail.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bib-link"
+                        >
+                            {t("detail.external")}
+                        </a>
+                    )
+                )
+            }
         </div>
     </div>
 
     <article>
         <h1 class="page-title mb-4">{detail.title}</h1>
 
-        {meta.length > 0 && (
-            <p class="detail-meta">
-                {meta.join(" · ")}
-            </p>
-        )}
+        {
+            hasMeta && (
+                <p class="detail-meta">
+                    {authorParts.length > 0 && (
+                        <span>
+                            {authorParts.map((part) =>
+                                authorMatchRegex.test(part) ? (
+                                    <strong>{part}</strong>
+                                ) : (
+                                    part
+                                ),
+                            )}
+                        </span>
+                    )}
+                    {authorRoleLabel && (
+                        <span>
+                            {authorParts.length > 0 ? " · " : ""}
+                            {authorRoleLabel}
+                        </span>
+                    )}
+                    {detail.extraInput && (
+                        <span>
+                            {authorParts.length > 0 || authorRoleLabel
+                                ? " · "
+                                : ""}
+                            <em>{detail.extraInput}</em>
+                        </span>
+                    )}
+                    {detail.date && (
+                        <span>
+                            {authorParts.length > 0 ||
+                            authorRoleLabel ||
+                            detail.extraInput
+                                ? " · "
+                                : ""}
+                            {detail.rawDate ? (
+                                <time datetime={detail.rawDate}>
+                                    {detail.date}
+                                </time>
+                            ) : (
+                                detail.date
+                            )}
+                        </span>
+                    )}
+                    {readingTime && (
+                        <span>
+                            {authorParts.length > 0 ||
+                            authorRoleLabel ||
+                            detail.extraInput ||
+                            detail.date
+                                ? " · "
+                                : ""}
+                            {readingTime}
+                        </span>
+                    )}
+                    {cleanDoi && (
+                        <span>
+                            {authorParts.length > 0 ||
+                            authorRoleLabel ||
+                            detail.extraInput ||
+                            detail.date ||
+                            readingTime
+                                ? " · "
+                                : ""}
+                            <a
+                                href={`https://doi.org/${cleanDoi}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                DOI: {cleanDoi}
+                            </a>
+                        </span>
+                    )}
+                </p>
+            )
+        }
 
-        {detail.tags && detail.tags.length > 0 && (
-            <div class="flex gap-2 flex-wrap mb-4">
-                {detail.tags.map((tag: string) => (
-                    <Tag name={tag} size="sm" />
-                ))}
-            </div>
-        )}
+        {
+            detail.tags && detail.tags.length > 0 && (
+                <div
+                    class="flex gap-2 flex-wrap mb-5"
+                    data-pagefind-ignore
+                >
+                    {detail.tags.map((tag: string) => (
+                        <Tag name={tag} size="sm" locale={locale} />
+                    ))}
+                </div>
+            )
+        }
 
         <div class="prose">
-            <Content />
+            {hasCustomBody ? <slot /> : Content && <Content />}
         </div>
 
-        {bibtex && (
-            <div class="bib-cite-drawer bib-cite-detail" data-cite-drawer>
-                <div class="bib-cite-header">
-                    <span class="bib-cite-label">BibTeX</span>
-                    <button type="button" class="bib-link bib-copy-btn" data-detail-copy-bib>
-                        Copy
-                    </button>
+        {
+            bibtex && (
+                <div
+                    class="bib-cite-drawer bib-cite-detail"
+                    data-cite-drawer
+                    data-pagefind-ignore
+                >
+                    <div class="bib-cite-header">
+                        <span class="bib-cite-label">BibTeX</span>
+                        <button
+                            type="button"
+                            class="bib-link bib-copy-btn"
+                            data-detail-copy-bib
+                            data-copy-label={t("pub.action.copy")}
+                            data-copied-label={t("pub.action.copied")}
+                        >
+                            {t("pub.action.copy")}
+                        </button>
+                    </div>
+                    <pre class="bib-cite-code"><code data-bib-code>{bibtex}</code></pre>
                 </div>
-                <pre class="bib-cite-code"><code data-bib-code>{bibtex}</code></pre>
-            </div>
-        )}
+            )
+        }
 
-        <slot name="share" />
-        <slot name="footer" />
+        <div data-pagefind-ignore>
+            <slot name="share" />
+            <slot name="footer" />
+        </div>
     </article>
 
-    {bibtex && (
-        <script is:inline>
-            (function () {
-                const btn = document.querySelector("[data-detail-copy-bib]");
-                if (!btn || btn.getAttribute("data-bound") === "true") return;
-                btn.setAttribute("data-bound", "true");
-                btn.addEventListener("click", async () => {
-                    const code = btn.closest("[data-cite-drawer]")?.querySelector("[data-bib-code]")?.textContent || "";
-                    if (!code) return;
-                    try {
-                        await navigator.clipboard.writeText(code);
-                        btn.textContent = "Copied";
-                        setTimeout(() => { btn.textContent = "Copy"; }, 1600);
-                    } catch {}
-                });
-            })();
-        </script>
-    )}
+    {
+        bibtex && (
+            <script is:inline>
+                (function () {
+                    const btn = document.querySelector("[data-detail-copy-bib]");
+                    if (!btn || btn.getAttribute("data-bound") === "true")
+                        return;
+                    btn.setAttribute("data-bound", "true");
+                    btn.addEventListener("click", async () => {
+                        const code =
+                            btn
+                                .closest("[data-cite-drawer]")
+                                ?.querySelector("[data-bib-code]")
+                                ?.textContent || "";
+                        if (!code) return;
+                        try {
+                            await navigator.clipboard.writeText(code);
+                            const copyLabel =
+                                btn.getAttribute("data-copy-label") || "Copy";
+                            const copiedLabel =
+                                btn.getAttribute("data-copied-label") ||
+                                "Copied";
+                            btn.textContent = copiedLabel;
+                            setTimeout(() => {
+                                btn.textContent = copyLabel;
+                            }, 1600);
+                        } catch {}
+                    });
+                })();
+            </script>
+        )
+    }
 </BaseLayout>

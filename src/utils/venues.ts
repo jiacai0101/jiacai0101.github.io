@@ -11,8 +11,8 @@ const VENUE_SHORT: Record<string, string> = {
     "BMC Bioinformatics": "BMC Bioinformatics",
     Research: "Research",
     "Systems Engineering and Electronics": "Syst. Eng. Electron.",
-    "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-26)":
-        "AAAI",
+    "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-26)": "AAAI",
+    "Proceedings of the AAAI Conference on Artificial Intelligence": "AAAI",
 };
 
 export function shortVenue(journal?: string): string {

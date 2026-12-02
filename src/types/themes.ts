@@ -1,6 +1,7 @@
 export interface ThemeColors {
     background: string;
     foreground: string;
+    primary: string;
     accent: string;
     muted: string;
     border: string;

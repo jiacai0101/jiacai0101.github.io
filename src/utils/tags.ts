@@ -1,15 +1,15 @@
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 
 export async function getAllTags() {
-    const publications = await getCollection('publications');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
+    const publications = await getCollection("publications");
+    const projects = await getCollection("projects");
 
-    const allEntries = [...publications, ...projects, ...posts]
-        .filter((e) => !e.id.startsWith("zh/"));
+    const allEntries = [...publications, ...projects].filter(
+        (e) => !e.id.startsWith("zh/"),
+    );
     const tags: Record<string, number> = {};
 
-    allEntries.forEach(entry => {
+    allEntries.forEach((entry) => {
         const entryTags = (entry.data as any).tags || [];
         entryTags.forEach((tag: string) => {
             const normalizedTag = tag.trim().toLowerCase();
@@ -25,22 +25,22 @@ export async function getAllTags() {
 }
 
 export async function getContentByTag(tag: string) {
-    const normalizedSearchTag = tag.toLowerCase();
+    const normalizedSearchTag = tag.trim().toLowerCase();
 
-    const publications = await getCollection('publications');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
+    const publications = await getCollection("publications");
+    const projects = await getCollection("projects");
 
     const filterFn = (entry: any) => {
         if (entry.id.startsWith("zh/")) return false;
         const entryTags = (entry.data as any).tags || [];
-        return entryTags.some((t: string) => t.toLowerCase() === normalizedSearchTag);
+        return entryTags.some(
+            (t: string) => t.trim().toLowerCase() === normalizedSearchTag,
+        );
     };
 
     return [
-        ...publications.filter(filterFn).map(e => ({ ...e, collection: 'publications' })),
-        ...projects.filter(filterFn).map(e => ({ ...e, collection: 'projects' })),
-        ...posts.filter(filterFn).map(e => ({ ...e, collection: 'posts' })),
+        ...publications.filter(filterFn).map((e) => ({ ...e, collection: "publications" })),
+        ...projects.filter(filterFn).map((e) => ({ ...e, collection: "projects" })),
     ].sort((a, b) => {
         const dateA = new Date((a.data as any).date || 0);
         const dateB = new Date((b.data as any).date || 0);

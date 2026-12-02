@@ -1,39 +1,129 @@
 ---
+import { getCollection } from "astro:content";
 import { getProfile } from "../../data/profile";
-import { useTranslations, type Lang } from "../../i18n/ui";
+import { localizePath, useTranslations, type Lang } from "../../i18n/ui";
 
 interface Props {
     locale: Lang;
+    section?: "research" | "platforms" | "both";
 }
-const { locale } = Astro.props;
+
+const { locale, section = "both" } = Astro.props;
 const t = useTranslations(locale);
 const profile = getProfile(locale);
+
+const showResearch = section === "research" || section === "both";
+const showPlatforms = section === "platforms" || section === "both";
+
+const projectEntries = showPlatforms
+    ? (await getCollection("projects")).filter((e) => !e.id.startsWith("zh/"))
+    : [];
+
+const slugByTitle = new Map<string, string>();
+const knownIds = new Set<string>();
+for (const entry of projectEntries) {
+    knownIds.add(entry.id);
+    if (entry.data.title) {
+        slugByTitle.set(entry.data.title.trim().toLowerCase(), entry.id);
+    }
+}
+
+function resolveProjectHref(p: any): string | undefined {
+    if (p.projectSlug && knownIds.has(p.projectSlug)) {
+        return localizePath(`/projects/${p.projectSlug}`, locale);
+    }
+    const byTitle = slugByTitle.get(String(p.name || "").trim().toLowerCase());
+    if (byTitle) return localizePath(`/projects/${byTitle}`, locale);
+    if (p.projectSlug) return localizePath(`/projects/${p.projectSlug}`, locale);
+    return undefined;
+}
 ---
 
-<section class="home-section">
-    <h2 class="section-heading"><span class="section-emoji">🧬</span>{t("home.research")}</h2>
-    <ul class="plain-list">
-        {profile.research.map((area) => (
-            <li class="plain-row">
-                <span class="plain-name">{area.title}</span>
-                <span class="plain-desc">{area.focus}</span>
-            </li>
-        ))}
-    </ul>
-</section>
+{
+    showResearch && (
+        <section class="home-section">
+            <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>🔬</span>{t("home.research")}</h2>
+            <ol class="research-grid">
+                {profile.research.map((area, index) => (
+                    <li
+                        class:list={[
+                            "research-card",
+                            { "research-card-next": area.status === "next" },
+                        ]}
+                    >
+                        <div class="research-card-head">
+                            <span class="research-card-index">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            {area.tag && (
+                                <span class="research-card-tag">{area.tag}</span>
+                            )}
+                        </div>
+                        <h3 class="research-card-title">{area.title}</h3>
+                        <p class="research-card-desc">{area.focus}</p>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    )
+}
 
-<section class="home-section">
-    <h2 class="section-heading"><span class="section-emoji">🚀</span>{t("home.platforms")}</h2>
-    <ul class="plain-list">
-        {profile.platforms.map((p) => (
-            <li class="plain-row">
-                {p.url ? (
-                    <a class="plain-name" href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
-                ) : (
-                    <span class="plain-name">{p.name}</span>
-                )}
-                <span class="plain-desc">{p.description}</span>
-            </li>
-        ))}
-    </ul>
-</section>
+{
+    showPlatforms && (
+        <section class="home-section">
+            <div class="section-heading-row">
+                <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>🚀</span>{t("home.platforms")}</h2>
+                <a class="section-more" href={localizePath("/projects", locale)}>
+                    {t("home.all")}
+                </a>
+            </div>
+            <ul class="plain-list">
+                {profile.platforms.map((p) => {
+                    const detailsHref = resolveProjectHref(p);
+                    return (
+                        <li class="plain-row-platform">
+                            {detailsHref ? (
+                                <a class="plain-name" href={detailsHref}>
+                                    {p.name}
+                                </a>
+                            ) : p.url ? (
+                                <a
+                                    class="plain-name"
+                                    href={p.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {p.name}
+                                </a>
+                            ) : (
+                                <span class="plain-name">{p.name}</span>
+                            )}
+                            <span class="plain-desc">{p.description}</span>
+                            <div class="plain-actions">
+                                {p.url ? (
+                                    <a
+                                        class="bib-link"
+                                        href={p.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {t("proj.action.server")}
+                                    </a>
+                                ) : (
+                                    <span class="plain-status">
+                                        {t("proj.status.indev")}
+                                    </span>
+                                )}
+                                {detailsHref && (
+                                    <a class="bib-link" href={detailsHref}>
+                                        {locale === "zh" ? "详情" : "Details"}
+                                    </a>
+                                )}
+                            </div>
+                        </li>
+                    );
+                })}
+            </ul>
+        </section>
+    )
+}

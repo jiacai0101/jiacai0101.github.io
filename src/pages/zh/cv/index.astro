@@ -1,0 +1,159 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Timeline from "../../../components/ui/Timeline.astro";
+import { PAGES } from "../../../config";
+import { useTranslations } from "../../../i18n/ui";
+import { CV_ZH } from "../../../data/zh-content";
+
+if (PAGES.cv.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const t = useTranslations("zh");
+
+const talks = (await getCollection("talks"))
+    .filter((entry: any) => !entry.id.startsWith("zh/"))
+    .sort(
+        (a: any, b: any) =>
+            new Date(b.data.date || 0).getTime() -
+            new Date(a.data.date || 0).getTime(),
+    );
+---
+
+<BaseLayout title={t("page.cv.title")} description={t("page.cv.subtitle")}>
+    <header class="page-header">
+        <div class="page-header-row">
+            <h1 class="page-title">{t("page.cv.title")}</h1>
+            <div class="cv-pdf-links">
+                <a
+                    class="section-more"
+                    href="/cv/Jiacai_Yi_CV_zh.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {t("cv.downloadPdf")}
+                </a>
+                <a
+                    class="section-more cv-pdf-secondary"
+                    href="/cv/Jiacai_Yi_CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {t("cv.downloadEnPdf")}
+                </a>
+            </div>
+        </div>
+        <p class="page-subtitle">{t("page.cv.subtitle")}</p>
+    </header>
+
+    <div class="cv-container">
+        {
+            CV_ZH.experience.length > 0 && (
+                <section class="section">
+                    <h2 class="section-heading">{t("cv.appointments")}</h2>
+                    <Timeline
+                        locale="zh"
+                        items={CV_ZH.experience.map((exp) => ({
+                            title: exp.role,
+                            subtitle: exp.institution,
+                            period: exp.period,
+                            description: exp.description,
+                        }))}
+                    />
+                </section>
+            )
+        }
+
+        {
+            CV_ZH.education.length > 0 && (
+                <section class="section">
+                    <h2 class="section-heading">{t("cv.education")}</h2>
+                    <Timeline
+                        locale="zh"
+                        items={CV_ZH.education.map((edu) => ({
+                            title: edu.degree,
+                            subtitle: edu.institution,
+                            period: edu.period,
+                            description: edu.description,
+                        }))}
+                    />
+                </section>
+            )
+        }
+
+        <div class="prose cv-body">
+            {
+                CV_ZH.sections.map((section) => (
+                    <>
+                        <h2>{section.heading}</h2>
+                        <ul class="cv-zh-list">
+                            {section.items.map((item) => (
+                                <li>
+                                    {item.label ? (
+                                        <>
+                                            <strong>{item.label}：</strong>
+                                            {item.text}
+                                        </>
+                                    ) : (
+                                        item.text
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </>
+                ))
+            }
+        </div>
+
+        {
+            talks.length > 0 && (
+                <section class="section mt-8">
+                    <h2 class="section-heading">{t("cv.talks")}</h2>
+                    <ul class="cv-talks">
+                        {talks.map((talkEntry: any) => {
+                            const d = talkEntry.data;
+                            const zhTalk = CV_ZH.talks[talkEntry.id];
+                            const titleStr = zhTalk?.title || String(d.title || "").trim();
+                            const metaParts: string[] = [];
+                            if (zhTalk?.role) metaParts.push(zhTalk.role);
+                            else if (d.role) metaParts.push(String(d.role).trim());
+                            if (zhTalk?.location) metaParts.push(zhTalk.location);
+                            else if (!zhTalk && d.location)
+                                metaParts.push(String(d.location).trim());
+                            const metaText = metaParts.join(" · ");
+                            const dateText = zhTalk?.dateZh || String(d.date || "");
+
+                            return (
+                                <li class="cv-talk">
+                                    <div class="cv-talk-main">
+                                        {d.external_url ? (
+                                            <a
+                                                class="cv-talk-link"
+                                                href={d.external_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {titleStr}
+                                            </a>
+                                        ) : (
+                                            <span class="cv-talk-title">
+                                                {titleStr}
+                                            </span>
+                                        )}
+                                        {metaText && (
+                                            <span class="cv-talk-meta">
+                                                &middot; {metaText}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <span class="cv-talk-date">{dateText}</span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            )
+        }
+    </div>
+</BaseLayout>

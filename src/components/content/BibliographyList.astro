@@ -2,7 +2,14 @@
 import { SITE } from "../../config";
 import { shortVenue, yearFromDate } from "../../utils/venues";
 import { generateBibtex } from "../../utils/bibtex";
-import { localizePath, stripLocaleId, type Lang } from "../../i18n/ui";
+import {
+    getLangFromUrl,
+    localizePath,
+    stripLocaleId,
+    useTranslations,
+    type Lang,
+} from "../../i18n/ui";
+import { PUBLICATIONS_ZH, translateAuthorRole } from "../../data/zh-content";
 
 interface Props {
     entries: any[];
@@ -11,7 +18,14 @@ interface Props {
     interactive?: boolean;
 }
 
-const { entries, locale = "en", groupByYear = false, interactive = false } = Astro.props;
+const {
+    entries,
+    locale: propLocale,
+    groupByYear = false,
+    interactive = false,
+} = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const sorted = [...entries].sort((a, b) => {
     const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
@@ -19,13 +33,18 @@ const sorted = [...entries].sort((a, b) => {
     return dateB - dateA;
 });
 
+const escapedAuthor = SITE.author.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const authorSplitRegex = new RegExp(`(${escapedAuthor}[†*]?)`, "g");
+const authorMatchRegex = new RegExp(`^${escapedAuthor}[†*]?$`);
+
 function authorNodes(authors?: string) {
     if (!authors) return [];
-    return authors.split(new RegExp(`(${SITE.author})`, "g"));
+    return authors.split(authorSplitRegex);
 }
 
 const isFirstAuthor = (entry: any) =>
-    typeof entry.data.authorRole === "string" && /first/i.test(entry.data.authorRole);
+    typeof entry.data.authorRole === "string" &&
+    /first/i.test(entry.data.authorRole);
 
 const totalCount = sorted.length;
 const firstAuthorCount = sorted.filter(isFirstAuthor).length;
@@ -45,253 +64,405 @@ if (groupByYear) {
 ---
 
 <div class="bib-root" data-bib-root={interactive ? "interactive" : "static"}>
-    {interactive && (
-        <div class="bib-toolbar" role="region" aria-label="Filter publications">
-            <div class="bib-tabs" role="group" aria-label="Filter by authorship">
-                <button type="button" class="bib-tab is-active" data-pub-role="all" aria-pressed="true">
-                    All ({totalCount})
-                </button>
-                <span class="bib-tab-sep" aria-hidden="true">/</span>
-                <button type="button" class="bib-tab" data-pub-role="first" aria-pressed="false">
-                    First &amp; Co-first ({firstAuthorCount})
-                </button>
-                <span class="bib-tab-sep" aria-hidden="true">/</span>
-                <button type="button" class="bib-tab" data-pub-role="selected" aria-pressed="false">
-                    Selected ({selectedCount})
-                </button>
-            </div>
-            <input
-                type="search"
-                class="bib-filter-input"
-                data-pub-query
-                placeholder="Filter by keyword or venue…"
-                aria-label="Filter publications"
-            />
-        </div>
-    )}
-
-    {groups.map((group) => (
-        <section class:list={["bib-group", { "bib-group-year": groupByYear }]} data-bib-group>
-            {groupByYear && group.year && (
-                <h2 class="bib-year-heading">{group.year}</h2>
-            )}
-            <ol class="bib-list">
-                {group.items.map((entry) => {
-                    const slug = stripLocaleId(entry.id);
-                    const href = localizePath(`/publications/${slug}`, locale);
-                    const year = yearFromDate(entry.data.date);
-                    const venue = shortVenue(entry.data.journal);
-                    const parts = authorNodes(entry.data.author);
-                    const first = isFirstAuthor(entry);
-                    const bibtex = generateBibtex({
-                        id: entry.id,
-                        title: entry.data.title,
-                        author: entry.data.author,
-                        journal: entry.data.journal,
-                        date: entry.data.date,
-                        doi: entry.data.doi,
-                        external_url: entry.data.external_url,
-                    });
-                    const searchHaystack = [
-                        entry.data.title,
-                        entry.data.author,
-                        entry.data.journal,
-                        venue,
-                        year,
-                        ...(entry.data.tags || []),
-                    ]
-                        .filter(Boolean)
-                        .join(" ")
-                        .toLowerCase();
-
-                    return (
-                        <li
-                            class="bib-item"
-                            data-bib-item
-                            data-first={first ? "true" : "false"}
-                            data-selected={entry.data.selected ? "true" : "false"}
-                            data-search={searchHaystack}
+    {
+        interactive && (
+            <>
+                <div
+                    class="bib-toolbar"
+                    role="region"
+                    aria-label={locale === "zh" ? "筛选论文" : "Filter publications"}
+                >
+                    <div
+                        class="bib-tabs"
+                        role="group"
+                        aria-label={locale === "zh" ? "按作者身份筛选" : "Filter by authorship"}
+                    >
+                        <button
+                            type="button"
+                            class="bib-tab is-active"
+                            data-pub-role="all"
+                            aria-pressed="true"
                         >
-                            {!groupByYear && (
-                                <span class="bib-year">{year}</span>
-                            )}
-                            <div class="bib-body">
-                                <a class="bib-title" href={href}>{entry.data.title}</a>
-                                {entry.data.author && (
-                                    <p class="bib-authors">
-                                        {parts.map((part) =>
-                                            part === SITE.author ? <strong>{part}</strong> : part,
-                                        )}
-                                        {entry.data.authorRole && (
-                                            <span class="bib-role"> · {entry.data.authorRole}</span>
-                                        )}
-                                    </p>
+                            {t("pub.tab.all")} ({totalCount})
+                        </button>
+                        <span class="bib-tab-sep" aria-hidden="true">
+                            /
+                        </span>
+                        <button
+                            type="button"
+                            class="bib-tab"
+                            data-pub-role="first"
+                            aria-pressed="false"
+                        >
+                            {t("pub.tab.first")} ({firstAuthorCount})
+                        </button>
+                        <span class="bib-tab-sep" aria-hidden="true">
+                            /
+                        </span>
+                        <button
+                            type="button"
+                            class="bib-tab"
+                            data-pub-role="selected"
+                            aria-pressed="false"
+                        >
+                            {t("pub.tab.selected")} ({selectedCount})
+                        </button>
+                    </div>
+                    <input
+                        type="search"
+                        class="bib-filter-input"
+                        data-pub-query
+                        placeholder={t("pub.filter.placeholder")}
+                        aria-label={locale === "zh" ? "筛选论文" : "Filter publications"}
+                    />
+                </div>
+                <p class="bib-note">{t("pub.equalNote")}</p>
+            </>
+        )
+    }
+
+    {
+        groups.map((group) => (
+            <section
+                class:list={["bib-group", { "bib-group-year": groupByYear }]}
+                data-bib-group
+            >
+                {groupByYear && group.year && (
+                    <h2 class="bib-year-heading">{group.year}</h2>
+                )}
+                <ol class="bib-list">
+                    {group.items.map((entry) => {
+                        const slug = stripLocaleId(entry.id);
+                        const href = localizePath(`/publications/${slug}`, locale);
+                        const year = yearFromDate(entry.data.date);
+                        const venue = shortVenue(entry.data.journal);
+                        const parts = authorNodes(entry.data.author);
+                        const first = isFirstAuthor(entry);
+                        const authorRoleLabel = translateAuthorRole(
+                            entry.data.authorRole,
+                            locale,
+                        );
+                        const bibtex = generateBibtex({
+                            id: entry.id,
+                            title: entry.data.title,
+                            author: entry.data.author,
+                            journal: entry.data.journal,
+                            date: entry.data.date,
+                            doi: entry.data.doi,
+                            external_url: entry.data.external_url,
+                        });
+                        const searchHaystack = [
+                            entry.data.title,
+                            entry.data.author,
+                            entry.data.journal,
+                            venue,
+                            year,
+                            entry.data.doi,
+                            ...(entry.data.tags || []),
+                            locale === "zh" ? PUBLICATIONS_ZH[slug]?.summary : undefined,
+                        ]
+                            .filter(Boolean)
+                            .join(" ")
+                            .toLowerCase();
+
+                        return (
+                            <li
+                                class="bib-item"
+                                data-bib-item
+                                data-first={first ? "true" : "false"}
+                                data-selected={
+                                    entry.data.selected ? "true" : "false"
+                                }
+                                data-search={searchHaystack}
+                            >
+                                {!groupByYear && (
+                                    <span class="bib-year">{year}</span>
                                 )}
-                                <div class="bib-cite-drawer" data-cite-drawer hidden>
-                                    <div class="bib-cite-header">
-                                        <span class="bib-cite-label">BibTeX</span>
-                                        <button type="button" class="bib-link bib-copy-btn" data-copy-bib>
-                                            Copy
+                                <div class="bib-body">
+                                    <a class="bib-title" href={href}>
+                                        {entry.data.title}
+                                    </a>
+                                    {entry.data.author && (
+                                        <p class="bib-authors">
+                                            {parts.map((part) =>
+                                                authorMatchRegex.test(part) ? (
+                                                    <strong>{part}</strong>
+                                                ) : (
+                                                    part
+                                                ),
+                                            )}
+                                            {authorRoleLabel && (
+                                                <span class="bib-role">
+                                                    {" "}
+                                                    &middot;{" "}
+                                                    {authorRoleLabel}
+                                                </span>
+                                            )}
+                                        </p>
+                                    )}
+                                    <div
+                                        class="bib-cite-drawer"
+                                        data-cite-drawer
+                                        hidden
+                                    >
+                                        <div class="bib-cite-header">
+                                            <span class="bib-cite-label">
+                                                BibTeX
+                                            </span>
+                                            <button
+                                                type="button"
+                                                class="bib-link bib-copy-btn"
+                                                data-copy-bib
+                                                data-copy-label={t("pub.action.copy")}
+                                                data-copied-label={t("pub.action.copied")}
+                                            >
+                                                {t("pub.action.copy")}
+                                            </button>
+                                        </div>
+                                        <pre class="bib-cite-code"><code data-bib-code>{bibtex}</code></pre>
+                                    </div>
+                                </div>
+                                <div class="bib-aside">
+                                    {venue && (
+                                        <span class="bib-venue">{venue}</span>
+                                    )}
+                                    <div class="bib-actions">
+                                        {entry.data.external_url && (
+                                            <a
+                                                class="bib-link"
+                                                href={entry.data.external_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {t("pub.action.paper")}
+                                            </a>
+                                        )}
+                                        {entry.data.platform_url && (
+                                            <a
+                                                class="bib-link"
+                                                href={entry.data.platform_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {t("pub.action.platform")}
+                                            </a>
+                                        )}
+                                        {entry.data.code_url && (
+                                            <a
+                                                class="bib-link"
+                                                href={entry.data.code_url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {t("pub.action.code")}
+                                            </a>
+                                        )}
+                                        <button
+                                            type="button"
+                                            class="bib-link bib-cite-toggle"
+                                            data-cite-toggle
+                                            aria-expanded="false"
+                                        >
+                                            {t("pub.action.cite")}
                                         </button>
                                     </div>
-                                    <pre class="bib-cite-code"><code data-bib-code>{bibtex}</code></pre>
                                 </div>
-                            </div>
-                            <div class="bib-aside">
-                                {venue && (
-                                    <span class="bib-venue">{venue}</span>
-                                )}
-                                <div class="bib-actions">
-                                    {entry.data.external_url && (
-                                        <a
-                                            class="bib-link"
-                                            href={entry.data.external_url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            Paper
-                                        </a>
-                                    )}
-                                    {entry.data.platform_url && (
-                                        <a
-                                            class="bib-link"
-                                            href={entry.data.platform_url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            Platform
-                                        </a>
-                                    )}
-                                    <button
-                                        type="button"
-                                        class="bib-link bib-cite-toggle"
-                                        data-cite-toggle
-                                        aria-expanded="false"
-                                    >
-                                        Cite
-                                    </button>
-                                </div>
-                            </div>
-                        </li>
-                    );
-                })}
-            </ol>
-        </section>
-    ))}
+                            </li>
+                        );
+                    })}
+                </ol>
+            </section>
+        ))
+    }
 
-    {interactive && (
-        <p class="bib-empty" data-pub-empty hidden>
-            No matching publications. <button type="button" class="bib-link bib-cite-toggle" data-pub-reset>Reset</button>
-        </p>
-    )}
+    {
+        interactive && (
+            <p class="bib-empty" data-pub-empty hidden>
+                {t("pub.empty")}{" "}
+                <button
+                    type="button"
+                    class="bib-link bib-cite-toggle"
+                    data-pub-reset
+                >
+                    {locale === "zh" ? "重置" : "Reset"}
+                </button>
+            </p>
+        )
+    }
 </div>
 
 <script>
     function initBibliography() {
-        document.querySelectorAll<HTMLElement>("[data-bib-root]").forEach((root) => {
-            if (root.dataset.bibBound === "true") return;
-            root.dataset.bibBound = "true";
+        document
+            .querySelectorAll<HTMLElement>("[data-bib-root]")
+            .forEach((root) => {
+                if (root.dataset.bibBound === "true") return;
+                root.dataset.bibBound = "true";
 
-            root.addEventListener("click", async (event) => {
-                const target = event.target as HTMLElement | null;
-                if (!target) return;
+                root.addEventListener("click", async (event) => {
+                    const target = event.target as HTMLElement | null;
+                    if (!target) return;
 
-                const toggleBtn = target.closest<HTMLButtonElement>("[data-cite-toggle]");
-                if (toggleBtn && !toggleBtn.hasAttribute("data-pub-reset")) {
-                    const item = toggleBtn.closest("[data-bib-item]");
-                    const drawer = item?.querySelector<HTMLElement>("[data-cite-drawer]");
-                    if (!drawer) return;
-                    const willOpen = drawer.hidden;
-                    drawer.hidden = !willOpen;
-                    toggleBtn.setAttribute("aria-expanded", String(willOpen));
-                    return;
-                }
+                    const toggleBtn =
+                        target.closest<HTMLButtonElement>("[data-cite-toggle]");
+                    if (toggleBtn && !toggleBtn.hasAttribute("data-pub-reset")) {
+                        const item = toggleBtn.closest("[data-bib-item]");
+                        const drawer =
+                            item?.querySelector<HTMLElement>(
+                                "[data-cite-drawer]",
+                            );
+                        if (!drawer) return;
+                        const willOpen = drawer.hidden;
+                        drawer.hidden = !willOpen;
+                        toggleBtn.setAttribute(
+                            "aria-expanded",
+                            String(willOpen),
+                        );
+                        return;
+                    }
 
-                const copyBtn = target.closest<HTMLButtonElement>("[data-copy-bib]");
-                if (copyBtn) {
-                    const drawer = copyBtn.closest("[data-cite-drawer]");
-                    const code = drawer?.querySelector<HTMLElement>("[data-bib-code]")?.textContent || "";
-                    if (!code) return;
-                    try {
-                        await navigator.clipboard.writeText(code);
-                        const original = copyBtn.textContent || "Copy";
-                        copyBtn.textContent = "Copied";
-                        window.setTimeout(() => {
-                            copyBtn.textContent = original;
-                        }, 1600);
-                    } catch {
-                        const codeEl = drawer?.querySelector<HTMLElement>("[data-bib-code]");
-                        if (codeEl) {
-                            const range = document.createRange();
-                            range.selectNodeContents(codeEl);
-                            const sel = window.getSelection();
-                            sel?.removeAllRanges();
-                            sel?.addRange(range);
+                    const copyBtn =
+                        target.closest<HTMLButtonElement>("[data-copy-bib]");
+                    if (copyBtn) {
+                        const drawer = copyBtn.closest("[data-cite-drawer]");
+                        const code =
+                            drawer?.querySelector<HTMLElement>(
+                                "[data-bib-code]",
+                            )?.textContent || "";
+                        if (!code) return;
+                        try {
+                            await navigator.clipboard.writeText(code);
+                            const copyLabel =
+                                copyBtn.dataset.copyLabel || "Copy";
+                            const copiedLabel =
+                                copyBtn.dataset.copiedLabel || "Copied";
+                            copyBtn.textContent = copiedLabel;
+                            window.setTimeout(() => {
+                                copyBtn.textContent = copyLabel;
+                            }, 1600);
+                        } catch {
+                            const codeEl =
+                                drawer?.querySelector<HTMLElement>(
+                                    "[data-bib-code]",
+                                );
+                            if (codeEl) {
+                                const range = document.createRange();
+                                range.selectNodeContents(codeEl);
+                                const sel = window.getSelection();
+                                sel?.removeAllRanges();
+                                sel?.addRange(range);
+                            }
                         }
                     }
-                }
-            });
-
-            if (root.dataset.bibRoot !== "interactive") return;
-
-            const roleButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pub-role]"));
-            const queryInput = root.querySelector<HTMLInputElement>("[data-pub-query]");
-            const emptyEl = root.querySelector<HTMLElement>("[data-pub-empty]");
-            const resetBtn = root.querySelector<HTMLButtonElement>("[data-pub-reset]");
-            const items = Array.from(root.querySelectorAll<HTMLElement>("[data-bib-item]"));
-            const groups = Array.from(root.querySelectorAll<HTMLElement>("[data-bib-group]"));
-
-            let activeRole = "all";
-
-            const applyFilters = () => {
-                const query = (queryInput?.value || "").trim().toLowerCase();
-                let visibleCount = 0;
-
-                items.forEach((item) => {
-                    const matchRole =
-                        activeRole === "all" ||
-                        (activeRole === "first" && item.dataset.first === "true") ||
-                        (activeRole === "selected" && item.dataset.selected === "true");
-                    const matchQuery = !query || (item.dataset.search || "").includes(query);
-                    const show = matchRole && matchQuery;
-                    item.hidden = !show;
-                    if (show) visibleCount++;
                 });
 
-                groups.forEach((group) => {
-                    const hasVisible = group.querySelector("[data-bib-item]:not([hidden])") !== null;
-                    group.hidden = !hasVisible;
-                });
+                if (root.dataset.bibRoot !== "interactive") return;
 
-                if (emptyEl) {
-                    emptyEl.hidden = visibleCount > 0;
-                }
-            };
+                const roleButtons = Array.from(
+                    root.querySelectorAll<HTMLButtonElement>("[data-pub-role]"),
+                );
+                const queryInput =
+                    root.querySelector<HTMLInputElement>("[data-pub-query]");
+                const emptyEl =
+                    root.querySelector<HTMLElement>("[data-pub-empty]");
+                const resetBtn =
+                    root.querySelector<HTMLButtonElement>("[data-pub-reset]");
+                const items = Array.from(
+                    root.querySelectorAll<HTMLElement>("[data-bib-item]"),
+                );
+                const groups = Array.from(
+                    root.querySelectorAll<HTMLElement>("[data-bib-group]"),
+                );
 
-            roleButtons.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    activeRole = btn.dataset.pubRole || "all";
+                let activeRole = "all";
+
+                const syncTabUI = () => {
                     roleButtons.forEach((b) => {
-                        const active = b === btn;
+                        const active = (b.dataset.pubRole || "all") === activeRole;
                         b.classList.toggle("is-active", active);
                         b.setAttribute("aria-pressed", String(active));
                     });
+                };
+
+                const applyFilters = () => {
+                    const query = (queryInput?.value || "").trim().toLowerCase();
+                    let visibleCount = 0;
+
+                    items.forEach((item) => {
+                        const matchRole =
+                            activeRole === "all" ||
+                            (activeRole === "first" &&
+                                item.dataset.first === "true") ||
+                            (activeRole === "selected" &&
+                                item.dataset.selected === "true");
+                        const matchQuery =
+                            !query ||
+                            (item.dataset.search || "").includes(query);
+                        const show = matchRole && matchQuery;
+                        item.hidden = !show;
+                        if (show) visibleCount++;
+                    });
+
+                    groups.forEach((group) => {
+                        const hasVisible =
+                            group.querySelector(
+                                "[data-bib-item]:not([hidden])",
+                            ) !== null;
+                        group.hidden = !hasVisible;
+                    });
+
+                    if (emptyEl) {
+                        emptyEl.hidden = visibleCount > 0;
+                    }
+                };
+
+                const applyHashState = () => {
+                    const hash = window.location.hash
+                        .replace(/^#/, "")
+                        .trim()
+                        .toLowerCase();
+                    if (
+                        hash === "first" ||
+                        hash === "selected" ||
+                        hash === "all"
+                    ) {
+                        activeRole = hash;
+                        syncTabUI();
+                        applyFilters();
+                    }
+                };
+
+                roleButtons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        activeRole = btn.dataset.pubRole || "all";
+                        syncTabUI();
+                        const baseUrl =
+                            window.location.pathname + window.location.search;
+                        history.replaceState(
+                            null,
+                            "",
+                            activeRole === "all" ? baseUrl : `#${activeRole}`,
+                        );
+                        applyFilters();
+                    });
+                });
+
+                queryInput?.addEventListener("input", applyFilters);
+                resetBtn?.addEventListener("click", () => {
+                    activeRole = "all";
+                    syncTabUI();
+                    if (queryInput) queryInput.value = "";
+                    history.replaceState(
+                        null,
+                        "",
+                        window.location.pathname + window.location.search,
+                    );
                     applyFilters();
                 });
-            });
 
-            queryInput?.addEventListener("input", applyFilters);
-            resetBtn?.addEventListener("click", () => {
-                activeRole = "all";
-                roleButtons.forEach((b) => {
-                    const active = b.dataset.pubRole === "all";
-                    b.classList.toggle("is-active", active);
-                    b.setAttribute("aria-pressed", String(active));
-                });
-                if (queryInput) queryInput.value = "";
-                applyFilters();
+                window.addEventListener("hashchange", applyHashState);
+                applyHashState();
             });
-        });
     }
 
     if (document.readyState === "loading") {

@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import BaseItemCard from "../../../components/ui/BaseItemCard.astro";
+import { getAllTags, getContentByTag } from "../../../utils/tags";
+import { getListingItem } from "../../../utils/adapters";
+import { useTranslations } from "../../../i18n/ui";
+import { PROJECTS_ZH, PUBLICATIONS_ZH } from "../../../data/zh-content";
+
+export async function getStaticPaths() {
+    const tags = await getAllTags();
+    return tags.map((tag) => ({
+        params: { tag: tag.name },
+        props: { tagName: tag.name },
+    }));
+}
+
+const t = useTranslations("zh");
+const { tagName } = Astro.props;
+const content = await getContentByTag(tagName);
+const subtitle = `标注为「${tagName}」的论文与项目平台。`;
+---
+
+<BaseLayout title={`#${tagName}`} description={subtitle}>
+    <header class="page-header">
+        <h1 class="page-title">#{tagName}</h1>
+        <p class="page-subtitle">{subtitle}</p>
+    </header>
+
+    <section class="item-list">
+        {
+            content.map((item) => {
+                const listingItem = getListingItem(item, item.collection, "zh");
+                const zhDesc =
+                    item.collection === "projects"
+                        ? PROJECTS_ZH[item.id]?.description
+                        : item.collection === "publications"
+                          ? PUBLICATIONS_ZH[item.id]?.summary
+                          : undefined;
+                const href = `/zh/${item.collection}/${item.id}`;
+                const externalLabel =
+                    item.collection === "publications"
+                        ? t("pub.action.paper")
+                        : t("proj.action.server");
+                return (
+                    <BaseItemCard
+                        {...listingItem}
+                        description={zhDesc ?? listingItem.description}
+                        href={href}
+                        externalLabel={externalLabel}
+                        locale="zh"
+                    />
+                );
+            })
+        }
+    </section>
+</BaseLayout>

@@ -16,7 +16,7 @@ export default defineConfig({
     }),
   },
   build: {
-    inlineStylesheets: 'auto'
+    inlineStylesheets: 'auto',
   },
   vite: {
     plugins: [tailwindcss()],
@@ -26,7 +26,19 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],
-    routing: { prefixDefaultLocale: false },
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/search') &&
+        !page.includes('/404') &&
+        !page.includes('/dev-tools') &&
+        !page.includes('/projects/one-stop-platform') &&
+        !page.includes('/posts/') &&
+        !page.includes('/archives/'),
+    }),
+  ],
 });

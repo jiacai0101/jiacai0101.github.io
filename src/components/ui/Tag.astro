@@ -1,13 +1,19 @@
 ---
+import { getLangFromUrl, localizePath, type Lang } from "../../i18n/ui";
+
 interface Props {
     name: string;
     count?: number;
     size?: "sm" | "md" | "lg";
+    locale?: Lang;
 }
 
-const { name, count, size = "md" } = Astro.props;
+const { name, count, size = "md", locale: propLocale } = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
+const encodedTag = encodeURIComponent(name.trim().toLowerCase());
+const href = localizePath(`/tags/${encodedTag}`, locale);
 ---
 
-<a href={`/tags/${name.toLowerCase()}`} class={`tag-link tag-${size}`}>
-    {name}{count !== undefined && ` (${count})`}
+<a href={href} class={`tag-link tag-${size}`}>
+    {name}{count !== undefined && <span class="tag-count"> ({count})</span>}
 </a>

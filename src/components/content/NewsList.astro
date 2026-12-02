@@ -1,29 +1,74 @@
 ---
 import { NEWS } from "../../data/news";
+import { getLangFromUrl, localizePath, type Lang } from "../../i18n/ui";
 
 interface Props {
     limit?: number;
+    locale?: Lang;
 }
 
-const { limit } = Astro.props;
+const { limit, locale: propLocale } = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
 const items = [...NEWS]
     .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
     .slice(0, limit ?? NEWS.length);
+
+const NEWS_EMOJI_MAP: Record<string, string> = {
+    paper: "📄",
+    release: "🚀",
+    career: "🎓",
+    milestone: "🎓",
+    talk: "🎤",
+    award: "🏆",
+};
+
+function getNewsEmoji(badge?: string): string {
+    return NEWS_EMOJI_MAP[(badge ?? "").trim().toLowerCase()] ?? "✨";
+}
 ---
 
 <ul class="news-list">
     {
-        items.map((item) => (
-            <li class="news-row">
-                <time class="news-date">{item.date}</time>
-                <div class="news-body">
-                    {item.link ? (
-                        <a class="news-title" href={item.link.url}>{item.title}</a>
-                    ) : (
-                        <span class="news-title">{item.title}</span>
-                    )}
-                </div>
-            </li>
-        ))
+        items.map((item) => {
+            const copy =
+                locale === "zh"
+                    ? item.summaryZh || item.summary || item.title
+                    : item.summary || item.title;
+            const dateLabel = locale === "zh" ? item.dateZh : item.date;
+            const rawUrl = item.link?.url;
+            const isExternal = Boolean(rawUrl && /^https?:\/\//i.test(rawUrl));
+            const url = rawUrl
+                ? isExternal
+                    ? rawUrl
+                    : localizePath(rawUrl, locale)
+                : undefined;
+            const emoji = getNewsEmoji(item.badge);
+            return (
+                <li class="news-row">
+                    <time class="news-date" datetime={item.sortDate}>
+                        {dateLabel}
+                    </time>
+                    <div class="news-body">
+                        <span class="news-emoji" aria-hidden="true" data-pagefind-ignore>{emoji}</span>
+                        {url ? (
+                            <a
+                                class="news-title"
+                                href={url}
+                                target={isExternal ? "_blank" : undefined}
+                                rel={
+                                    isExternal
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                }
+                            >
+                                {copy}
+                            </a>
+                        ) : (
+                            <span class="news-title">{copy}</span>
+                        )}
+                    </div>
+                </li>
+            );
+        })
     }
 </ul>

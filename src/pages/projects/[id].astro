@@ -9,14 +9,19 @@ if (PAGES.projects.isActive === false) {
 
 export async function getStaticPaths() {
     if (PAGES.projects.isActive === false) return [];
-    const projects = (await getCollection("projects")).filter((p: any) => !p.id.startsWith("zh/"));
-    return projects.map((project: any) => ({
-        params: { id: project.id },
-        props: { project },
-    }));
+    const projects = (await getCollection("projects")).filter(
+        (p: any) => !p.id.startsWith("zh/"),
+    );
+    const hasDrugStudio = projects.some((p: any) => p.id === "drugstudio");
+    return projects
+        .filter((p: any) => !(hasDrugStudio && p.id === "one-stop-platform"))
+        .map((project: any) => ({
+            params: { id: project.id },
+            props: { project },
+        }));
 }
 
 const { id } = Astro.params;
 ---
 
-<BaseDetail collection="projects" id={id} />
+<BaseDetail collection="projects" id={id!} />

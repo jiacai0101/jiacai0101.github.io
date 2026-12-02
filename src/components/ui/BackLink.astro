@@ -1,12 +1,18 @@
 ---
+import { getLangFromUrl, useTranslations, type Lang } from "../../i18n/ui";
+
 interface Props {
     href: string;
     label: string;
+    locale?: Lang;
 }
 
-const { href, label } = Astro.props;
+const { href, label, locale: propLocale } = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
+const t = useTranslations(locale);
+const sep = locale === "zh" ? "" : " ";
 ---
 
 <a href={href} class="back-link">
-    Go back to {label}
+    {`${t("detail.backTo")}${sep}${label}`}
 </a>

@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl, type Lang } from "../../i18n/ui";
+
 export interface TimelineItemData {
     title: string;
     period: string;
@@ -10,9 +12,12 @@ export interface TimelineItemData {
 
 interface Props {
     items: TimelineItemData[];
+    locale?: Lang;
 }
 
-const { items } = Astro.props;
+const { items, locale: propLocale } = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
+const thesisPrefix = locale === "zh" ? "学位论文：" : "Thesis: ";
 ---
 
 <ol class="cv-list">
@@ -24,7 +29,12 @@ const { items } = Astro.props;
                     <p class="cv-role">{item.title}</p>
                     <p class="cv-place">{item.subtitle}</p>
                     {item.description && <p class="cv-desc">{item.description}</p>}
-                    {item.thesis && <p class="cv-desc">Thesis: {item.thesis}</p>}
+                    {item.thesis && (
+                        <p class="cv-desc">
+                            {thesisPrefix}
+                            {item.thesis}
+                        </p>
+                    )}
                 </div>
             </li>
         ))

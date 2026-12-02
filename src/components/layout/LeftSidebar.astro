@@ -3,28 +3,47 @@ import { SOCIALS, SOCIAL_ICONS } from "../../config";
 import { getEntry } from "astro:content";
 import Icon from "../ui/Icon.astro";
 import { Image } from "astro:assets";
-import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/ui";
 import { getProfile } from "../../data/profile";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const profile = getProfile(lang);
+const locale = getLangFromUrl(Astro.url);
+const t = useTranslations(locale);
+const profile = getProfile(locale);
 const appointment = profile.role.split(" · ")[0];
 const activeSocials = SOCIALS.filter((s) => s.isActive);
-const bioEntry = await getEntry("bio", lang === "zh" ? "bio-zh" : "bio");
+const bioEntry = await getEntry("bio", "bio");
 const bio = bioEntry?.data;
-const citations = profile.citations.toLocaleString("en-US");
+const currentPath = Astro.url.pathname;
+const isHome =
+    currentPath === "/" || currentPath === "/zh" || currentPath === "/zh/";
+const homeHref = localizePath("/", locale);
+const cvPdfHref =
+    locale === "zh" ? "/cv/Jiacai_Yi_CV_zh.pdf" : "/cv/Jiacai_Yi_CV.pdf";
+
+const SOCIAL_ZH_TITLES: Record<string, string> = {
+    Github: "蚁佳才的 GitHub",
+    Mail: "发送邮件至 yjc970101@163.com",
+    "Google Scholar": "蚁佳才的 Google Scholar",
+    ORCID: "蚁佳才的 ORCID",
+    ResearchGate: "蚁佳才的 ResearchGate",
+    Twitter: "蚁佳才的 X (Twitter)",
+    Bilibili: "蚁佳才的 Bilibili",
+};
 ---
 
-<header class="masthead">
+<header class:list={["masthead", { "masthead-compact": !isHome }]}>
     <div class="masthead-identity">
         {
             bio?.avatar && (
                 <Image
                     src={`/${bio.avatar}`}
-                    alt={`Portrait of ${bio.name}`}
-                    width={184}
-                    height={184}
+                    alt={
+                        locale === "zh"
+                            ? `${profile.name}头像`
+                            : `Portrait of ${profile.name}`
+                    }
+                    width={176}
+                    height={176}
                     densities={[1.5, 2]}
                     format="webp"
                     class="masthead-avatar"
@@ -33,44 +52,88 @@ const citations = profile.citations.toLocaleString("en-US");
             )
         }
         <div class="masthead-copy">
-            {bio?.name && <p class="masthead-name">{bio.name}</p>}
+            <p class="masthead-name">
+                {
+                    isHome ? (
+                        profile.name
+                    ) : (
+                        <a href={homeHref}>{profile.name}</a>
+                    )
+                }
+            </p>
             <p class="masthead-role">{appointment}</p>
-            {bio?.institution && <p class="masthead-info">{bio.institution}</p>}
+            {
+                profile.institution && (
+                    <p class="masthead-info">{profile.institution}</p>
+                )
+            }
             <ul class="masthead-meta">
                 <li>
-                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                    {
+                        profile.emails.map((email, index) => (
+                            <>
+                                {index > 0 && (
+                                    <span class="masthead-note"> · </span>
+                                )}
+                                <a href={`mailto:${email}`}>{email}</a>
+                            </>
+                        ))
+                    }
                 </li>
                 <li>
-                    <a href={profile.scholarUrl} target="_blank" rel="noreferrer">
+                    <a
+                        href={profile.scholarUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         {t("sidebar.scholar")}
                     </a>
-                    <span class="masthead-note"> · {citations} {t("sidebar.citations")}</span>
                 </li>
                 <li>
                     <a href={profile.cvUrl}>{t("sidebar.cv")}</a>
                     <span class="masthead-note"> · </span>
-                    <a href="/cv/Jiacai_Yi_CV.pdf" target="_blank" rel="noreferrer">PDF</a>
+                    <a
+                        href={cvPdfHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {t("sidebar.pdf")}
+                    </a>
                 </li>
             </ul>
         </div>
     </div>
     <div class="masthead-socials">
         {
-            activeSocials.map((social) => (
-                <a
-                    href={social.href}
-                    aria-label={social.linkTitle}
-                    title={social.linkTitle}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="social-link"
-                >
-                    <Icon
-                        name={SOCIAL_ICONS[social.name] || social.name}
-                        size={18}
-                    />
-                </a>
-            ))
+            activeSocials.map((social) => {
+                const title =
+                    locale === "zh"
+                        ? SOCIAL_ZH_TITLES[social.name] || social.linkTitle
+                        : social.linkTitle;
+                return (
+                    <a
+                        href={social.href}
+                        aria-label={title}
+                        title={title}
+                        target={
+                            social.href.startsWith("mailto:")
+                                ? undefined
+                                : "_blank"
+                        }
+                        rel={
+                            social.href.startsWith("mailto:")
+                                ? undefined
+                                : "noopener noreferrer"
+                        }
+                        class="social-link"
+                    >
+                        <Icon
+                            name={SOCIAL_ICONS[social.name] || social.name}
+                            size={18}
+                        />
+                    </a>
+                );
+            })
         }
     </div>
 </header>

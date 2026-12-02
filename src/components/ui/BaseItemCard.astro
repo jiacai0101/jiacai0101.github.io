@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../../config";
+import { getLangFromUrl, type Lang } from "../../i18n/ui";
 
 interface Props {
     title: string;
@@ -10,36 +11,68 @@ interface Props {
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    externalLabel?: string;
+    locale?: Lang;
     authorRole?: string;
     impactFactor?: number;
     quartile?: string;
     highlight?: string;
 }
 
-const { title, href, description, date, authors, extraInput, externalUrl } = Astro.props;
+const {
+    title,
+    href,
+    description,
+    date,
+    authors,
+    extraInput,
+    externalUrl,
+    externalLabel,
+    locale: propLocale,
+} = Astro.props;
+const locale = propLocale ?? getLangFromUrl(Astro.url);
+const linkLabel = externalLabel ?? (locale === "zh" ? "链接" : "Link");
 
-const authorParts = authors ? authors.split(new RegExp(`(${SITE.author})`, "g")) : [];
+const escapedAuthor = SITE.author.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const authorSplitRegex = new RegExp(`(${escapedAuthor}[†*]?)`, "g");
+const authorMatchRegex = new RegExp(`^${escapedAuthor}[†*]?$`);
+const authorParts = authors ? authors.split(authorSplitRegex) : [];
 ---
 
 <article class="card">
     <div class="card-content">
         <a href={href} class="card-title">{title}</a>
-        <div class="card-meta">
-            {date && <span>{date}</span>}
-            {extraInput && <span>{extraInput}</span>}
-        </div>
-        {authors && (
-            <p class="card-authors">
-                {authorParts.map((part) =>
-                    part === SITE.author ? <strong>{part}</strong> : part,
-                )}
-            </p>
+        {(date || extraInput) && (
+            <div class="card-meta">
+                {date && <span>{date}</span>}
+                {extraInput && <span>{extraInput}</span>}
+            </div>
         )}
+        {
+            authors && (
+                <p class="card-authors">
+                    {authorParts.map((part) =>
+                        authorMatchRegex.test(part) ? (
+                            <strong>{part}</strong>
+                        ) : (
+                            part
+                        ),
+                    )}
+                </p>
+            )
+        }
         {description && <p class="card-desc">{description}</p>}
     </div>
-    {externalUrl && (
-        <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="bib-link">
-            Link
-        </a>
-    )}
+    {
+        externalUrl && (
+            <a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bib-link"
+            >
+                {linkLabel}
+            </a>
+        )
+    }
 </article>
