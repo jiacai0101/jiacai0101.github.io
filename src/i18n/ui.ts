@@ -38,6 +38,20 @@ export const ui: Record<Lang, Dict> = {
         "home.selected": "Selected publications",
         "home.all": "All →",
 
+        // Research flow diagram
+        "research.subtitle":
+            "Closed-loop AI drug discovery architecture — from curated evidence to generative methods, open platforms, and translational validation.",
+        "research.diagramLabel": "Closed-loop AI drug discovery architecture",
+        "research.auto": "Auto",
+        "research.paused": "Paused",
+        "research.manual": "Manual",
+        "research.toggleAuto": "Toggle automatic research loop",
+        "research.loopWord": "LOOP",
+        "research.stepHub": "Advance to next stage in the research loop",
+        "research.activeLoop": "Active loop",
+        "research.footerStages": "Curate · Model · Deploy · Validate",
+        "research.activeStatus": "Active research track",
+
         // Publications & BibTeX
         "page.publications.title": "Publications",
         "page.publications.subtitle":
@@ -128,6 +142,20 @@ export const ui: Record<Lang, Dict> = {
         "home.platforms": "开放平台",
         "home.selected": "代表性论文",
         "home.all": "全部 →",
+
+        // Research flow diagram
+        "research.subtitle":
+            "闭环式 AI 药物发现体系——贯通高质量数据底座、前沿设计算法、开放科学平台与湿实验转化验证。",
+        "research.diagramLabel": "闭环式 AI 药物发现研究架构",
+        "research.auto": "自动轮巡",
+        "research.paused": "已暂停",
+        "research.manual": "手动模式",
+        "research.toggleAuto": "切换研究闭环自动轮巡",
+        "research.loopWord": "闭环",
+        "research.stepHub": "切换至研究闭环的下一阶段",
+        "research.activeLoop": "当前闭环",
+        "research.footerStages": "数据 · 建模 · 平台 · 转化",
+        "research.activeStatus": "活跃研究主线",
 
         // Publications & BibTeX
         "page.publications.title": "论文发表",

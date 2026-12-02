@@ -11,9 +11,27 @@ function proofLine(lang: string = "en"): string {
     return `${citationLabel} citations · h-index ${scholar.hIndex} · ${paperCount} papers · platforms used in 100+ countries`;
 }
 
+export type ResearchStageId = "data" | "methods" | "platforms" | "translation";
+
+export interface ResearchSignal {
+    label: string;
+    contract: string;
+}
+
+export interface ResearchArtifact {
+    name: string;
+    href?: string;
+    external?: boolean;
+}
+
 export interface ResearchArea {
+    id: ResearchStageId;
     title: string;
+    shortTitle: string;
     focus: string;
+    metric: string;
+    signalOut: ResearchSignal;
+    artifacts: ResearchArtifact[];
     status?: "active" | "next";
     tag?: string;
 }
@@ -57,23 +75,75 @@ export const EN_PROFILE: ProfileData = {
     proof: proofLine("en"),
     research: [
         {
+            id: "data",
             title: "Drug Data Infrastructure",
+            shortTitle: "Data Infrastructure",
             focus: "Curated datasets, benchmarks, and structured knowledgebases for molecular properties, safety, and therapeutic discovery.",
+            metric: "400K+ assays · 302K DDIs · 39.6K peptides",
+            signalOut: {
+                label: "Benchmarks",
+                contract: "Curated Benchmarks → 02",
+            },
+            artifacts: [
+                { name: "ADMETatlas", href: "/projects/admetatlas" },
+                { name: "DDInter 2.0", href: "/projects/ddinter-2" },
+                { name: "ISTransbase", href: "/projects/istransbase" },
+                { name: "Docking Limits", href: "/publications/chemsci2025-docking-limits" },
+            ],
             status: "active",
         },
         {
+            id: "methods",
             title: "AI Drug Design Methods",
+            shortTitle: "AI Design Methods",
             focus: "Representation learning, property prediction, generative design, and multi-objective optimization across small molecules, peptides, and complex modalities.",
+            metric: `${paperCount} papers · ${citationLabel} citations · h-index ${scholar.hIndex}`,
+            signalOut: {
+                label: "Models & Policies",
+                contract: "Models & Policies → 03",
+            },
+            artifacts: [
+                { name: "DiffSMD", href: "/projects/diffsmd" },
+                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
+                { name: "DeepMetab", href: "/publications/chemsci2025-deepmetab" },
+                { name: "DS-Meta", href: "/publications/bib2025-fewshot-bayesian" },
+            ],
             status: "active",
         },
         {
+            id: "platforms",
             title: "AIDD Platforms & Agents",
+            shortTitle: "AIDD Platforms",
             focus: "Deployable web servers, discovery workbenches, and agentic systems supporting end-to-end medicinal chemistry and research decision-making.",
+            metric: "10+ servers · 5.5M+ visits · 100+ countries",
+            signalOut: {
+                label: "Candidates",
+                contract: "Prioritized Leads ⇢ 04",
+            },
+            artifacts: [
+                { name: "ADMETlab 3.0", href: "/projects/admetlab-3" },
+                { name: "DeepCYP", href: "/projects/deepcyp" },
+                { name: "OptADMET", href: "/projects/optadmet" },
+                { name: "DrugStudio", href: "/projects/drugstudio" },
+            ],
             status: "active",
         },
         {
+            id: "translation",
             title: "Translational Discovery",
+            shortTitle: "Translational Discovery",
             focus: "Advancing computational hypotheses toward experimental validation, preclinical optimization, and collaborative pharmaceutical translation.",
+            metric: "Wet-lab validation · Preclinical · Pharma",
+            signalOut: {
+                label: "Wet-Lab Feedback",
+                contract: "Experimental Feedback ⇢ 01",
+            },
+            artifacts: [
+                { name: "Wet-Lab Assays" },
+                { name: "Preclinical Optimization" },
+                { name: "Peptide & TCM Leads" },
+                { name: "Pharma Translation" },
+            ],
             status: "next",
             tag: "Next direction",
         },
@@ -175,23 +245,75 @@ export const ZH_PROFILE: ProfileData = {
     proof: proofLine("zh"),
     research: [
         {
+            id: "data",
             title: "药物数据底座",
+            shortTitle: "药物数据底座",
             focus: "整理高质量药物数据集、评测基准与专业知识库，覆盖分子性质、成药性、安全性及多种药物模态。",
+            metric: "40万+ 性质数据 · 30万+ 药物互作 · 39.6K 多肽",
+            signalOut: {
+                label: "基准数据",
+                contract: "标准化基准数据 → 02",
+            },
+            artifacts: [
+                { name: "ADMETatlas", href: "/projects/admetatlas" },
+                { name: "DDInter 2.0", href: "/projects/ddinter-2" },
+                { name: "ISTransbase", href: "/projects/istransbase" },
+                { name: "Docking Limits", href: "/publications/chemsci2025-docking-limits" },
+            ],
             status: "active",
         },
         {
+            id: "methods",
             title: "AI 药物设计方法",
+            shortTitle: "AI 设计方法",
             focus: "聚焦分子表征学习、性质预测、生成式设计与多目标先导优化，服务小分子、多肽等多元药物研发。",
+            metric: `${paperCount} 篇论文 · ${citationLabel} 次引用 · h-index ${scholar.hIndex}`,
+            signalOut: {
+                label: "模型与策略",
+                contract: "预训练模型与策略 → 03",
+            },
+            artifacts: [
+                { name: "DiffSMD", href: "/projects/diffsmd" },
+                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
+                { name: "DeepMetab", href: "/publications/chemsci2025-deepmetab" },
+                { name: "DS-Meta", href: "/publications/bib2025-fewshot-bayesian" },
+            ],
             status: "active",
         },
         {
+            id: "platforms",
             title: "AIDD 平台与智能体",
+            shortTitle: "AIDD 平台",
             focus: "打造可实际落地的在线计算平台、科研工作台与多智能体系统，助力药物化学日常研究与决策。",
+            metric: "10+ 开放平台 · 550万+ 访问 · 100+ 国家",
+            signalOut: {
+                label: "先导候选",
+                contract: "优选先导候选 ⇢ 04",
+            },
+            artifacts: [
+                { name: "ADMETlab 3.0", href: "/projects/admetlab-3" },
+                { name: "DeepCYP", href: "/projects/deepcyp" },
+                { name: "OptADMET", href: "/projects/optadmet" },
+                { name: "DrugStudio", href: "/projects/drugstudio" },
+            ],
             status: "active",
         },
         {
+            id: "translation",
             title: "药物转化探索",
+            shortTitle: "药物转化探索",
             focus: "推动计算设计走向湿实验验证与临床前优化，探索产学研协同的新药研发与转化路径。",
+            metric: "湿实验验证 · 临床前优化 · 产学研转化",
+            signalOut: {
+                label: "湿实验回流",
+                contract: "湿实验回流 ⇢ 01",
+            },
+            artifacts: [
+                { name: "湿实验验证" },
+                { name: "临床前先导优化" },
+                { name: "多肽与中药活性分子" },
+                { name: "产学研协同转化" },
+            ],
             status: "next",
             tag: "拓展方向",
         },

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { getProfile } from "../../data/profile";
 import { localizePath, useTranslations, type Lang } from "../../i18n/ui";
+import ResearchFlow from "./ResearchFlow.astro";
 
 interface Props {
     locale: Lang;
@@ -41,29 +42,27 @@ function resolveProjectHref(p: any): string | undefined {
 
 {
     showResearch && (
-        <section class="home-section">
-            <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>🔬</span>{t("home.research")}</h2>
-            <ol class="research-grid">
-                {profile.research.map((area, index) => (
-                    <li
-                        class:list={[
-                            "research-card",
-                            { "research-card-next": area.status === "next" },
-                        ]}
-                    >
-                        <div class="research-card-head">
-                            <span class="research-card-index">
-                                {String(index + 1).padStart(2, "0")}
-                            </span>
-                            {area.tag && (
-                                <span class="research-card-tag">{area.tag}</span>
-                            )}
-                        </div>
-                        <h3 class="research-card-title">{area.title}</h3>
-                        <p class="research-card-desc">{area.focus}</p>
-                    </li>
-                ))}
-            </ol>
+        <section class="home-section" data-rf-root>
+            <div class="section-heading-row">
+                <h2 class="section-heading"><span class="section-emoji" aria-hidden="true" data-pagefind-ignore>🔬</span>{t("home.research")}</h2>
+                <button
+                    type="button"
+                    class="rf-cycle-btn"
+                    data-rf-toggle
+                    data-label-auto={t("research.auto")}
+                    data-label-paused={t("research.paused")}
+                    data-label-manual={t("research.manual")}
+                    aria-label={t("research.toggleAuto")}
+                    aria-pressed="true"
+                    data-state="auto"
+                    data-pagefind-ignore
+                >
+                    <span class="rf-cycle-dot" aria-hidden="true" />
+                    <span data-rf-toggle-text>{t("research.auto")}</span>
+                </button>
+            </div>
+            <p class="rf-subtitle">{t("research.subtitle")}</p>
+            <ResearchFlow areas={profile.research} locale={locale} />
         </section>
     )
 }

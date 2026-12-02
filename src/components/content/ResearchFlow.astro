@@ -1,0 +1,904 @@
+---
+import type { ResearchArea } from "../../data/profile";
+import { localizePath, useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props {
+    areas: ResearchArea[];
+    locale: Lang;
+}
+
+const { areas, locale } = Astro.props;
+const t = useTranslations(locale);
+
+const stageMeta = areas.map((area, idx) => ({
+    num: idx + 1,
+    indexLabel: String(idx + 1).padStart(2, "0"),
+    shortTitle: area.shortTitle,
+    contract: area.signalOut.contract,
+    dashed: idx >= 2,
+}));
+
+const initialStage = stageMeta[0];
+
+const bridgeSpecs = [
+    {
+        key: "1-2",
+        dashed: false,
+        desktop: `${areas[0]?.signalOut.label ?? ""} →`,
+        mobile: `↓ ${areas[0]?.signalOut.label ?? ""}`,
+    },
+    {
+        key: "2-3",
+        dashed: false,
+        desktop: `↓ ${areas[1]?.signalOut.label ?? ""}`,
+        mobile: `↓ ${areas[1]?.signalOut.label ?? ""}`,
+    },
+    {
+        key: "3-4",
+        dashed: true,
+        desktop: `← ${areas[2]?.signalOut.label ?? ""}`,
+        mobile: `⇣ ${areas[2]?.signalOut.label ?? ""}`,
+    },
+    {
+        key: "4-1",
+        dashed: true,
+        desktop: `↑ ${areas[3]?.signalOut.label ?? ""}`,
+        mobile: `⇡ ${areas[3]?.signalOut.label ?? ""}`,
+    },
+];
+
+function splitMetric(metric: string): string[] {
+    return metric
+        .split(" · ")
+        .map((part) => part.trim())
+        .filter(Boolean);
+}
+
+const activeStatusTitle = t("research.activeStatus");
+---
+
+<div
+    class="rf-frame"
+    data-rf-frame
+    data-rf-locale={locale}
+    data-rf-stages={JSON.stringify(stageMeta)}
+    data-rf-active-prefix={t("research.activeLoop")}
+    role="region"
+    aria-label={t("research.diagramLabel")}
+>
+    <div class="rf-schematic" data-rf-schematic>
+        <!-- Precision ResizeObserver-locked SVG routing bus (in-place updates, zero animation resets) -->
+        <svg
+            class="rf-bus-svg"
+            data-rf-svg
+            aria-hidden="true"
+            data-pagefind-ignore
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <defs>
+                <marker
+                    id={`rf-arr-base-${locale}`}
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto"
+                >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rf-track-base)" />
+                </marker>
+                <marker
+                    id={`rf-arr-info-${locale}`}
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto"
+                >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--info)" />
+                </marker>
+                <marker
+                    id={`rf-arr-warn-${locale}`}
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto"
+                >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rf-frontier-stroke)" />
+                </marker>
+            </defs>
+            <g data-rf-spokes></g>
+            <g data-rf-edges></g>
+        </svg>
+
+        {
+            areas.map((area, index) => {
+                const num = index + 1;
+                const indexLabel = String(num).padStart(2, "0");
+                const isNext = area.status === "next";
+                const metricParts = splitMetric(area.metric);
+
+                return (
+                    <article
+                        class:list={[
+                            "rf-card",
+                            {
+                                "is-active": num === 1,
+                                "rf-card--frontier": isNext,
+                            },
+                        ]}
+                        data-rf-card={num}
+                        aria-current={num === 1 ? "step" : undefined}
+                    >
+                        <div class="rf-card-head">
+                            <div class="rf-card-id">
+                                <span class="rf-index">{indexLabel}</span>
+                                {isNext && area.tag ? (
+                                    <span class="rf-tag-next">{area.tag}</span>
+                                ) : (
+                                    <span
+                                        class="rf-status-dot"
+                                        title={activeStatusTitle}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                            </div>
+
+                            {area.id === "data" && (
+                                <svg
+                                    class="rf-micro-visual"
+                                    viewBox="0 0 44 22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.1"
+                                    aria-hidden="true"
+                                    data-pagefind-ignore
+                                >
+                                    <rect x="2" y="2" width="8" height="7" rx="1.2" opacity="0.45" />
+                                    <rect
+                                        x="13"
+                                        y="2"
+                                        width="8"
+                                        height="7"
+                                        rx="1.2"
+                                        fill="currentColor"
+                                        fill-opacity="0.22"
+                                        class="rf-mv-anim"
+                                    />
+                                    <rect x="24" y="2" width="8" height="7" rx="1.2" opacity="0.45" />
+                                    <rect x="35" y="2" width="7" height="7" rx="1.2" opacity="0.45" />
+                                    <rect x="2" y="13" width="8" height="7" rx="1.2" opacity="0.45" />
+                                    <rect x="13" y="13" width="8" height="7" rx="1.2" opacity="0.45" />
+                                    <rect
+                                        x="24"
+                                        y="13"
+                                        width="8"
+                                        height="7"
+                                        rx="1.2"
+                                        fill="currentColor"
+                                        fill-opacity="0.22"
+                                        class="rf-mv-anim rf-mv-d1"
+                                    />
+                                    <rect x="35" y="13" width="7" height="7" rx="1.2" opacity="0.45" />
+                                </svg>
+                            )}
+
+                            {area.id === "methods" && (
+                                <svg
+                                    class="rf-micro-visual"
+                                    viewBox="0 0 44 22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.15"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    data-pagefind-ignore
+                                >
+                                    <polygon points="15,4 22,8 22,15 15,19 8,15 8,8" opacity="0.72" />
+                                    <line x1="22" y1="8" x2="31" y2="5" opacity="0.55" />
+                                    <line x1="22" y1="15" x2="32" y2="17" opacity="0.55" />
+                                    <line x1="31" y1="5" x2="38" y2="11" opacity="0.55" />
+                                    <circle cx="15" cy="4" r="1.7" fill="currentColor" class="rf-mv-anim" />
+                                    <circle
+                                        cx="31"
+                                        cy="5"
+                                        r="1.7"
+                                        fill="currentColor"
+                                        class="rf-mv-anim rf-mv-d1"
+                                    />
+                                    <circle
+                                        cx="38"
+                                        cy="11"
+                                        r="1.7"
+                                        fill="currentColor"
+                                        class="rf-mv-anim rf-mv-d2"
+                                    />
+                                </svg>
+                            )}
+
+                            {area.id === "platforms" && (
+                                <svg
+                                    class="rf-micro-visual"
+                                    viewBox="0 0 44 22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.15"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                    data-pagefind-ignore
+                                >
+                                    <line x1="9" y1="11" x2="22" y2="5" opacity="0.55" />
+                                    <line x1="9" y1="11" x2="22" y2="17" opacity="0.55" />
+                                    <line x1="22" y1="5" x2="36" y2="11" opacity="0.55" />
+                                    <line x1="22" y1="17" x2="36" y2="11" opacity="0.55" />
+                                    <circle cx="9" cy="11" r="2.2" fill="var(--card)" stroke="currentColor" />
+                                    <circle cx="22" cy="5" r="2" fill="currentColor" class="rf-mv-anim" />
+                                    <circle
+                                        cx="22"
+                                        cy="17"
+                                        r="2"
+                                        fill="currentColor"
+                                        class="rf-mv-anim rf-mv-d1"
+                                    />
+                                    <circle cx="36" cy="11" r="2.2" fill="var(--card)" stroke="currentColor" />
+                                </svg>
+                            )}
+
+                            {area.id === "translation" && (
+                                <svg
+                                    class="rf-micro-visual"
+                                    viewBox="0 0 44 22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.15"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                    data-pagefind-ignore
+                                >
+                                    <line
+                                        x1="3"
+                                        y1="19"
+                                        x2="41"
+                                        y2="19"
+                                        opacity="0.38"
+                                        stroke-dasharray="2 2"
+                                    />
+                                    <path
+                                        d="M 4 17 C 14 17, 17 5, 29 5 L 40 5"
+                                        stroke-dasharray="3 2.5"
+                                        opacity="0.88"
+                                    />
+                                    <circle
+                                        cx="29"
+                                        cy="5"
+                                        r="2.2"
+                                        fill="var(--card)"
+                                        stroke="currentColor"
+                                        stroke-width="1.3"
+                                        class="rf-mv-anim"
+                                    />
+                                </svg>
+                            )}
+                        </div>
+
+                        <h3 class="rf-card-title">
+                            <button
+                                type="button"
+                                class="rf-stage-trigger"
+                                data-rf-trigger={num}
+                                aria-pressed={num === 1 ? "true" : "false"}
+                            >
+                                {area.title}
+                            </button>
+                        </h3>
+
+                        <p class="rf-card-desc">{area.focus}</p>
+
+                        <p class="rf-card-metric">
+                            {metricParts.map((part, idx) => (
+                                <>
+                                    <span class="rf-metric-seg">{part}</span>
+                                    {idx < metricParts.length - 1 && (
+                                        <span class="rf-metric-sep" aria-hidden="true">
+                                            {" · "}
+                                        </span>
+                                    )}
+                                </>
+                            ))}
+                        </p>
+
+                        <div class="rf-chips">
+                            {area.artifacts.map((artifact) => {
+                                if (!artifact.href) {
+                                    return (
+                                        <span class="rf-chip rf-chip--frontier">
+                                            {artifact.name}
+                                        </span>
+                                    );
+                                }
+                                const resolvedHref = artifact.external
+                                    ? artifact.href
+                                    : localizePath(artifact.href, locale);
+                                return (
+                                    <a
+                                        class="rf-chip"
+                                        href={resolvedHref}
+                                        target={artifact.external ? "_blank" : undefined}
+                                        rel={
+                                            artifact.external
+                                                ? "noopener noreferrer"
+                                                : undefined
+                                        }
+                                    >
+                                        <span class="rf-chip-name">{artifact.name}</span>
+                                        <span class="rf-chip-arrow" aria-hidden="true">
+                                            {artifact.external ? "↗" : "→"}
+                                        </span>
+                                    </a>
+                                );
+                            })}
+                        </div>
+                    </article>
+                );
+            })
+        }
+
+        <!-- 4 Opaque Directional Bridge Pills (desktop clockwise + mobile vertical) -->
+        {
+            bridgeSpecs.map((bridge) => (
+                <div
+                    class="rf-bridge-tag"
+                    data-rf-tag={bridge.key}
+                    aria-hidden="true"
+                    data-pagefind-ignore
+                >
+                    <span
+                        class:list={[
+                            "rf-tag-pill",
+                            {
+                                "rf-tag-pill--dashed": bridge.dashed,
+                                "is-lit": bridge.key === "1-2" || bridge.key === "4-1",
+                                "is-dim": bridge.key !== "1-2" && bridge.key !== "4-1",
+                            },
+                        ]}
+                        data-rf-pill={bridge.key}
+                    >
+                        <span class="rf-dir-desktop">{bridge.desktop}</span>
+                        <span class="rf-dir-mobile">{bridge.mobile}</span>
+                    </span>
+                </div>
+            ))
+        }
+
+        <!-- Central Concentric Discovery Loop Hub -->
+        <div class="rf-hub-cell" data-pagefind-ignore>
+            <button
+                type="button"
+                class="rf-hub-btn"
+                data-rf-hub
+                aria-label={t("research.stepHub")}
+                title={t("research.stepHub")}
+            >
+                <svg class="rf-hub-ring" viewBox="0 0 76 76" aria-hidden="true">
+                    <path class="rf-hub-arc is-active" data-rf-arc="1" d="M 10 35 A 28 28 0 0 1 35 10" />
+                    <path class="rf-hub-arc" data-rf-arc="2" d="M 41 10 A 28 28 0 0 1 66 35" />
+                    <path class="rf-hub-arc" data-rf-arc="3" d="M 66 41 A 28 28 0 0 1 41 66" />
+                    <path
+                        class="rf-hub-arc"
+                        data-rf-arc="4"
+                        d="M 35 66 A 28 28 0 0 1 10 41"
+                        stroke-dasharray="3.5 3.5"
+                    />
+                </svg>
+                <span class="rf-hub-num" data-rf-hub-num>01</span>
+                <span class="rf-hub-word">{t("research.loopWord")}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="rf-footer" data-pagefind-ignore>
+        <div class="rf-readout" data-rf-readout aria-live="polite">
+            <span class="rf-readout-prefix">
+                {t("research.activeLoop")}{locale === "zh" ? "：" : ":"}
+            </span>
+            <strong class="rf-readout-stage" data-rf-readout-stage>
+                {initialStage ? `${initialStage.indexLabel} ${initialStage.shortTitle}` : ""}
+            </strong>
+            <span class="rf-readout-arrow" data-rf-readout-arrow aria-hidden="true">→</span>
+            <span class="rf-readout-contract" data-rf-readout-contract>
+                {initialStage?.contract ?? ""}
+            </span>
+        </div>
+        <span class="rf-footer-stages">{t("research.footerStages")}</span>
+    </div>
+</div>
+
+<script>
+    type StageMeta = {
+        num: number;
+        indexLabel: string;
+        shortTitle: string;
+        contract: string;
+        dashed: boolean;
+    };
+
+    type CleanupFn = () => void;
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const activeCleanups = new WeakMap<HTMLElement, CleanupFn>();
+    const allRoots = new Set<HTMLElement>();
+
+    function createSvgEl<K extends keyof SVGElementTagNameMap>(
+        tag: K,
+        attrs: Record<string, string | number> = {},
+    ): SVGElementTagNameMap[K] {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+        }
+        return el;
+    }
+
+    function teardownAllResearchFlows() {
+        allRoots.forEach((root) => {
+            const fn = activeCleanups.get(root);
+            if (fn) {
+                fn();
+                activeCleanups.delete(root);
+            }
+        });
+        allRoots.clear();
+    }
+
+    function initResearchFlows() {
+        document.querySelectorAll<HTMLElement>("[data-rf-root]").forEach((root) => {
+            const prev = activeCleanups.get(root);
+            if (prev) {
+                prev();
+                activeCleanups.delete(root);
+            }
+
+            const frame = root.querySelector<HTMLElement>("[data-rf-frame]");
+            const schematic = root.querySelector<HTMLElement>("[data-rf-schematic]");
+            const svg = root.querySelector<SVGSVGElement>("[data-rf-svg]");
+            const spokesG = root.querySelector<SVGGElement>("[data-rf-spokes]");
+            const edgesG = root.querySelector<SVGGElement>("[data-rf-edges]");
+            const toggleBtn = root.querySelector<HTMLButtonElement>("[data-rf-toggle]");
+            const toggleText = root.querySelector<HTMLElement>("[data-rf-toggle-text]");
+            const hubBtn = root.querySelector<HTMLButtonElement>("[data-rf-hub]");
+            const hubNum = root.querySelector<HTMLElement>("[data-rf-hub-num]");
+            const readoutStage = root.querySelector<HTMLElement>("[data-rf-readout-stage]");
+            const readoutArrow = root.querySelector<HTMLElement>("[data-rf-readout-arrow]");
+            const readoutContract = root.querySelector<HTMLElement>("[data-rf-readout-contract]");
+
+            if (!frame || !schematic || !svg || !spokesG || !edgesG) return;
+
+            let stages: StageMeta[] = [];
+            try {
+                stages = JSON.parse(frame.dataset.rfStages || "[]");
+            } catch {
+                stages = [];
+            }
+            if (stages.length < 4) return;
+
+            const localeSuffix = frame.dataset.rfLocale || "en";
+            const prefersReduced = Boolean(
+                window.matchMedia &&
+                    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            );
+
+            // Mode: "auto" (4.5s cycle + packets), "manual" (user locked stage + packets), "paused" (static)
+            let mode: "auto" | "manual" | "paused" = prefersReduced ? "paused" : "auto";
+            let activeStage = 1;
+            let hoverStage: number | null = null;
+            let pointerInside = false;
+            let focusInside = false;
+
+            const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-rf-card]"));
+            const pills = Array.from(root.querySelectorAll<HTMLElement>("[data-rf-pill]"));
+            const arcs = Array.from(root.querySelectorAll<SVGPathElement>("[data-rf-arc]"));
+
+            // Persistent SVG element references (created ONCE, updated in-place on resize)
+            const spokeLines: Record<number, SVGLineElement> = {};
+            const edgeGroups: Record<string, { g: SVGGElement; paths: SVGPathElement[] }> = {};
+            let svgBuilt = false;
+            let lastGeomKey = "";
+
+            const edgeDefs = [
+                { key: "1-2", dashed: false, dur: "3.2s", delay: "0s" },
+                { key: "2-3", dashed: false, dur: "3.2s", delay: "-1.6s" },
+                { key: "3-4", dashed: true, dur: "3.9s", delay: "-0.8s" },
+                { key: "4-1", dashed: true, dur: "3.9s", delay: "-2.4s" },
+            ];
+
+            function ensureSvgElements() {
+                if (svgBuilt || !spokesG || !edgesG) return;
+                spokesG.innerHTML = "";
+                edgesG.innerHTML = "";
+
+                [1, 2, 3, 4].forEach((id) => {
+                    const line = createSvgEl("line", {
+                        x1: 0,
+                        y1: 0,
+                        x2: 0,
+                        y2: 0,
+                        stroke: id === 4 ? "var(--rf-track-dashed)" : "var(--rf-track-base)",
+                        "stroke-width": "1",
+                        "stroke-dasharray": id === 4 ? "3 3" : "2 3",
+                        opacity: "0.75",
+                        "data-rf-spoke": id,
+                    });
+                    spokesG.appendChild(line);
+                    spokeLines[id] = line;
+                });
+
+                edgeDefs.forEach((def) => {
+                    const g = createSvgEl("g", {
+                        class: `rf-edge-group${def.dashed ? " rf-is-frontier-pkt" : ""}`,
+                        "data-rf-edge": def.key,
+                    });
+                    const base = createSvgEl("path", {
+                        d: "M 0 0 L 1 0",
+                        fill: "none",
+                        stroke: def.dashed ? "var(--rf-track-dashed)" : "var(--rf-track-base)",
+                        "stroke-width": "1.35",
+                        "stroke-linecap": "round",
+                        "marker-end": `url(#rf-arr-base-${localeSuffix})`,
+                    });
+                    if (def.dashed) base.setAttribute("stroke-dasharray", "4 4");
+
+                    const active = createSvgEl("path", {
+                        class: "rf-track-active",
+                        d: "M 0 0 L 1 0",
+                        fill: "none",
+                        stroke: def.dashed ? "var(--rf-frontier-stroke)" : "var(--info)",
+                        "stroke-width": "2",
+                        "stroke-linecap": "round",
+                        "marker-end": def.dashed
+                            ? `url(#rf-arr-warn-${localeSuffix})`
+                            : `url(#rf-arr-info-${localeSuffix})`,
+                    });
+                    if (def.dashed) active.setAttribute("stroke-dasharray", "4 4");
+
+                    const wake = createSvgEl("path", {
+                        class: "rf-pkt-wake",
+                        pathLength: "100",
+                        d: "M 0 0 L 1 0",
+                    });
+                    const mid = createSvgEl("path", {
+                        class: "rf-pkt-mid",
+                        pathLength: "100",
+                        d: "M 0 0 L 1 0",
+                    });
+                    const head = createSvgEl("path", {
+                        class: "rf-pkt-head",
+                        pathLength: "100",
+                        d: "M 0 0 L 1 0",
+                    });
+                    [wake, mid, head].forEach((p) => {
+                        p.style.setProperty("--rf-pkt-dur", def.dur);
+                        p.style.setProperty("--rf-pkt-delay", def.delay);
+                    });
+
+                    g.append(base, active, wake, mid, head);
+                    edgesG.appendChild(g);
+                    edgeGroups[def.key] = { g, paths: [base, active, wake, mid, head] };
+                });
+
+                svgBuilt = true;
+            }
+
+            function layoutSvg() {
+                if (!schematic || !svg || !hubBtn) return;
+                if (window.getComputedStyle(svg).display === "none") return;
+
+                const rect = schematic.getBoundingClientRect();
+                if (rect.width < 20 || rect.height < 20) return;
+
+                ensureSvgElements();
+
+                const box = (el: Element | null) => {
+                    if (!el) return null;
+                    const r = el.getBoundingClientRect();
+                    return {
+                        left: r.left - rect.left,
+                        right: r.right - rect.left,
+                        top: r.top - rect.top,
+                        bottom: r.bottom - rect.top,
+                        cx: r.left - rect.left + r.width / 2,
+                        cy: r.top - rect.top + r.height / 2,
+                    };
+                };
+
+                const c1 = box(schematic.querySelector('[data-rf-card="1"]'));
+                const c2 = box(schematic.querySelector('[data-rf-card="2"]'));
+                const c3 = box(schematic.querySelector('[data-rf-card="3"]'));
+                const c4 = box(schematic.querySelector('[data-rf-card="4"]'));
+                const hub = box(hubBtn);
+                if (!c1 || !c2 || !c3 || !c4 || !hub) return;
+
+                const geomKey = [
+                    rect.width.toFixed(1),
+                    rect.height.toFixed(1),
+                    c1.right.toFixed(1),
+                    c1.bottom.toFixed(1),
+                    c2.left.toFixed(1),
+                    c3.top.toFixed(1),
+                    c4.right.toFixed(1),
+                    hub.cx.toFixed(1),
+                    hub.cy.toFixed(1),
+                ].join("|");
+
+                if (geomKey === lastGeomKey) return;
+                lastGeomKey = geomKey;
+
+                svg.setAttribute("viewBox", `0 0 ${rect.width.toFixed(1)} ${rect.height.toFixed(1)}`);
+
+                // 4 subtle hairline spokes landing mathematically on rounded 8px corner arc (~2.3px inset)
+                const hubR = 39;
+                const spokeAnchors = [
+                    { id: 1, x1: c1.right - 2.3, y1: c1.bottom - 2.3 },
+                    { id: 2, x1: c2.left + 2.3, y1: c2.bottom - 2.3 },
+                    { id: 3, x1: c3.left + 2.3, y1: c3.top + 2.3 },
+                    { id: 4, x1: c4.right - 2.3, y1: c4.top + 2.3 },
+                ];
+                spokeAnchors.forEach((s) => {
+                    const line = spokeLines[s.id];
+                    if (!line) return;
+                    const dx = hub.cx - s.x1;
+                    const dy = hub.cy - s.y1;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const x2 = hub.cx - (dx / dist) * hubR;
+                    const y2 = hub.cy - (dy / dist) * hubR;
+                    line.setAttribute("x1", s.x1.toFixed(1));
+                    line.setAttribute("y1", s.y1.toFixed(1));
+                    line.setAttribute("x2", x2.toFixed(1));
+                    line.setAttribute("y2", y2.toFixed(1));
+                });
+
+                const midTopY = (c1.cy + c2.cy) / 2;
+                const midBotY = (c3.cy + c4.cy) / 2;
+                const pathsByKey: Record<string, string> = {
+                    "1-2": `M ${(c1.right + 1).toFixed(1)} ${midTopY.toFixed(1)} L ${(c2.left - 5).toFixed(1)} ${midTopY.toFixed(1)}`,
+                    "2-3": `M ${c2.cx.toFixed(1)} ${(c2.bottom + 1).toFixed(1)} L ${c3.cx.toFixed(1)} ${(c3.top - 5).toFixed(1)}`,
+                    "3-4": `M ${(c3.left - 1).toFixed(1)} ${midBotY.toFixed(1)} L ${(c4.right + 5).toFixed(1)} ${midBotY.toFixed(1)}`,
+                    "4-1": `M ${c4.cx.toFixed(1)} ${(c4.top - 1).toFixed(1)} L ${c1.cx.toFixed(1)} ${(c1.bottom + 5).toFixed(1)}`,
+                };
+
+                Object.entries(pathsByKey).forEach(([key, d]) => {
+                    const ref = edgeGroups[key];
+                    if (!ref) return;
+                    ref.paths.forEach((p) => p.setAttribute("d", d));
+                });
+            }
+
+            function syncToggleUi() {
+                root.classList.toggle("rf-is-paused", mode === "paused");
+                if (!toggleBtn || !toggleText) return;
+                toggleBtn.dataset.state = mode;
+                toggleBtn.setAttribute("aria-pressed", String(mode === "auto"));
+                if (mode === "auto") {
+                    toggleText.textContent = toggleBtn.dataset.labelAuto || "Auto";
+                } else if (mode === "paused") {
+                    toggleText.textContent = toggleBtn.dataset.labelPaused || "Paused";
+                } else {
+                    toggleText.textContent = toggleBtn.dataset.labelManual || "Manual";
+                }
+            }
+
+            function updateVisualState() {
+                const focus = hoverStage ?? activeStage;
+                const connectedMap: Record<number, Set<string>> = {
+                    1: new Set(["4-1", "1-2"]),
+                    2: new Set(["1-2", "2-3"]),
+                    3: new Set(["2-3", "3-4"]),
+                    4: new Set(["3-4", "4-1"]),
+                };
+                const connected = connectedMap[focus] ?? connectedMap[1];
+
+                cards.forEach((card) => {
+                    const id = Number(card.dataset.rfCard);
+                    card.classList.toggle("is-active", id === focus);
+                    if (id === activeStage) card.setAttribute("aria-current", "step");
+                    else card.removeAttribute("aria-current");
+                    const trigger = card.querySelector<HTMLButtonElement>("[data-rf-trigger]");
+                    if (trigger) trigger.setAttribute("aria-pressed", String(id === activeStage));
+                });
+
+                Object.entries(edgeGroups).forEach(([key, ref]) => {
+                    const lit = connected.has(key);
+                    ref.g.classList.toggle("is-lit", lit);
+                    ref.g.classList.toggle("is-dim", !lit);
+                });
+
+                pills.forEach((pill) => {
+                    const lit = connected.has(pill.dataset.rfPill || "");
+                    pill.classList.toggle("is-lit", lit);
+                    pill.classList.toggle("is-dim", !lit);
+                });
+
+                Object.entries(spokeLines).forEach(([idStr, line]) => {
+                    const id = Number(idStr);
+                    if (id === focus) {
+                        line.setAttribute(
+                            "stroke",
+                            id === 4 ? "var(--rf-frontier-stroke)" : "var(--info)",
+                        );
+                        line.setAttribute("stroke-width", "1.6");
+                        line.setAttribute("opacity", "1");
+                    } else {
+                        line.setAttribute(
+                            "stroke",
+                            id === 4 ? "var(--rf-track-dashed)" : "var(--rf-track-base)",
+                        );
+                        line.setAttribute("stroke-width", "1");
+                        line.setAttribute("opacity", "0.52");
+                    }
+                });
+
+                arcs.forEach((arc) => {
+                    arc.classList.toggle("is-active", Number(arc.dataset.rfArc) === focus);
+                });
+                if (hubNum) hubNum.textContent = String(focus).padStart(2, "0");
+
+                const stageObj = stages[focus - 1];
+                if (stageObj) {
+                    if (readoutStage) {
+                        readoutStage.textContent = `${stageObj.indexLabel} ${stageObj.shortTitle}`;
+                    }
+                    if (readoutArrow) {
+                        readoutArrow.textContent = stageObj.dashed ? "⇢" : "→";
+                    }
+                    if (readoutContract) {
+                        readoutContract.textContent = stageObj.contract;
+                    }
+                }
+            }
+
+            const cleanups: CleanupFn[] = [];
+            const on = <T extends EventTarget>(
+                target: T,
+                event: string,
+                handler: EventListenerOrEventListenerObject,
+            ) => {
+                target.addEventListener(event, handler);
+                cleanups.push(() => target.removeEventListener(event, handler));
+            };
+
+            on(frame, "pointerenter", () => {
+                pointerInside = true;
+            });
+            on(frame, "pointerleave", () => {
+                pointerInside = false;
+                if (hoverStage !== null) {
+                    hoverStage = null;
+                    updateVisualState();
+                }
+            });
+            on(frame, "focusin", () => {
+                focusInside = true;
+            });
+            on(frame, "focusout", (e: Event) => {
+                const fe = e as FocusEvent;
+                if (!frame.contains(fe.relatedTarget as Node | null)) {
+                    focusInside = false;
+                    if (hoverStage !== null) {
+                        hoverStage = null;
+                        updateVisualState();
+                    }
+                }
+            });
+
+            cards.forEach((card) => {
+                const id = Number(card.dataset.rfCard);
+
+                on(card, "mouseenter", () => {
+                    hoverStage = id;
+                    updateVisualState();
+                });
+                on(card, "mouseleave", () => {
+                    if (hoverStage === id) {
+                        hoverStage = null;
+                        updateVisualState();
+                    }
+                });
+
+                on(card, "focusin", () => {
+                    hoverStage = id;
+                    updateVisualState();
+                });
+                on(card, "focusout", (e: Event) => {
+                    const fe = e as FocusEvent;
+                    if (!card.contains(fe.relatedTarget as Node | null) && hoverStage === id) {
+                        hoverStage = null;
+                        updateVisualState();
+                    }
+                });
+
+                on(card, "click", (e: Event) => {
+                    const target = e.target as HTMLElement | null;
+                    if (target && target.closest("a")) return;
+                    activeStage = id;
+                    if (mode === "auto") {
+                        mode = "manual";
+                        syncToggleUi();
+                    }
+                    updateVisualState();
+                });
+            });
+
+            if (hubBtn) {
+                on(hubBtn, "click", () => {
+                    activeStage = (activeStage % 4) + 1;
+                    if (mode === "auto") {
+                        mode = "manual";
+                        syncToggleUi();
+                    }
+                    updateVisualState();
+                });
+            }
+
+            if (toggleBtn) {
+                on(toggleBtn, "click", () => {
+                    if (mode === "auto") {
+                        mode = "paused";
+                        root.classList.remove("rf-force-play");
+                    } else {
+                        mode = "auto";
+                        root.classList.add("rf-force-play");
+                    }
+                    syncToggleUi();
+                    updateVisualState();
+                });
+            }
+
+            const timerId = window.setInterval(() => {
+                if (mode === "auto" && !pointerInside && !focusInside && hoverStage === null) {
+                    activeStage = (activeStage % 4) + 1;
+                    updateVisualState();
+                }
+            }, 4500);
+            cleanups.push(() => window.clearInterval(timerId));
+
+            let ro: ResizeObserver | null = null;
+            if (typeof ResizeObserver !== "undefined") {
+                ro = new ResizeObserver(() => {
+                    layoutSvg();
+                });
+                ro.observe(schematic);
+                cleanups.push(() => ro?.disconnect());
+            } else {
+                const onResize = () => layoutSvg();
+                window.addEventListener("resize", onResize);
+                cleanups.push(() => window.removeEventListener("resize", onResize));
+            }
+
+            syncToggleUi();
+            layoutSvg();
+            updateVisualState();
+
+            const rafId = window.requestAnimationFrame(() => {
+                layoutSvg();
+                updateVisualState();
+            });
+            cleanups.push(() => window.cancelAnimationFrame(rafId));
+
+            activeCleanups.set(root, () => {
+                cleanups.forEach((fn) => fn());
+            });
+            allRoots.add(root);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initResearchFlows);
+    } else {
+        initResearchFlows();
+    }
+    document.addEventListener("astro:page-load", initResearchFlows);
+    document.addEventListener("astro:before-swap", teardownAllResearchFlows);
+</script>
