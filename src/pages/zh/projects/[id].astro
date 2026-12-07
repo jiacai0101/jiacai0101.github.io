@@ -37,6 +37,25 @@ const zhProj = id ? PROJECTS_ZH[id] : undefined;
             {zhProj.overview.map((paragraph) => (
                 <p>{paragraph}</p>
             ))}
+            {
+                zhProj.links && zhProj.links.length > 0 && (
+                    <p>
+                        <strong>相关链接：</strong>
+                        {zhProj.links.map((link, idx) => (
+                            <>
+                                {idx > 0 && " · "}
+                                <a
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {link.label}
+                                </a>
+                            </>
+                        ))}
+                    </p>
+                )
+            }
         </BaseDetail>
     ) : (
         <BaseDetail collection="projects" id={id!} locale="zh" />

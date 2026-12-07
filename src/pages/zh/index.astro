@@ -30,7 +30,29 @@ const selected = allPubs
         <header class="home-hero">
             <h1 class="home-identity">{profile.statement}</h1>
             <div class="home-bio">
-                {BIO_ZH_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+                {
+                    BIO_ZH_PARAGRAPHS.map((paragraph) => {
+                        const parts = paragraph.split("MindDance");
+                        return (
+                            <p>
+                                {parts.map((part, idx) => (
+                                    <>
+                                        {idx > 0 && (
+                                            <a
+                                                href={profile.minddanceUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                MindDance
+                                            </a>
+                                        )}
+                                        {part}
+                                    </>
+                                ))}
+                            </p>
+                        );
+                    })
+                }
             </div>
             <p class="home-proof">{profile.proof}</p>
         </header>

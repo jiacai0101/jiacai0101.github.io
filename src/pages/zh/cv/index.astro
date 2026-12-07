@@ -92,7 +92,20 @@ const talks = (await getCollection("talks"))
                                 <li>
                                     {item.label ? (
                                         <>
-                                            <strong>{item.label}：</strong>
+                                            <strong>
+                                                {item.href ? (
+                                                    <a
+                                                        href={item.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        {item.label}
+                                                    </a>
+                                                ) : (
+                                                    item.label
+                                                )}
+                                                ：
+                                            </strong>
                                             {item.text}
                                         </>
                                     ) : (

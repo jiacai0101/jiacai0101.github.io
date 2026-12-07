@@ -107,11 +107,11 @@ export const NEWS: NewsItem[] = [
         venue: "brief.minddanceai.com",
         venueMono: true,
         summary:
-            "Launched an open-access bilingual daily research briefing for AI-driven drug discovery.",
+            "Launched AIDD Brief, a curated AI drug discovery research intelligence & briefing archive.",
         summaryZh:
-            "上线免费开放的 AI 药物发现中英双语每日科研简报，持续追踪前沿文献与转化动态。",
+            "上线 AI 药物发现领域研究情报与简报档案 AIDD Brief，整理前沿文献与转化动态。",
         description:
-            "Released AIDD Brief (brief.minddanceai.com), a bilingual (EN/ZH) daily briefing site covering AI-driven drug discovery, with automated paper fetching, LLM-powered scoring, and curated digests.",
+            "Released AIDD Brief (brief.minddanceai.com), a curated AI drug discovery research intelligence and briefing archive with structured literature digests, topic indices, and source provenance.",
         link: { text: "Visit", textZh: "访问", url: "https://brief.minddanceai.com/" },
     },
     {

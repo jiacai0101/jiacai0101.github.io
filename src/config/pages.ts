@@ -8,7 +8,7 @@ export const PAGES: PagesConfig = {
     },
     blog: {
         title: "Notes",
-        subtitle: "2025 research snapshots archive. Live bilingual briefings at brief.minddanceai.com and research proposals at aiddea.minddanceai.com.",
+        subtitle: "2025 research snapshots archive. Curated briefings at brief.minddanceai.com and research proposals at aiddea.minddanceai.com.",
         isActive: false,
     },
     publications: {

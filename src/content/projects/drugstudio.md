@@ -11,7 +11,7 @@ tags:
   - Molecular Modeling
 ---
 
-A problem-driven research workbench in active development for organizing candidate structures, ADMET evaluation, structural-alert screening, and lead-optimization workflows; a core component of the planned DrugVerse suite under MindDance.
+A problem-driven research workbench in active development for organizing candidate structures, ADMET evaluation, structural-alert screening, and lead-optimization workflows; a core component of the planned DrugVerse suite under [MindDance](https://minddanceai.com/).
 
 ## Highlights
 

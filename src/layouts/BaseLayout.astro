@@ -67,9 +67,12 @@ const safeOgPath =
     ogImage && !/\.svg(\?.*)?$/i.test(ogImage) ? ogImage : SITE.ogImage;
 const resolvedOgImage = new URL(safeOgPath, siteBase);
 
-const sameAs = SOCIALS.filter(
-    (s) => s.isActive && s.href.startsWith("http"),
-).map((s) => s.href);
+const sameAs = [
+    ...SOCIALS.filter((s) => s.isActive && s.href.startsWith("http")).map(
+        (s) => s.href,
+    ),
+    "https://minddanceai.com/",
+];
 
 const personJsonLd = {
     "@context": "https://schema.org",

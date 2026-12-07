@@ -13,7 +13,7 @@ const LIVE_I10_INDEX = Number.isFinite(Number(scholarData?.i10Index))
 
 export const BIO_ZH_PARAGRAPHS: string[] = [
     "现任香港浸会大学中医药学院博士后研究员，从事人工智能、药物设计与科学软件的交叉研究。此前于国防科技大学计算机学院获计算机科学与技术博士学位，博士阶段主要围绕分子性质预测、分子生成与优化，以及基于扩散模型的三维先导化合物设计开展研究。",
-    "相比单纯追求模型指标，我更看重方法能否真正在生物医药研发中用起来。围绕学术研究、开放平台与跨学科合作，我希望把前沿 AI 算法打磨成药物化学领域实用可靠的基础设施，切实服务科研决策与日常研发流程。",
+    "相比单纯追求模型指标，我更看重方法能否真正在生物医药研发中用起来。围绕学术研究、开放平台与 MindDance 科研生态，我希望把前沿 AI 算法打磨成药物化学领域实用可靠的基础设施，切实服务科研决策与日常研发流程。",
     "科研之外，我对《易经》所蕴含的动态平衡与变易之道颇感兴趣。在我看来，它宛如一套跨越古今的底层算法，道出万物互联的逻辑——无论是解析分子结构，还是体悟卦象演变，我都乐于在复杂系统里抽丝剥茧、探寻规律。",
 ];
 
@@ -23,9 +23,15 @@ export const PROJECT_CATEGORIES_ZH: Record<string, string> = {
     "Workbenches & Research Intelligence": "科研工作台与研究情报",
 };
 
+export interface ProjectZhLink {
+    label: string;
+    href: string;
+}
+
 export interface ProjectZhContent {
     description: string;
     overview: string[];
+    links?: ProjectZhLink[];
 }
 
 export const PROJECTS_ZH: Record<string, ProjectZhContent> = {
@@ -124,13 +130,20 @@ export const PROJECTS_ZH: Record<string, ProjectZhContent> = {
             "DrugStudio 是一款正在持续研发中的药物发现工作台，也是 MindDance 规划中的 DrugVerse 工具套件核心组件。",
             "与孤立调用单个模型不同，工作台围绕明确的研究问题、候选分子系列与可追溯的任务记录来组织早期药物化学研究；借助统一的输入输出规范，将 ADMET 评估、高频假阳性筛查、子结构修饰与基于结构的评价顺畅衔接起来。",
         ],
+        links: [
+            { label: "MindDance", href: "https://minddanceai.com/zh/" },
+        ],
     },
     "aidd-brief": {
         description:
-            "免费开放的 AI 药物发现中英双语每日科研简报，持续追踪同行评审论文、预印本与产业转化动态。",
+            "AI 药物发现领域研究情报与简报档案，系统整理同行评审论文、预印本与产业转化动态。",
         overview: [
-            "AIDD Brief 是 MindDance 推出的免费开放中英双语 AI 药物发现每日科研简报平台。",
-            "平台每日追踪学术论文、预印本、监管进展与转化研发动态，沉淀为可检索的专题阅读档案；内容上严格区分经核验的学术文献摘要与社区资讯，保留完整信源链接，并支持按主题筛选、按日期归档及 RSS 订阅。",
+            "AIDD Brief 是 MindDance 推出的 AI 药物发现领域研究情报与简报档案平台。",
+            "平台持续整理学术论文、预印本、监管进展与转化研发动态，沉淀为可检索的专题阅读档案；内容上严格区分经核验的学术文献摘要与社区资讯，保留完整信源链接，并支持按主题筛选、按日期归档及 RSS 订阅。",
+        ],
+        links: [
+            { label: "访问平台", href: "https://brief.minddanceai.com/" },
+            { label: "MindDance", href: "https://minddanceai.com/zh/" },
         ],
     },
     "aidd-idea-atlas": {
@@ -139,6 +152,10 @@ export const PROJECTS_ZH: Record<string, ProjectZhContent> = {
         overview: [
             "AIDD Idea Atlas（v1.11.0）是 MindDance 推出的问题导向型研究图谱，旨在从海量文献中提炼 AI 药物发现领域的真实痛点与可检验科学假设。",
             "图谱收录 100 项系统整理的研究课题（细分为 303 项具体任务），锚定 1,141 条原始文献与基准数据；每项课题均围绕科学瓶颈、研究假设、强基线方法与实验验证标准展开，帮助计算建模更紧密地贴合分子筛选、实验测定与实际研发决策。",
+        ],
+        links: [
+            { label: "访问平台", href: "https://aiddea.minddanceai.com/" },
+            { label: "MindDance", href: "https://minddanceai.com/zh/" },
         ],
     },
 };
@@ -278,6 +295,7 @@ export interface CvEducationItem {
 
 export interface CvSectionItem {
     label?: string;
+    href?: string;
     text: string;
 }
 
@@ -425,7 +443,8 @@ export const CV_ZH: CvZhData = {
                 },
                 {
                     label: "MindDance 科研生态",
-                    text: "AI 药物发现科研工具生态，包括中英双语每日简报 AIDD Brief（brief.minddanceai.com）与 100 项文献溯源研究课题图谱 AIDD Idea Atlas（aiddea.minddanceai.com）。",
+                    href: "https://minddanceai.com/zh/",
+                    text: "AI 药物发现科研平台与情报生态（minddanceai.com），包括 AI 药物发现领域研究情报与简报档案 AIDD Brief（brief.minddanceai.com）与 100 项文献溯源研究课题图谱 AIDD Idea Atlas（aiddea.minddanceai.com）。",
                 },
             ],
         },

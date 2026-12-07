@@ -20,6 +20,14 @@ const rssLabel = locale === "zh" ? "RSS 订阅" : "RSS Feed";
         <span>{t("footer.rights")}</span>
     </div>
     <div class="footer-links">
+        <a
+            href={profile.minddanceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+        >
+            MindDance
+        </a>
         <a href={localizePath("/tags", locale)} class="footer-link">
             {t("nav.tags")}
         </a>

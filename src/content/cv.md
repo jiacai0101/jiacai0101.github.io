@@ -48,7 +48,7 @@ education:
 - **ADMETlab 2.0 & 3.0:** Flagship ADMET prediction platforms covering 119 endpoints, uncertainty estimation, and API access ([admetlab3.scbdd.com](https://admetlab3.scbdd.com/)).
 - **OptADMET & DeepCYP:** Substructure-based lead optimization ([OptADMET](https://cadd.nscc-tj.cn/deploy/optadmet/)) and end-to-end CYP450 metabolism prediction ([DeepCYP](https://deepcyp.scbdd.com/)).
 - **DDInter 2.0, ChemFH & ISTransbase:** Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)), frequent-hitter screening ([ChemFH](https://chemfh.scbdd.com/)), and drug transporter knowledgebase ([ISTransbase](https://istransbase.scbdd.com/)).
-- **MindDance Ecosystem:** Research intelligence and strategy tools including [AIDD Brief](https://brief.minddanceai.com/) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals).
+- **[MindDance](https://minddanceai.com/) Ecosystem:** Open AI drug discovery research portal and intelligence suite, including [AIDD Brief](https://brief.minddanceai.com/) (curated AI drug discovery research intelligence & briefing archive) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals).
 
 ## Academic Service
 

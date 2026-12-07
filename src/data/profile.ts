@@ -60,6 +60,7 @@ export interface ProfileData {
     office: string;
     status: string;
     scholarUrl: string;
+    minddanceUrl: string;
     citations: number;
     hIndex: number;
 }
@@ -85,9 +86,9 @@ export const EN_PROFILE: ProfileData = {
                 contract: "Curated Benchmarks → 02",
             },
             artifacts: [
+                { name: "MICER", href: "/publications/bioinfo2022-micer" },
                 { name: "ADMETatlas", href: "/projects/admetatlas" },
                 { name: "DDInter 2.0", href: "/projects/ddinter-2" },
-                { name: "ISTransbase", href: "/projects/istransbase" },
                 { name: "Docking Limits", href: "/publications/chemsci2025-docking-limits" },
             ],
             status: "active",
@@ -97,16 +98,16 @@ export const EN_PROFILE: ProfileData = {
             title: "AI Drug Design Methods",
             shortTitle: "AI Design Methods",
             focus: "Representation learning, property prediction, generative design, and multi-objective optimization across small molecules, peptides, and complex modalities.",
-            metric: `${paperCount} papers · ${citationLabel} citations · h-index ${scholar.hIndex}`,
+            metric: `12 first/co-first · ${citationLabel} citations · h-index ${scholar.hIndex}`,
             signalOut: {
                 label: "Models & Policies",
                 contract: "Models & Policies → 03",
             },
             artifacts: [
                 { name: "DiffSMD", href: "/projects/diffsmd" },
-                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
-                { name: "DeepMetab", href: "/publications/chemsci2025-deepmetab" },
                 { name: "DS-Meta", href: "/publications/bib2025-fewshot-bayesian" },
+                { name: "ChemMORT", href: "/projects/chemmort" },
+                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
             ],
             status: "active",
         },
@@ -133,16 +134,16 @@ export const EN_PROFILE: ProfileData = {
             title: "Translational Discovery",
             shortTitle: "Translational Discovery",
             focus: "Advancing computational hypotheses toward experimental validation, preclinical optimization, and collaborative pharmaceutical translation.",
-            metric: "Wet-lab validation · Preclinical · Pharma",
+            metric: "16× lower hERG · Wet-lab validated · Clinical & pharma",
             signalOut: {
                 label: "Wet-Lab Feedback",
                 contract: "Experimental Feedback ⇢ 01",
             },
             artifacts: [
                 { name: "Wet-Lab Assays" },
-                { name: "Preclinical Optimization" },
-                { name: "Peptide & TCM Leads" },
-                { name: "Pharma Translation" },
+                { name: "Lead Optimization" },
+                { name: "Clinical Safety" },
+                { name: "Dry–Wet Loop" },
             ],
             status: "next",
             tag: "Next direction",
@@ -212,7 +213,7 @@ export const EN_PROFILE: ProfileData = {
         },
         {
             name: "AIDD Brief",
-            description: "Open-access bilingual daily research briefing on AI-driven drug discovery.",
+            description: "Curated AI drug discovery research intelligence & briefing archive.",
             url: "https://brief.minddanceai.com/",
             projectSlug: "aidd-brief",
         },
@@ -230,6 +231,7 @@ export const EN_PROFILE: ProfileData = {
     office: "School of Chinese Medicine, HKBU · Kowloon Tong, Hong Kong",
     status: "Open to research collaborations",
     scholarUrl: scholar.url,
+    minddanceUrl: "https://minddanceai.com/",
     citations: scholar.citations,
     hIndex: scholar.hIndex,
 };
@@ -255,9 +257,9 @@ export const ZH_PROFILE: ProfileData = {
                 contract: "标准化基准数据 → 02",
             },
             artifacts: [
+                { name: "MICER", href: "/publications/bioinfo2022-micer" },
                 { name: "ADMETatlas", href: "/projects/admetatlas" },
                 { name: "DDInter 2.0", href: "/projects/ddinter-2" },
-                { name: "ISTransbase", href: "/projects/istransbase" },
                 { name: "Docking Limits", href: "/publications/chemsci2025-docking-limits" },
             ],
             status: "active",
@@ -267,16 +269,16 @@ export const ZH_PROFILE: ProfileData = {
             title: "AI 药物设计方法",
             shortTitle: "AI 设计方法",
             focus: "聚焦分子表征学习、性质预测、生成式设计与多目标先导优化，服务小分子、多肽等多元药物研发。",
-            metric: `${paperCount} 篇论文 · ${citationLabel} 次引用 · h-index ${scholar.hIndex}`,
+            metric: `12 篇一作/共一 · ${citationLabel} 次引用 · h-index ${scholar.hIndex}`,
             signalOut: {
                 label: "模型与策略",
                 contract: "预训练模型与策略 → 03",
             },
             artifacts: [
                 { name: "DiffSMD", href: "/projects/diffsmd" },
-                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
-                { name: "DeepMetab", href: "/publications/chemsci2025-deepmetab" },
                 { name: "DS-Meta", href: "/publications/bib2025-fewshot-bayesian" },
+                { name: "ChemMORT", href: "/projects/chemmort" },
+                { name: "MAMO", href: "/publications/aaai2026-multiagent-molopt" },
             ],
             status: "active",
         },
@@ -303,16 +305,16 @@ export const ZH_PROFILE: ProfileData = {
             title: "药物转化探索",
             shortTitle: "药物转化探索",
             focus: "推动计算设计走向湿实验验证与临床前优化，探索产学研协同的新药研发与转化路径。",
-            metric: "湿实验验证 · 临床前优化 · 产学研转化",
+            metric: "hERG 降16倍 · 临床与体外验证 · 产学研转化",
             signalOut: {
                 label: "湿实验回流",
                 contract: "湿实验回流 ⇢ 01",
             },
             artifacts: [
-                { name: "湿实验验证" },
-                { name: "临床前先导优化" },
-                { name: "多肽与中药活性分子" },
-                { name: "产学研协同转化" },
+                { name: "体外湿实验验证" },
+                { name: "先导优化与挽救" },
+                { name: "临床用药安全" },
+                { name: "产学研干湿闭环" },
             ],
             status: "next",
             tag: "拓展方向",
@@ -382,7 +384,7 @@ export const ZH_PROFILE: ProfileData = {
         },
         {
             name: "AIDD Brief",
-            description: "免费开放的 AI 药物发现中英双语每日科研简报。",
+            description: "AI 药物发现领域研究情报与简报档案。",
             url: "https://brief.minddanceai.com/",
             projectSlug: "aidd-brief",
         },
@@ -397,6 +399,7 @@ export const ZH_PROFILE: ProfileData = {
     cvUrl: "/zh/cv",
     office: "香港浸会大学中医药学院 · 香港九龙塘",
     status: "欢迎科研合作",
+    minddanceUrl: "https://minddanceai.com/zh/",
 };
 
 export const getProfile = (lang: Lang | string = "en"): ProfileData =>

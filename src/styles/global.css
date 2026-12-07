@@ -1231,7 +1231,7 @@ button:not(:disabled):active,
     --rf-warning-tint: color-mix(in oklab, var(--warning) 13%, var(--card));
     --rf-warning-border: color-mix(in oklab, var(--warning) 42%, var(--border));
     --rf-warning-text: color-mix(in oklab, var(--warning) 48%, var(--foreground));
-    --rf-frontier-stroke: color-mix(in oklab, var(--warning) 64%, var(--foreground));
+    --rf-frontier-stroke: color-mix(in oklab, var(--warning) 66%, var(--foreground));
 
     --rf-pill-dim-text: oklch(0.44 0 0);
 
@@ -1239,8 +1239,12 @@ button:not(:disabled):active,
     --rf-next-bg-hover: color-mix(in oklab, var(--muted) 65%, var(--background));
     --rf-next-border: color-mix(in oklab, var(--foreground) 24%, var(--border));
 
-    --rf-track-base: color-mix(in oklab, var(--foreground) 18%, var(--border));
-    --rf-track-dashed: color-mix(in oklab, var(--foreground) 24%, var(--border));
+    --rf-track-base: color-mix(in oklab, var(--foreground) 26%, var(--border));
+    --rf-track-dashed: color-mix(in oklab, var(--foreground) 31%, var(--border));
+    --rf-hub-bezel: color-mix(in oklab, var(--foreground) 24%, var(--border));
+    --rf-emblem-rest: color-mix(in oklab, var(--foreground) 52%, var(--muted-foreground));
+    --rf-emblem-fill-pct: 12%;
+    --rf-emblem-fill-strong-pct: 20%;
     --rf-dot-grid: color-mix(in oklab, var(--foreground) 11%, transparent);
     --rf-divider: color-mix(in oklab, var(--border) 72%, transparent);
     --rf-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1263,8 +1267,12 @@ html[data-theme="dark"] [data-rf-root] {
     --rf-next-bg-hover: color-mix(in oklab, var(--muted) 62%, var(--background));
     --rf-next-border: color-mix(in oklab, var(--foreground) 24%, var(--border));
 
-    --rf-track-base: oklch(1 0 0 / 28%);
-    --rf-track-dashed: oklch(1 0 0 / 34%);
+    --rf-track-base: color-mix(in oklab, var(--foreground) 30%, var(--border));
+    --rf-track-dashed: color-mix(in oklab, var(--foreground) 36%, var(--border));
+    --rf-hub-bezel: color-mix(in oklab, var(--foreground) 30%, var(--border));
+    --rf-emblem-rest: color-mix(in oklab, var(--foreground) 66%, var(--muted-foreground));
+    --rf-emblem-fill-pct: 14%;
+    --rf-emblem-fill-strong-pct: 24%;
     --rf-dot-grid: oklch(1 0 0 / 10%);
     --rf-divider: oklch(1 0 0 / 13%);
 }
@@ -1303,6 +1311,10 @@ html[data-theme="dark"] [data-rf-root] {
     transition: background-color 180ms ease, opacity 180ms ease;
 }
 
+.rf-cycle-btn[data-state="auto"] .rf-cycle-dot {
+    animation: rfDotPulse 2.8s ease-in-out infinite;
+}
+
 .rf-cycle-btn[data-state="manual"] .rf-cycle-dot {
     background: var(--info);
 }
@@ -1310,6 +1322,11 @@ html[data-theme="dark"] [data-rf-root] {
 .rf-cycle-btn[data-state="paused"] .rf-cycle-dot {
     background: var(--muted-foreground);
     opacity: 0.55;
+}
+
+.rf-cycle-btn:focus-visible {
+    outline: 2px solid var(--info);
+    outline-offset: 2px;
 }
 
 .rf-subtitle {
@@ -1350,7 +1367,7 @@ html[lang="zh-CN"] .rf-subtitle {
     padding: 1.3rem 1.3rem 1.25rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 142px minmax(0, 1fr);
-    grid-template-rows: auto 76px auto;
+    grid-template-rows: auto 84px auto;
     align-items: stretch;
 }
 
@@ -1361,33 +1378,81 @@ html[lang="zh-CN"] .rf-subtitle {
     height: 100%;
     pointer-events: none;
     overflow: visible;
-    z-index: 1;
+    z-index: 3;
 }
 
 /* Safari-safe positive stroke-dashoffset keyframes (pathLength="100", period T=136) */
 @keyframes rfPktWake {
-    0% { stroke-dashoffset: 154; }
-    100% { stroke-dashoffset: 18; }
+    0% { stroke-dashoffset: 156; }
+    100% { stroke-dashoffset: 20; }
 }
 @keyframes rfPktMid {
-    0% { stroke-dashoffset: 146; }
-    100% { stroke-dashoffset: 10; }
+    0% { stroke-dashoffset: 147; }
+    100% { stroke-dashoffset: 11; }
 }
 @keyframes rfPktHead {
-    0% { stroke-dashoffset: 139.5; }
-    100% { stroke-dashoffset: 3.5; }
+    0% { stroke-dashoffset: 140.5; }
+    100% { stroke-dashoffset: 4.5; }
 }
 @keyframes rfMvBlink {
-    0%, 100% { opacity: 0.28; }
-    50% { opacity: 0.95; }
+    0%, 100% { opacity: 0.44; }
+    50% { opacity: 1; }
+}
+@keyframes rfDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.48; transform: scale(0.84); }
 }
 
-.rf-edge-group {
+.rf-spoke-line {
+    stroke: var(--rf-track-base);
+    stroke-width: 1.75;
+    opacity: 0.82;
+    transition: stroke 220ms var(--rf-ease), stroke-width 220ms var(--rf-ease), opacity 220ms var(--rf-ease);
+}
+
+.rf-spoke-group.rf-is-frontier-spoke .rf-spoke-line {
+    stroke: var(--rf-track-dashed);
+}
+
+.rf-spoke-group.is-active .rf-spoke-line {
+    stroke: var(--info);
+    stroke-width: 2.25;
+    opacity: 1;
+}
+
+.rf-spoke-group.rf-is-frontier-spoke.is-active .rf-spoke-line {
+    stroke: var(--rf-frontier-stroke);
+}
+
+.rf-spoke-pin {
+    fill: var(--card);
+    stroke: var(--rf-track-base);
+    stroke-width: 1.5;
+    opacity: 0.92;
+    transition: stroke 220ms var(--rf-ease), stroke-width 220ms var(--rf-ease), opacity 220ms var(--rf-ease);
+}
+
+.rf-spoke-group.rf-is-frontier-spoke .rf-spoke-pin {
+    stroke: var(--rf-track-dashed);
+}
+
+.rf-spoke-group.is-active .rf-spoke-pin {
+    stroke: var(--info);
+    stroke-width: 1.75;
+    opacity: 1;
+}
+
+.rf-spoke-group.rf-is-frontier-spoke.is-active .rf-spoke-pin {
+    stroke: var(--rf-frontier-stroke);
+}
+
+.rf-edge-group .rf-track-base {
+    opacity: 1;
     transition: opacity 220ms var(--rf-ease);
 }
 
-.rf-edge-group.is-dim {
-    opacity: 0.44;
+.rf-edge-group.is-lit .rf-track-base {
+    opacity: 0;
 }
 
 .rf-edge-group .rf-track-active {
@@ -1396,44 +1461,82 @@ html[lang="zh-CN"] .rf-subtitle {
 }
 
 .rf-edge-group.is-lit .rf-track-active {
-    opacity: 0.92;
+    opacity: 1;
+}
+
+.rf-edge-group.is-in .rf-track-active {
+    opacity: 0.7;
+}
+
+.rf-port {
+    fill: var(--card);
+    stroke: var(--rf-track-base);
+    stroke-width: 1.75;
+    transition: stroke 220ms var(--rf-ease), opacity 220ms var(--rf-ease);
+}
+
+.rf-is-frontier-pkt .rf-port {
+    stroke: var(--rf-track-dashed);
+}
+
+.rf-edge-group.is-lit .rf-port {
+    stroke: var(--info);
+}
+
+.rf-edge-group.is-in .rf-port {
+    opacity: 0.8;
+}
+
+.rf-edge-group.rf-is-frontier-pkt.is-lit .rf-port {
+    stroke: var(--rf-frontier-stroke);
 }
 
 .rf-pkt-wake {
     fill: none;
     stroke: var(--info);
-    stroke-width: 3.2;
-    stroke-opacity: 0.22;
+    stroke-width: 3.6;
+    stroke-opacity: 0.24;
     stroke-linecap: round;
-    stroke-dasharray: 18 118;
+    stroke-dasharray: 20 116;
     animation: rfPktWake var(--rf-pkt-dur, 3.2s) linear infinite;
     animation-delay: var(--rf-pkt-delay, 0s);
+    transition: opacity 220ms var(--rf-ease);
 }
 
 .rf-pkt-mid {
     fill: none;
     stroke: var(--info);
-    stroke-width: 2;
-    stroke-opacity: 0.56;
+    stroke-width: 2.8;
+    stroke-opacity: 0.62;
     stroke-linecap: round;
-    stroke-dasharray: 10 126;
+    stroke-dasharray: 11 125;
     animation: rfPktMid var(--rf-pkt-dur, 3.2s) linear infinite;
     animation-delay: var(--rf-pkt-delay, 0s);
+    transition: opacity 220ms var(--rf-ease);
 }
 
 .rf-pkt-head {
     fill: none;
     stroke: var(--info);
-    stroke-width: 2.2;
-    stroke-opacity: 0.98;
+    stroke-width: 3.2;
+    stroke-opacity: 1;
     stroke-linecap: round;
-    stroke-dasharray: 3.5 132.5;
+    stroke-dasharray: 4.5 131.5;
     animation: rfPktHead var(--rf-pkt-dur, 3.2s) linear infinite;
     animation-delay: var(--rf-pkt-delay, 0s);
+    transition: opacity 220ms var(--rf-ease);
 }
 
-.rf-edge-group.is-lit .rf-pkt-head {
-    stroke-width: 2.6;
+.rf-edge-group.is-in .rf-pkt-wake,
+.rf-edge-group.is-in .rf-pkt-mid,
+.rf-edge-group.is-in .rf-pkt-head {
+    opacity: 0.6;
+}
+
+.rf-edge-group.is-dim .rf-pkt-wake,
+.rf-edge-group.is-dim .rf-pkt-mid,
+.rf-edge-group.is-dim .rf-pkt-head {
+    opacity: 0.34;
 }
 
 .rf-is-frontier-pkt .rf-pkt-wake,
@@ -1444,9 +1547,10 @@ html[lang="zh-CN"] .rf-subtitle {
 
 /* 4 Clockwise Quadrant Stage Cards */
 .rf-card {
+    --rf-card-bg: var(--card);
     position: relative;
     z-index: 2;
-    background: var(--card);
+    background: var(--rf-card-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 1.25rem 1.35rem;
@@ -1454,7 +1558,7 @@ html[lang="zh-CN"] .rf-subtitle {
     flex-direction: column;
     gap: 0.52rem;
     cursor: pointer;
-    transition: border-color 200ms var(--rf-ease), background-color 200ms var(--rf-ease);
+    transition: border-color 200ms var(--rf-ease), background-color 200ms var(--rf-ease), box-shadow 200ms var(--rf-ease);
 }
 
 .rf-card[data-rf-card="1"] { grid-column: 1; grid-row: 1; }
@@ -1467,8 +1571,10 @@ html[lang="zh-CN"] .rf-subtitle {
 }
 
 .rf-card.is-active {
+    --rf-card-bg: color-mix(in oklab, var(--info) 3.5%, var(--card));
     border-color: var(--info);
-    background: color-mix(in oklab, var(--info) 3.5%, var(--card));
+    background: var(--rf-card-bg);
+    box-shadow: inset 0 0 0 0.5px var(--info);
 }
 
 .rf-card.is-active .rf-index {
@@ -1476,19 +1582,23 @@ html[lang="zh-CN"] .rf-subtitle {
 }
 
 .rf-card--frontier {
-    background: var(--rf-next-bg);
+    --rf-card-bg: var(--rf-next-bg);
+    background: var(--rf-card-bg);
     border-style: dashed;
     border-color: var(--rf-next-border);
 }
 
 .rf-card--frontier:hover {
-    background: var(--rf-next-bg-hover);
+    --rf-card-bg: var(--rf-next-bg-hover);
+    background: var(--rf-card-bg);
     border-color: color-mix(in oklab, var(--foreground) 40%, var(--border));
 }
 
 .rf-card--frontier.is-active {
+    --rf-card-bg: color-mix(in oklab, var(--warning) 7%, var(--rf-next-bg));
     border-color: var(--rf-frontier-stroke);
-    background: color-mix(in oklab, var(--warning) 7%, var(--rf-next-bg));
+    background: var(--rf-card-bg);
+    box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--rf-frontier-stroke) 65%, transparent);
 }
 
 .rf-card--frontier.is-active .rf-index {
@@ -1500,7 +1610,7 @@ html[lang="zh-CN"] .rf-subtitle {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 1.55rem;
+    min-height: 2rem;
 }
 
 .rf-card-id {
@@ -1542,11 +1652,11 @@ html[lang="zh-CN"] .rf-subtitle {
 }
 
 .rf-micro-visual {
-    width: 44px;
-    height: 22px;
+    width: 58px;
+    height: 32px;
     flex-shrink: 0;
-    color: var(--muted-foreground);
-    transition: color 200ms ease;
+    color: var(--rf-emblem-rest);
+    transition: color 220ms var(--rf-ease);
 }
 
 .rf-card.is-active .rf-micro-visual {
@@ -1557,8 +1667,41 @@ html[lang="zh-CN"] .rf-subtitle {
     color: var(--rf-frontier-stroke);
 }
 
+.rf-em-tint {
+    fill: color-mix(in oklab, currentColor var(--rf-emblem-fill-pct), var(--rf-card-bg));
+}
+
+.rf-em-tint-strong {
+    fill: color-mix(in oklab, currentColor var(--rf-emblem-fill-strong-pct), var(--rf-card-bg));
+}
+
+.rf-em-primary {
+    stroke: currentColor;
+}
+
+.rf-em-detail {
+    stroke: color-mix(in oklab, currentColor 62%, var(--rf-card-bg));
+}
+
+.rf-em-knockout {
+    fill: var(--rf-card-bg);
+}
+
+.rf-em-solid {
+    fill: currentColor;
+}
+
+.rf-em-target {
+    color: color-mix(in oklab, var(--rf-frontier-stroke) 82%, var(--rf-emblem-rest));
+    transition: color 220ms var(--rf-ease);
+}
+
+.rf-card--frontier.is-active .rf-em-target {
+    color: var(--rf-frontier-stroke);
+}
+
 .rf-card .rf-mv-anim {
-    opacity: 0.42;
+    opacity: 0.76;
 }
 
 .rf-card.is-active .rf-mv-anim {
@@ -1587,6 +1730,11 @@ html[lang="zh-CN"] .rf-subtitle {
     text-align: left;
     cursor: pointer;
     border-radius: var(--radius-sm);
+}
+
+.rf-stage-trigger:focus-visible {
+    outline: 2px solid var(--info);
+    outline-offset: 3px;
 }
 
 .rf-stage-trigger:active {
@@ -1690,7 +1838,7 @@ a.rf-chip:hover .rf-chip-arrow {
     align-items: center;
     justify-content: center;
     position: relative;
-    z-index: 3;
+    z-index: 4;
 }
 
 .rf-hub-btn {
@@ -1698,15 +1846,16 @@ a.rf-chip:hover .rf-chip-arrow {
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--rf-hub-bezel);
     background: var(--card);
     padding: 0;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     color: var(--foreground);
-    transition: border-color 180ms ease, background-color 180ms ease;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 140ms var(--rf-ease);
 }
 
 .rf-hub-btn:hover {
@@ -1714,25 +1863,53 @@ a.rf-chip:hover .rf-chip-arrow {
     background: var(--rf-info-tint);
 }
 
+.rf-hub-btn.is-frontier:hover {
+    border-color: var(--rf-frontier-stroke);
+    background: var(--rf-warning-tint);
+}
+
+.rf-hub-btn:active {
+    transform: scale(0.96);
+}
+
+.rf-hub-btn:focus-visible {
+    outline: 2px solid var(--info);
+    outline-offset: 3px;
+}
+
 .rf-hub-ring {
     position: absolute;
-    inset: -5px;
+    top: 50%;
+    left: 50%;
     width: 76px;
     height: 76px;
+    transform: translate(-50%, -50%);
     pointer-events: none;
+}
+
+.rf-hub-ticks {
+    fill: none;
+    stroke: var(--rf-track-base);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    opacity: 0.85;
 }
 
 .rf-hub-arc {
     fill: none;
-    stroke: var(--border);
-    stroke-width: 2;
+    stroke: var(--rf-track-base);
+    stroke-width: 1.75;
     stroke-linecap: round;
     transition: stroke 220ms ease, stroke-width 220ms ease;
 }
 
+.rf-hub-arc[data-rf-arc="4"] {
+    stroke: var(--rf-track-dashed);
+}
+
 .rf-hub-arc.is-active {
     stroke: var(--info);
-    stroke-width: 2.5;
+    stroke-width: 2.75;
 }
 
 .rf-hub-arc[data-rf-arc="4"].is-active {
@@ -1745,7 +1922,12 @@ a.rf-chip:hover .rf-chip-arrow {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
-    color: var(--foreground);
+    color: var(--rf-info-text);
+    transition: color 200ms var(--rf-ease);
+}
+
+.rf-hub-btn.is-frontier .rf-hub-num {
+    color: var(--rf-warning-text);
 }
 
 .rf-hub-word {
@@ -1760,7 +1942,7 @@ a.rf-chip:hover .rf-chip-arrow {
 /* Opaque Bridge Signal Pills (zero wire bleed-through, >=4.5:1 AA contrast) */
 .rf-bridge-tag {
     position: relative;
-    z-index: 3;
+    z-index: 4;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1801,6 +1983,10 @@ a.rf-chip:hover .rf-chip-arrow {
     color: var(--rf-warning-text);
     border-color: var(--rf-warning-border);
     background: var(--rf-warning-tint);
+}
+
+.rf-tag-pill.is-in {
+    opacity: 0.84;
 }
 
 .rf-tag-pill.is-dim {
@@ -1847,8 +2033,49 @@ a.rf-chip:hover .rf-chip-arrow {
 }
 
 .rf-footer-stages {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
     color: var(--muted-foreground);
     white-space: nowrap;
+}
+
+.rf-footer-sep {
+    color: var(--rf-track-base);
+    opacity: 0.65;
+    user-select: none;
+}
+
+.rf-footer-step {
+    appearance: none;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.08rem 0.28rem;
+    margin: 0;
+    font: inherit;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: color 160ms var(--rf-ease), background-color 160ms var(--rf-ease);
+}
+
+.rf-footer-step:hover {
+    color: var(--foreground);
+    background: var(--accent);
+}
+
+.rf-footer-step.is-active {
+    color: var(--rf-info-text);
+    font-weight: 600;
+}
+
+.rf-footer-step.is-frontier.is-active {
+    color: var(--rf-warning-text);
+}
+
+.rf-footer-step:focus-visible {
+    outline: 2px solid var(--info);
+    outline-offset: 2px;
 }
 
 /* Paused & Reduced-Motion Degradation: packets hide cleanly; arrowheads & micro-visuals stay crisp */
@@ -1861,10 +2088,17 @@ a.rf-chip:hover .rf-chip-arrow {
 
 [data-rf-root].rf-is-paused .rf-mv-anim {
     animation: none !important;
-    opacity: 0.85 !important;
+    opacity: 0.88 !important;
+}
+
+[data-rf-root].rf-is-paused .rf-cycle-dot {
+    animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .rf-cycle-btn[data-state="auto"] .rf-cycle-dot {
+        animation: none !important;
+    }
     [data-rf-root]:not(.rf-force-play) .rf-pkt-wake,
     [data-rf-root]:not(.rf-force-play) .rf-pkt-mid,
     [data-rf-root]:not(.rf-force-play) .rf-pkt-head {
@@ -1874,7 +2108,7 @@ a.rf-chip:hover .rf-chip-arrow {
 
     [data-rf-root]:not(.rf-force-play) .rf-mv-anim {
         animation: none !important;
-        opacity: 0.85 !important;
+        opacity: 0.88 !important;
     }
 
     [data-rf-root].rf-force-play .rf-pkt-wake,
@@ -3763,6 +3997,7 @@ html[lang="zh-CN"] .card-desc {
     }
 
     .rf-card {
+        --rf-card-bg: #ffffff !important;
         background: #ffffff !important;
         border-color: var(--border) !important;
         break-inside: avoid;
