@@ -49,7 +49,6 @@ export interface ProfileData {
     role: string;
     institution: string;
     statement: string;
-    researchContext: string;
     intro: string;
     proof: string;
     research: ResearchArea[];
@@ -71,9 +70,7 @@ export const EN_PROFILE: ProfileData = {
     role: "Postdoctoral Researcher · Hong Kong Baptist University",
     institution: "School of Chinese Medicine, Hong Kong Baptist University",
     statement:
-        "I study AI-driven drug design and optimization, with a focus on rescuing stalled clinical candidates through molecular redesign.",
-    researchContext:
-        "I draw on human data, pharmacological evidence, and structure–activity relationships from unsuccessful drug development programs. I study how therapeutic effects relate to key risks, when lessons from one program apply to another, and how to make reliable design decisions with limited experimental data. My goal is to find new ways to preserve the therapeutic potential of these candidates.",
+        "I work on AI-enabled drug design, and on the scientific platforms that make those methods usable.",
     intro:
         "I am a postdoctoral researcher at the School of Chinese Medicine, Hong Kong Baptist University. My research covers molecular property prediction, generative optimization, molecular docking, and large-scale virtual screening, with an emphasis on turning models into open tools for medicinal chemistry.",
     proof: proofLine("en"),
@@ -244,10 +241,7 @@ export const ZH_PROFILE: ProfileData = {
     name: "蚁佳才",
     role: "博士后研究员 · 香港浸会大学",
     institution: "香港浸会大学中医药学院",
-    statement:
-        "我的研究聚焦人工智能驱动的药物分子设计与优化，重点探索临床受阻药物的分子重设计与拯救。",
-    researchContext:
-        "围绕药物研发失败过程中积累的人体、药理及构效证据，研究治疗作用与关键风险之间的关系、历史研发经验的可迁移性，以及有限实验数据条件下的可靠设计决策，探索延续已有治疗机会的新方法。",
+    statement: "专注 AI 药物设计，把前沿算法做成真正好用的开放科学平台。",
     intro:
         "香港浸会大学中医药学院博士后研究员，主要研究分子性质预测、生成式优化、分子对接与大规模虚拟筛选，致力于把前沿算法打磨成药物化学领域实用好用的开放工具。",
     proof: proofLine("zh"),
