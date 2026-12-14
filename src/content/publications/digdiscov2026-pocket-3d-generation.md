@@ -1,6 +1,6 @@
 ---
 title: "Pocket-Based 3D Molecular Generation: Binding-Environment Representations and Pocket Adaptability"
-author: Bo Huang, Dongsheng Cao, Aiping Lu, Rong Qian, Tingfei Zhu, Jiacai Yi, Woruo Chen, Lei Wang, Yanjing Duan, Ling Zhang, Jin Liu
+author: Rong Qian, Tingfei Zhu, Jiacai Yi, Woruo Chen, Lei Wang, Yanjing Duan, Ling Zhang, Jin Liu, Aiping Lyu, Dongsheng Cao, Bo Huang
 date: "2026-11-18"
 journal: Digital Discovery
 external_url: https://doi.org/10.1039/d6dd00558f

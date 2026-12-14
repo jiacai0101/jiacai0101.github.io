@@ -17,6 +17,22 @@ export interface NewsItem {
 // Sorted newest-first.
 export const NEWS: NewsItem[] = [
     {
+        date: "Dec 2026",
+        dateZh: "2026年12月",
+        sortDate: "2026-12-07",
+        badge: "Paper",
+        title: "HRFlowNet: Hierarchical Reaction-Driven GFlowNet",
+        titleZh: "HRFlowNet：面向百万级分子砌块库的分层反应驱动 GFlowNet",
+        venue: "AAAI-27",
+        summary:
+            "Co-authored paper accepted at AAAI-27 enabling full-library reaction-driven molecular generation across 1.49M building blocks.",
+        summaryZh:
+            "合作论文被 AAAI-27 接收，实现约 150 万分子砌块库上的分层反应驱动分子生成与可合成性优化。",
+        description:
+            "Co-authored paper accepted at AAAI-27 (extended preprint on arXiv:2612.10833) introducing HRFlowNet for synthesis-aware molecular generation over million-scale building-block libraries.",
+        link: { text: "Paper", textZh: "论文", url: "/publications/aaai2027-hrflownet" },
+    },
+    {
         date: "Nov 2026",
         dateZh: "2026年11月",
         sortDate: "2026-11-25",

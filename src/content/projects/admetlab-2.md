@@ -13,7 +13,7 @@ tags:
   - Drug Discovery
 ---
 
-An integrated online platform for early-stage ADMET evaluation built on a multi-task graph attention network (*ESI Highly Cited Paper*, 3,300+ citations).
+An integrated online platform for early-stage ADMET evaluation built on a multi-task graph attention network (*ESI Highly Cited Paper*, 3,400+ citations).
 
 ## Highlights
 

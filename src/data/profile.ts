@@ -2,7 +2,7 @@ import type { Lang } from "../i18n/ui";
 import scholar from "./scholar.json" with { type: "json" };
 
 const citationLabel = scholar.citations.toLocaleString("en-US");
-const paperCount = Math.max(scholar.articles ?? 0, 25);
+const paperCount = Math.max((scholar.articles ?? 0) + 1, 26);
 
 function proofLine(lang: string = "en"): string {
     if (lang === "zh") {

@@ -230,7 +230,7 @@ function syncWebsiteCvMarkdown(doc, scholar) {
 
     const citationsText = scholar
         ? `${scholar.citations.toLocaleString("en-US")}+`
-        : "5,951+";
+        : "6,067+";
     const hIndex = scholar ? scholar.hIndex : 14;
     const i10Index = scholar ? scholar.i10Index : 15;
 
@@ -289,7 +289,7 @@ function syncWebsiteCvMarkdown(doc, scholar) {
 
     // 1. Research Impact & Infrastructure (aligned 1:1 with CV_ZH.sections[0])
     const impactLines = [
-        `- **Publications & Citations:** Published 25 peer-reviewed papers (**12 first / co-first author SCI papers** in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*, plus 1 first-author Chinese core journal paper; top JIF **64.2**, **8** papers with JIF > 10), **2 ESI Highly Cited / Hot Papers**, and **${citationsText} Google Scholar citations** (*h*-index ${hIndex}, *i10*-index ${i10Index}).`,
+        `- **Publications & Citations:** Published 26 peer-reviewed papers (**12 first / co-first author SCI papers** in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*, plus 1 first-author Chinese core journal paper; top JIF **64.2**, **8** papers with JIF > 10), **2 ESI Highly Cited / Hot Papers**, and **${citationsText} Google Scholar citations** (*h*-index ${hIndex}, *i10*-index ${i10Index}).`,
         "- **Open Platforms & Industry Adoption:** Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical companies including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.",
         "- **National Research Grants & Software IP:** Participated in **5 national-level scientific research projects** (including **1 National Key Project**) and co-authored **5 registered software copyrights**.",
         "- **Collaboration & Mentorship:** Co-mentored students and collaborated across NUDT, Academy of Military Medical Sciences, Central South University, Hunan University, Hong Kong Baptist University, Harbin Institute of Technology (Shenzhen), and Hetao Institute.",

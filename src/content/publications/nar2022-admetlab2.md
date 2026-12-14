@@ -15,7 +15,7 @@ tags:
 authorRole: Co-first author
 impactFactor: 15.0
 quartile: JCR Q1
-highlight: ESI Highly Cited · 3,300+ cites
+highlight: ESI Highly Cited · 3,400+ cites
 selected: true
 ---
 

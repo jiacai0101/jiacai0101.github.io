@@ -23,7 +23,7 @@ education:
 
 ## Research Impact & Infrastructure
 
-- **Publications & Citations:** Published 25 peer-reviewed papers (**12 first / co-first author SCI papers** in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*, plus 1 first-author Chinese core journal paper; top JIF **64.2**, **8** papers with JIF > 10), **2 ESI Highly Cited / Hot Papers**, and **5,951+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
+- **Publications & Citations:** Published 26 peer-reviewed papers (**12 first / co-first author SCI papers** in *Chemical Reviews*, *Nature Protocols*, *Nucleic Acids Research*, *Chemical Science*, *Briefings in Bioinformatics*, and *Bioinformatics*, plus 1 first-author Chinese core journal paper; top JIF **64.2**, **8** papers with JIF > 10), **2 ESI Highly Cited / Hot Papers**, and **6,067+ Google Scholar citations** (*h*-index 14, *i10*-index 15).
 - **Open Platforms & Industry Adoption:** Built and co-developed **10+ open-access AI drug discovery platforms** with **5.5M+ cumulative visits across 100+ countries**, recognized and adopted by leading academic centers and pharmaceutical companies including the National Supercomputer Center in Tianjin, Xiangya Hospital and Third Xiangya Hospital (Central South University), Shanghai Institute of Materia Medica (CAS), Bristol Myers Squibb, Pfizer, and AstraZeneca.
 - **National Research Grants & Software IP:** Participated in **5 national-level scientific research projects** (including **1 National Key Project**) and co-authored **5 registered software copyrights**.
 - **Collaboration & Mentorship:** Co-mentored students and collaborated across NUDT, Academy of Military Medical Sciences, Central South University, Hunan University, Hong Kong Baptist University, Harbin Institute of Technology (Shenzhen), and Hetao Institute.
@@ -48,7 +48,7 @@ education:
 - **ADMETlab 2.0 & 3.0:** Flagship ADMET prediction platforms covering 119 endpoints, uncertainty estimation, and API access ([admetlab3.scbdd.com](https://admetlab3.scbdd.com/)).
 - **OptADMET & DeepCYP:** Substructure-based lead optimization ([OptADMET](https://cadd.nscc-tj.cn/deploy/optadmet/)) and end-to-end CYP450 metabolism prediction ([DeepCYP](https://deepcyp.scbdd.com/)).
 - **DDInter 2.0, ChemFH & ISTransbase:** Drug–drug/food/disease interaction resource ([DDInter 2.0](https://ddinter2.scbdd.com/)), frequent-hitter screening ([ChemFH](https://chemfh.scbdd.com/)), and drug transporter knowledgebase ([ISTransbase](https://istransbase.scbdd.com/)).
-- **[MindDance](https://minddanceai.com/) Ecosystem:** Open AI drug discovery research portal and intelligence suite, including [AIDD Brief](https://brief.minddanceai.com/) (curated AI drug discovery research intelligence & briefing archive) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals).
+- **MindDance Ecosystem:** Research intelligence and strategy tools including [AIDD Brief](https://brief.minddanceai.com/) and [AIDD Idea Atlas](https://aiddea.minddanceai.com/) (100 citable research proposals).
 
 ## Academic Service
 

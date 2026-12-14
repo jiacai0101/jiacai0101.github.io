@@ -3,7 +3,7 @@ import scholarData from "./scholar.json";
 
 const LIVE_CITATIONS_TEXT = Number.isFinite(Number(scholarData?.citations))
     ? `${Number(scholarData.citations).toLocaleString("en-US")}+`
-    : "5,951+";
+    : "6,067+";
 const LIVE_H_INDEX = Number.isFinite(Number(scholarData?.hIndex))
     ? Number(scholarData.hIndex)
     : 14;
@@ -79,7 +79,7 @@ export const PROJECTS_ZH: Record<string, ProjectZhContent> = {
         description:
             "基于多任务图注意力网络的在线 ADMET 预测平台，覆盖理化性质、药物化学、药代动力学、毒性及毒性团规则共 88 项终点。",
         overview: [
-            "ADMETlab 2.0 采用多任务图注意力框架，为药物研发早期提供全面、高效的 ADMET 在线评价服务（相关论文入选 ESI 高被引论文，累计引用逾 3,300 次）。",
+            "ADMETlab 2.0 采用多任务图注意力框架，为药物研发早期提供全面、高效的 ADMET 在线评价服务（相关论文入选 ESI 高被引论文，累计引用逾 3,400 次）。",
             "平台覆盖 88 项 ADMET 相关指标，包括 17 项理化性质、13 项药物化学指标、23 项 ADME 性质、27 项毒性终点以及 8 类毒性团规则（共 751 个子结构）。通过跨任务共享分子表征提升预测稳健性，并支持单分子详细剖析与 CSV/SDF 批量筛选。",
         ],
     },
@@ -165,6 +165,10 @@ export interface PublicationZhContent {
 }
 
 export const PUBLICATIONS_ZH: Record<string, PublicationZhContent> = {
+    "aaai2027-hrflownet": {
+        summary:
+            "生成分子的可合成性不足仍是制约深度分子生成模型落地应用的主要瓶颈；反应驱动生成流网络（GFlowNet）虽可通过反应模板与分子砌块（Building Blocks）构建显式合成路径，但在百万级砌块库下会面临动作空间急剧膨胀的难题。这篇被 AAAI-27 接收的合作论文（扩展预印本 arXiv:2612.10833）提出分层反应驱动生成框架 HRFlowNet：将动作选择分解为“反应模板—角色专属特征簇—叶子砌块”三级条件策略，无需随机子采样即可在约 149 万个 Enamine 分子砌块与 71 条反应模板上进行全库结构化采样；同时引入反应深度感知奖励机制以抑制冗余反应步数，兼顾靶点亲和力优化与逆合成可恢复性。在 LIT-PCBA 五个蛋白靶点的 Uni-Dock 对接引导生成任务中，HRFlowNet 较全库基线 RxnFlow 平均提升 Vina 对接打分 0.66 kcal/mol，并在保持相当或更高 AiZynthFinder 逆合成规划成功率的同时生成更短的合成路线（开源代码：https://github.com/KaiZhao-bjut/HRFlowNet）。",
+    },
     "chemrev2026-diffusion-small-molecule": {
         summary:
             "扩散模型已成为可控小分子药物设计的主流生成范式，能够在结构、三维几何与性质约束下，将随机噪声或局部结构逐步演化为候选分子。这篇发表于 Chemical Reviews 的综述系统梳理了小分子扩散生成的方法基础与前沿应用，重点探讨分子表征、生成动力学、可控设计与评测验证之间的内在关联，涵盖性质与结构引导生成、靶点感知与片段生长、多目标优化及合成可行性约束等方向，并深入审视现有数据集、计算基准与前瞻性湿实验验证；论文同时上线了交互式配套平台 DiffSMD（https://diffsmd.scbdd.com），持续更新模型架构与可视化技术路线图。",
@@ -357,7 +361,7 @@ export const CV_ZH: CvZhData = {
             items: [
                 {
                     label: "论文与引用",
-                    text: `共发表学术论文 25 篇（含第一/共同一作国际 SCI 期刊论文 12 篇、中文核心期刊一作论文 1 篇），其中 ESI 高被引/热点论文 2 篇，Google Scholar 总引用 ${LIVE_CITATIONS_TEXT} 次（h-index ${LIVE_H_INDEX}，i10-index ${LIVE_I10_INDEX}）。代表作发表于 Chemical Reviews、Nature Protocols、Nucleic Acids Research、Chemical Science、Briefings in Bioinformatics 等顶级期刊（最高影响因子 64.2，影响因子大于 10 的论文 8 篇）。`,
+                    text: `共发表学术论文 26 篇（含第一/共同一作国际 SCI 期刊论文 12 篇、中文核心期刊一作论文 1 篇），其中 ESI 高被引/热点论文 2 篇，Google Scholar 总引用 ${LIVE_CITATIONS_TEXT} 次（h-index ${LIVE_H_INDEX}，i10-index ${LIVE_I10_INDEX}）。代表作发表于 Chemical Reviews、Nature Protocols、Nucleic Acids Research、Chemical Science、Briefings in Bioinformatics 等顶级期刊（最高影响因子 64.2，影响因子大于 10 的论文 8 篇）。`,
                 },
                 {
                     label: "开放平台与行业认可",
